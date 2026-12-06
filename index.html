@@ -776,14 +776,16 @@ rooms: [
 /* ---------- Grandpa's Reading Room ---------- */
 {id:"r2", hall:"Hall 2", name:"Grandpa's Reading Room", asset:"grandpa", area:"M", page:"23 + 26",
  intro:[{who:"Grandpa", asset:"grandpa", text:"Johan wrote the first pages in German. Tim doesn't understand a word of it."},
-        {who:"Tim", asset:"tim", text:"Can you help me? You don't have to translate every word. Just tell me the important things in English."}],
- task:"Mediation: Read Johan's German diary pages. Tell Tim the five most important points in English.",
+        {who:"Tim", asset:"tim", text:"Can you help me? You don't have to translate every word. Just tell me the important things in English."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"And look at this: a newspaper in Bremen already wrote about your search! I can't read German, so I need your help too."}],
+ task:"Mediation: Read Johan's German diary pages and a German newspaper article. Give the five most important points in English.",
  rule:{title:"How to do a mediation", points:[
   "Don't translate word for word. Find the five most important points.",
   "Leave out small details (the weather, the smell of bread …).",
   "Write full English sentences in your own words.",
   "Say who wrote it, when and where in your first sentence.",
-  "Use linking words: so, because, but, as soon as …"]},
+  "Use linking words: so, because, but, as soon as …",
+  "Newspaper article: leave out numbers and background that the other person doesn't need."]},
  items:[
   {kind:"mc", q:"In a mediation, you …", opts:["translate every word.","give the most important information in English.","write your own opinion about the text."], a:1, area:"M"},
   {kind:"mc", q:"Grandpa reads: „Der Himmel über dem Hafen war grau. Morgen früh fährt unser Schiff.“ Which point is important for Tim?", opts:["The ship leaves the next morning.","The sky over the port was grey."], a:0, area:"M"},
@@ -797,7 +799,13 @@ rooms: [
    q:"Page 26: Now without help, like in the test. Tell Tim the five most important points in English.",
    source:{title:"Seite 26 · Milwaukee, 14. Mai 1901", text:"Seit drei Wochen arbeite ich in einer Brauerei. Mein Chef, Herr Schulz, kommt auch aus Deutschland und spricht mit mir Deutsch. Ich verdiene zehn Dollar in der Woche, mehr als je zuvor in meinem Leben. Ich wohne in einem kleinen Zimmer über einer Bäckerei, morgens riecht es nach frischem Brot. Abends lerne ich Englisch mit einem alten Wörterbuch. Die Wörter sind schwer auszusprechen. Jede Woche spare ich drei Dollar für Ursulas Fahrkarte. Wenn alles gut geht, ist sie zu Weihnachten hier."},
    model:"This page is from May 14, 1901, in Milwaukee. Johan has worked in a brewery for three weeks. His boss, Mr. Schulz, is also from Germany and speaks German with him. Johan earns ten dollars a week, which is more than ever before. He lives in a small room above a bakery. In the evenings he learns English with an old dictionary, but the words are hard to pronounce. Every week he saves three dollars for Ursula's ticket. He hopes that she will be there by Christmas.",
-   criteria:["He has worked in a brewery for three weeks. His boss is also German.","He earns ten dollars a week, more than ever before.","He lives in a small room above a bakery.","He learns English in the evenings, but pronunciation is hard.","He saves three dollars a week for Ursula's ticket. She could be there by Christmas."]}
+   criteria:["He has worked in a brewery for three weeks. His boss is also German.","He earns ten dollars a week, more than ever before.","He lives in a small room above a bakery.","He learns English in the evenings, but pronunciation is hard.","He saves three dollars a week for Ursula's ticket. She could be there by Christmas."]},
+  {kind:"selfcheck", max:5, area:"M",
+   q:"Newspaper article: Ms. Ortiz can't read German. Tell her the five most important points of the article in English.",
+   source:{title:"Hafenblatt · Bremen · Aus aller Welt", text:"Bremer Auswanderer-Tagebuch taucht in den USA auf. Ein 14-jähriger Schüler aus dem US-Bundesstaat Wisconsin hat verlorene Seiten aus dem Tagebuch seines Ururgroßvaters entdeckt. Johan Förstner war 1901 mit 21 Jahren von Bremen nach New York ausgewandert. Sechs Seiten seines Tagebuchs lagen seit 1952 im Lakeside History Museum in Milwaukee, ohne dass jemand davon wusste. Sie erzählen, wie Förstner in einer Brauerei arbeitete und Geld für die Fahrkarte seiner jüngeren Schwester sparte. Ob sie jemals nach Amerika kam, ist bis heute unklar. Zwischen 1830 und 1974 verließen über sieben Millionen Menschen Europa über Bremerhaven. Das Museum zeigt die Seiten nun in einer neuen Ausstellung. Die Archivarin bittet Familien, auch in Deutschland, alte Briefe und Fotos nicht wegzuwerfen."},
+   model:"A newspaper in Bremen wrote about Tim's discovery. A 14-year-old boy from Wisconsin found lost pages from his great-great-grandfather's diary. Johan Förstner had emigrated from Bremen to New York in 1901, when he was 21. Six pages had been in the Lakeside History Museum in Milwaukee since 1952, but nobody knew about them. The pages tell how Johan worked in a brewery and saved money for his younger sister's ticket. Nobody knows if she ever came to America. The museum is now showing the pages, and the archivist asks families in Germany, too, to keep old letters and photos.",
+   criteria:["A 14-year-old boy from Wisconsin found lost pages of his great-great-grandfather's diary.","Johan Förstner emigrated from Bremen to New York in 1901, at the age of 21.","Six pages had been in the museum in Milwaukee since 1952.","Johan worked in a brewery and saved money for his sister's ticket. Nobody knows if she came.","The archivist asks families, also in Germany, to keep old letters and photos."],
+   skip:"Not important for Ms. Ortiz: the seven million people who left Europe through Bremerhaven. That's background, not news about the diary."}
  ],
  diary:{date:"Pages 23 and 26", text:"Two pages in German: Bremen, March 1901, and Milwaukee, May 1901. Now Tim knows that Johan wanted to bring Ursula to America."},
  note:"Johan left Bremen in March 1901. In Milwaukee he worked in a brewery and saved three dollars a week for his sister Ursula's ticket.",
@@ -1020,21 +1028,46 @@ studyhall: {
  ]
 },
 
-/* KI-Feedback nach dem Schreiben: der Text wird nur kopiert, nie vom Spiel verschickt */
+/* KI-Feedback (freiwillig, wie in Seven Periods / Birchview): der Text wird nur kopiert, nie vom Spiel verschickt.
+   enabled:false oder der Link mit ?ki=0 blendet alle KI-Angebote aus (z. B. wenn Eltern das nicht möchten).
+   uses: "mine" = Text der SuS · "source" = deutscher Ausgangstext · "both" = beides · "none" = nichts.
+   Die Checkliste muss nur abgehakt werden, wenn der eigene Text mitkopiert wird. */
 aifeedback: {
+ enabled:true,
+ optin:"Möchtest du deinen Text zusätzlich von einer KI prüfen lassen? Das ist freiwillig und zählt nicht für deine Punkte. Du brauchst dafür ein KI-Tool, das deine Eltern erlaubt haben. Du kannst auch einfach weiterspielen.",
  checks:[
   "Mein Text enthält keine echten Namen: nicht meinen, nicht von Freunden, Lehrkräften oder meiner Schule.",
   "Kein Wohnort, keine Adresse, keine Telefonnummer, keine E-Mail.",
   "Nichts Privates, das ich nicht auch an die Pinnwand im Klassenraum hängen würde.",
   "Ich habe meinen Eltern Bescheid gesagt, dass ich ein KI-Tool benutze."
  ],
- prompts:[
-  {id:"feedback", title:"Erst selbst, dann Feedback", tag:"mit deinem Text",
-   text:"Ich bin in Klasse 8 und lerne Englisch (ungefähr Niveau A2/B1). Hier ist mein englischer Zeitungsbericht (report). Gib mir Feedback, aber schreibe meinen Text NICHT neu. Nenne genau drei konkrete Verbesserungen, vor allem zu past perfect, relative clauses (mit und ohne Kommas) und Konjunktionen wie although oder as soon as. Sag mir auch, ob mein Bericht sachlich ist. Erkläre alles kurz und einfach auf Deutsch.", withText:true},
-  {id:"tutor", title:"KI als Tutor", tag:"mit deinem Text",
-   text:"Ich bin in Klasse 8 und lerne Englisch. Hier ist mein englischer Bericht. Such meinen wichtigsten Grammatikfehler heraus. Verrate die Lösung nicht sofort: Gib mir zuerst einen Tipp und lass mich selbst korrigieren. Erkläre danach Schritt für Schritt und gib mir eine ähnliche Übung mit drei Sätzen.", withText:true},
-  {id:"check", title:"KI-Antwort prüfen", tag:"ohne deinen Text",
-   text:"Schreibe sechs kurze englische Sätze über Einwanderer in den USA um 1900. Benutze past perfect, relative clauses und Konjunktionen wie although. Baue drei typische Fehler ein (zum Beispiel ein fehlendes Komma bei einem non-defining relative clause), aber verrate nicht, welche. Frag mich danach, welche Fehler ich gefunden habe, und sag mir, ob ich richtig liege.", withText:false}
+ report:[
+  {id:"feedback", title:"Erst loben, dann verbessern", tag:"mit deinem Text", uses:"mine",
+   desc:"Zwei Stärken, drei Fehler mit Regel, aber ohne fertige Lösung.",
+   text:"Du bist ein freundlicher Englisch-Tutor für eine Schülerin oder einen Schüler der Klasse 8 (Niveau A2/B1). Unten steht mein englischer Zeitungsbericht (report) über eine Museumsgeschichte. Alle Namen darin sind erfunden.\nRegeln für dich: Schreibe meinen Text NICHT neu und gib mir keine fertigen Sätze. Frag mich nicht nach persönlichen Daten. Antworte kurz und auf Deutsch, englische Beispiele sind okay.\n1. Nenne zwei Dinge, die mir gut gelungen sind.\n2. Nenne genau drei Fehler oder Schwächen, vor allem bei past perfect, relative clauses (mit und ohne Kommas) und Konjunktionen wie although oder as soon as. Zitiere die Stelle und nenne die Regel, aber korrigiere sie nicht.\n3. Sag mir, ob mein Bericht sachlich ist (keine eigene Meinung).\n4. Frag mich zum Schluss, welchen Fehler ich zuerst selbst verbessern möchte, und prüfe meine Verbesserung."},
+  {id:"detective", title:"Fehler-Detektiv", tag:"mit deinem Text", uses:"mine",
+   desc:"Die KI gibt Tipps, du findest den Fehler selbst. Danach eine Mini-Übung.",
+   text:"Lass uns ein Spiel spielen: Ich bin Fehler-Detektiv, du bist mein Englisch-Tutor (Klasse 8, Niveau A2/B1). Unten steht mein englischer Text. Alle Namen darin sind erfunden.\n1. Such meinen wichtigsten Grammatikfehler. Verrate ihn nicht: Sag mir nur, in welchem Satz er steckt, und gib mir einen Tipp.\n2. Warte auf meine Korrektur. Stimmt sie, lobe mich kurz. Stimmt sie nicht, gib mir einen zweiten, genaueren Tipp.\n3. Erkläre die Regel danach in zwei oder drei einfachen Sätzen auf Deutsch.\n4. Gib mir eine Mini-Übung mit drei neuen Sätzen zu genau diesem Fehler. Warte auf meine Antworten und prüfe sie.\n5. Mach dann mit dem nächsten Fehler weiter, höchstens drei Runden.\nSchreibe meinen Text nicht neu und frag mich nicht nach persönlichen Daten."},
+  {id:"quiz", title:"Quiz aus meinen Fehlern", tag:"mit deinem Text", uses:"mine",
+   desc:"Die KI macht aus deinen Fehlern ein Quiz mit fünf Fragen und zählt Punkte.",
+   text:"Du bist Quizmaster für Englisch, Klasse 8 (Niveau A2/B1). Unten steht mein englischer Text. Alle Namen darin sind erfunden. Finde heraus, welche Grammatik mir noch schwerfällt, zum Beispiel past perfect, relative clauses, Kommas oder Konjunktionen. Zeig mir meinen Text nicht korrigiert.\nMach daraus ein Quiz mit fünf Fragen. Benutze neue Sätze über Einwanderer in den USA um 1900, nicht meine Sätze. Mische die Formate: Multiple Choice, Lückensatz und „Finde den Fehler“.\nStell immer nur eine Frage und warte auf meine Antwort. Sag mir nach jeder Antwort kurz auf Deutsch, ob sie stimmt und warum. Zähle meine Punkte mit. Sag mir am Ende, was ich gut kann und was ich noch üben sollte. Sei motivierend, aber ehrlich. Frag mich nicht nach persönlichen Daten."},
+  {id:"check", title:"KI-Antwort prüfen", tag:"ohne deinen Text", uses:"none",
+   desc:"Die KI baut Fehler ein, du findest sie. Ganz ohne deinen Text.",
+   text:"Schreibe sechs kurze englische Sätze über Einwanderer in den USA um 1900 (Niveau A2/B1). Benutze past perfect, relative clauses und Konjunktionen wie although. Baue drei typische Fehler ein (zum Beispiel ein fehlendes Komma bei einem non-defining relative clause), aber verrate nicht, welche. Frag mich danach, welche Fehler ich gefunden habe, und sag mir auf Deutsch, ob ich richtig liege."}
+ ],
+ mediation:[
+  {id:"medfeedback", title:"Feedback zur Mediation", tag:"deutscher Text + deine Mediation", uses:"both",
+   desc:"Fehlen Kernpunkte? Zu wörtlich? Fragen statt Lösungen, dann eine Mini-Übung.",
+   text:"Du bist ein freundlicher Englisch-Tutor für eine Schülerin oder einen Schüler der Klasse 8 (Niveau A2/B1). Ich übe Mediation: Ich gebe die wichtigsten Punkte eines deutschen Textes auf Englisch wieder, nicht Wort für Wort. Unten stehen der deutsche Text und mein englischer Text. Alle Namen sind erfunden.\nRegeln für dich: Schreibe meinen Text NICHT neu und gib mir keine Musterlösung. Frag mich nicht nach persönlichen Daten. Antworte kurz und auf Deutsch.\n1. Nenne zwei Dinge, die mir gut gelungen sind.\n2. Inhalt: Fehlt ein wichtiger Punkt? Verrate ihn nicht, sondern stell mir eine Frage dazu (zum Beispiel: „Was erfährst du über die Schwester?“). Habe ich unwichtige Details übernommen oder etwas falsch verstanden?\n3. Habe ich irgendwo zu wörtlich übersetzt? Zeig mir höchstens eine Stelle.\n4. Sprache: Nenne höchstens drei Fehler. Zitiere die Stelle und nenne die Regel, aber korrigiere sie nicht.\n5. Gib mir zu meinem wichtigsten Fehler eine Mini-Übung mit drei neuen Sätzen. Warte auf meine Antworten und prüfe sie dann."},
+  {id:"medhunt", title:"Kernpunkt-Jagd", tag:"deutscher Text + deine Mediation", uses:"both",
+   desc:"Die KI sagt nur „3 von 5“. Die fehlenden Punkte findest du mit Tipps selbst.",
+   text:"Lass uns Mediation trainieren. Du bist mein Englisch-Tutor (Klasse 8, Niveau A2/B1). Unten stehen ein deutscher Text und meine englische Mediation. Alle Namen sind erfunden.\n1. Bestimme die fünf wichtigsten Punkte des deutschen Textes, aber verrate sie mir nicht.\n2. Sag mir nur, wie viele davon in meinem Text stehen, zum Beispiel „3 von 5“.\n3. Hilf mir mit Fragen, die fehlenden Punkte selbst zu finden. Gib pro Punkt höchstens zwei Tipps.\n4. Wenn ich einen Punkt gefunden habe, lass mich einen englischen Satz dazu schreiben und prüfe ihn kurz.\n5. Nenne zum Schluss ein Detail aus dem deutschen Text, das man weglassen kann, und erkläre, warum.\nAntworte auf Deutsch. Schreibe meinen Text nicht neu und frag mich nicht nach persönlichen Daten."},
+  {id:"medquiz", title:"Quiz aus meinen Fehlern", tag:"deutscher Text + deine Mediation", uses:"both",
+   desc:"Fünf Quizfragen zu deinen Fehlern und zur Frage: wichtig oder Detail?",
+   text:"Du bist Quizmaster für Englisch, Klasse 8 (Niveau A2/B1). Unten stehen ein deutscher Text und meine englische Mediation dazu. Alle Namen sind erfunden. Finde heraus, was mir noch schwerfällt: Grammatik (zum Beispiel past perfect oder relative clauses) und Inhalt (wichtige Punkte erkennen, nicht wörtlich übersetzen). Zeig mir meinen Text nicht korrigiert.\nMach daraus ein Quiz mit fünf Fragen. Benutze neue Sätze, nicht meine. Mische die Formate: Multiple Choice, Lückensatz, „Finde den Fehler“ und „Wichtig oder Detail?“.\nStell immer nur eine Frage und warte auf meine Antwort. Sag mir nach jeder Antwort kurz auf Deutsch, ob sie stimmt und warum. Zähle meine Punkte mit und sag mir am Ende, was ich gut kann und was ich noch üben sollte. Sei motivierend, aber ehrlich. Frag mich nicht nach persönlichen Daten."},
+  {id:"medcheck", title:"Finde die Fehler der KI", tag:"nur der deutsche Text", uses:"source",
+   desc:"Die KI schreibt eine Mediation mit drei Fehlern. Ohne deinen Text.",
+   text:"Unten steht ein deutscher Text. Schreibe dazu eine kurze englische Mediation mit fünf Sätzen (Niveau A2/B1). Baue genau drei Fehler ein: einen fehlenden wichtigen Punkt, ein unwichtiges Detail und einen Grammatikfehler (zum Beispiel beim past perfect oder ein fehlendes Komma bei einem relative clause). Verrate die Fehler nicht. Frag mich, welche ich gefunden habe, und sag mir dann auf Deutsch, ob ich richtig liege."}
  ]
 }
 };
@@ -1477,8 +1510,11 @@ const RENDER={
     fb.textContent="";ta.disabled=true;show.disabled=true;
     const boxes=it.criteria.map(()=>h("input",{type:"checkbox"}));
     const count=h("button",{class:"primary",style:"margin-top:8px",onclick:()=>{count.disabled=true;boxes.forEach(b=>b.disabled=true);
-      api.custom(idx,el,fb,boxes.filter(b=>b.checked).length);}},"Count my points");
+      api.custom(idx,el,fb,boxes.filter(b=>b.checked).length);
+      if(aiOn()&&!isTest())count.after(h("button",{class:"ai-open",style:"margin:8px 0 0 10px",
+        onclick:()=>aiOptIn(()=>aiOverlay({prompts:CONTENT.aifeedback.mediation,what:"Mediation",source:it.source,mine:()=>ta.value}))},"KI-Feedback (freiwillig)"));}},"Count my points");
     crit.replaceChildren(h("div",{class:"rule",style:"margin-top:12px"},h("b",{},"Model answer"),h("p",{},it.model),
+      it.skip?h("p",{class:"muted"},it.skip):null,
       h("p",{class:"muted",style:"margin:10px 0 4px"},"Compare. Tick every key point that is in YOUR text. Be honest, it's for you."),
       ...it.criteria.map((c,i)=>h("div",{style:"margin:4px 0"},h("label",{},boxes[i]," "+c))),count));}},"I'm done: show the model");
   el.append(h("div",{},`${idx+1}. `,h("b",{},it.q),h("span",{class:"muted"},` (${it.max} points)`)),
@@ -1643,7 +1679,7 @@ function evaluateReport(r){
         h("p",{class:"muted"},h("mark",{class:"p"},"past perfect")," ",h("mark",{class:"i"},"relative clause")," ",h("mark",{class:"c"},"linking word")),
         h("p",{class:"muted"},"Your report can be quite different. Compare: What comes first? Which facts did the model leave out?")),
       vnScene(r.outro,{def:"ortiz",theme:"r6",kicker:"4:58 p.m.",title:"Report sent",
-        final:[copyBtn(),h("button",{onclick:showAIFeedback},"AI feedback"),h("button",{onclick:showResults},"My results"),h("button",{id:"backBtn",onclick:showMap},"Museum path")]}));
+        final:[copyBtn(),aiOn()?h("button",{onclick:showAIFeedback},"AI feedback"):null,h("button",{onclick:showResults},"My results"),h("button",{id:"backBtn",onclick:showMap},"Museum path")]}));
     out.scrollIntoView&&out.scrollIntoView({behavior:"smooth"});};
   screen(topbar(),h("div",{class:"wrap"},h("h2",{},"Check your report"),
     h("div",{class:"task newspaper"},h("small",{},"Milwaukee Courier"),h("h3",{},S.report.title||"(no headline)"),...S.report.text.split(/\n+/).filter(Boolean).map(p=>h("p",{},p))),
@@ -1671,35 +1707,61 @@ function personalDataHit(t){
   if((t.match(/\+?\d[\d\s\/-]{6,}\d/g)||[]).some(m=>m.replace(/\D/g,"").length>=9))return "eine Telefonnummer";
   return null;
 }
-function showAIFeedback(){
-  const A=CONTENT.aifeedback;let pick=A.prompts[0];
+const aiOn=()=>CONTENT.aifeedback.enabled!==false&&params.get("ki")!=="0";
+/* Freiwillig: erst fragen, dann das Prompt-Panel zeigen */
+function aiOptIn(go){
+  const ov=h("div",{class:"overlay"},h("div",{class:"panel",style:"max-width:520px"},
+    h("h3",{},"KI-Feedback: freiwillig"),h("p",{},CONTENT.aifeedback.optin),
+    h("div",{class:"row",style:"justify-content:flex-end"},
+      h("button",{id:"aiNo",onclick:()=>ov.remove()},"Nein, danke"),
+      h("button",{id:"aiYes",class:"primary",onclick:()=>{ov.remove();go();}},"Ja, weiter"))));
+  document.body.append(ov);
+}
+/* cfg: prompts, mine (eigener Text), source ({title,text}), what ("Bericht"/"Mediation") */
+function aiPanel(cfg){
+  const A=CONTENT.aifeedback;let pick=cfg.prompts[0];
   const boxes=A.checks.map(()=>h("input",{type:"checkbox"}));
   const out=h("textarea",{class:"ai-out",readonly:true,id:"aiOut"});
   const status=h("span",{class:"fb",id:"aiStatus"});
   const cp=h("button",{id:"aiCopy",class:"primary"},"Copy");
-  const cards=A.prompts.map(pr=>{const c=h("button",{class:"ai-card"+(pr===pick?" sel":""),onclick:()=>{pick=pr;cards.forEach(x=>x.classList.toggle("sel",x===c));update();}},
-    h("span",{class:"tag"},pr.tag),h("span",{class:"t"},pr.title),h("span",{class:"p"},pr.text));return c;});
-  const txt=pr=>pr.withText?`${pr.text}\n\nMein Text:\n${S.report.title?S.report.title+"\n\n":""}${S.report.text.trim()}`:pr.text;
+  const cards=cfg.prompts.map(pr=>{const c=h("button",{class:"ai-card"+(pr===pick?" sel":""),"data-prompt":pr.id,onclick:()=>{pick=pr;cards.forEach(x=>x.classList.toggle("sel",x===c));update();}},
+    h("span",{class:"tag"},pr.tag),h("span",{class:"t"},pr.title),h("span",{class:"p"},pr.desc||pr.text));return c;});
+  const withMine=pr=>pr.uses==="mine"||pr.uses==="both";
+  const txt=pr=>[pr.text,
+    (pr.uses==="source"||pr.uses==="both")&&cfg.source?`Deutscher Text:\n${cfg.source.title}\n${cfg.source.text}`:null,
+    withMine(pr)?`Mein englischer Text:\n${cfg.mine().trim()}`:null].filter(Boolean).join("\n\n");
   function blocked(){
-    if(!pick.withText)return null;
-    if(!S.report.text.trim())return "Du hast noch keinen Bericht geschrieben.";
+    if(!withMine(pick))return null;
+    if(!cfg.mine().trim())return `Du hast noch keinen Text geschrieben.`;
     if(!boxes.every(b=>b.checked))return "Hake erst alle vier Punkte ab.";
-    const hit=personalDataHit(S.report.title+" "+S.report.text);
+    const hit=personalDataHit(cfg.mine());
     return hit?`In deinem Text steht ${hit}. Lösche sie, bevor du kopierst.`:null;}
   function update(){const b=blocked();out.value=b?"":txt(pick);cp.disabled=!!b;status.className="fb"+(b?" bad":"");status.textContent=b||"";}
   boxes.forEach(b=>b.addEventListener("change",update));
-  cp.onclick=()=>{const done=()=>{status.className="fb ok";status.textContent="Copied! Paste it into the AI tool.";};
-    const fb=()=>{out.focus();out.select();status.className="fb";status.textContent="Text is selected. Copy it now.";};
+  cp.onclick=()=>{const done=()=>{status.className="fb ok";status.textContent="Kopiert! Füge es in das KI-Tool ein.";};
+    const fb=()=>{out.focus();out.select();status.className="fb";status.textContent="Der Text ist markiert. Kopiere ihn jetzt.";};
     try{navigator.clipboard.writeText(out.value).then(done,fb);}catch(e){fb();}};
-  screen(topbar(),h("div",{class:"wrap"},roomBanner("r6","After writing","AI feedback"),
-    h("p",{style:"margin-top:12px"},"Du hast deinen Bericht selbst geschrieben. Jetzt kannst du dir Feedback von einer KI holen. Die KI soll dir helfen, besser zu werden, nicht für dich schreiben."),
-    h("div",{class:"ai-safe"},h("h3",{},"Bevor du etwas kopierst"),A.checks.map((c,i)=>h("label",{},boxes[i],h("span",{},c))),
-      h("p",{class:"ai-note"},"Benutze nur ein KI-Tool, das deine Eltern erlaubt haben. Viele KI-Dienste haben ein Mindestalter. Gib nie etwas Persönliches ein. Ohne KI geht es auch: Gib deinen Bericht deiner Lehrkraft.")),
+  const el=h("div",{},
+    h("p",{style:"margin-top:12px"},`Du hast deine ${cfg.what} selbst geschrieben. Die KI soll dir helfen, besser zu werden, nicht für dich schreiben. Die Prompts sagen ihr genau das.`),
+    h("div",{class:"ai-safe"},h("h3",{},"Bevor du deinen Text kopierst"),A.checks.map((c,i)=>h("label",{},boxes[i],h("span",{},c))),
+      h("p",{class:"ai-note"},"Benutze nur ein KI-Tool, das deine Eltern erlaubt haben. Viele KI-Dienste haben ein Mindestalter. Gib nie etwas Persönliches ein. Ohne deinen Text geht es auch: Wähle den letzten Prompt.")),
     h("h3",{style:"margin-top:16px"},"1. Wähle einen Prompt"),h("div",{class:"ai-grid"},cards),
     h("h3",{style:"margin-top:16px"},"2. Kopieren und in die KI einfügen"),out,h("div",{class:"ai-actions"},cp,status),
-    h("p",{class:"ai-note",style:"margin-top:12px"},"3. Lies das Feedback. Überarbeite deinen Bericht dann selbst im Newsroom. Dein Text ist gespeichert."),
-    h("div",{class:"row",style:"justify-content:flex-end;margin-top:auto;padding-top:16px"},h("button",{class:"primary",onclick:showMap},"Museum path"))));
-  update();
+    h("p",{class:"ai-note",style:"margin-top:12px"},"3. Antworte der KI selbst und mach ihre Übungen. Glaub ihr nicht alles: Vergleiche mit der Regelkarte und der Musterlösung."));
+  update();return el;
+}
+function showAIFeedback(){
+  aiOptIn(()=>{
+    screen(topbar(),h("div",{class:"wrap"},roomBanner("r6","After writing","AI feedback"),
+      aiPanel({prompts:CONTENT.aifeedback.report,what:"Bericht",mine:()=>(S.report.title?S.report.title+"\n\n":"")+S.report.text}),
+      h("p",{class:"ai-note"},"Überarbeite deinen Bericht danach selbst im Newsroom. Dein Text ist gespeichert."),
+      h("div",{class:"row",style:"justify-content:flex-end;margin-top:auto;padding-top:16px"},h("button",{class:"primary",onclick:showMap},"Museum path"))));
+  });
+}
+function aiOverlay(cfg){
+  const ov=h("div",{class:"overlay",onclick:e=>{if(e.target===ov)ov.remove();}},
+    h("div",{class:"panel"},h("div",{class:"row"},h("h2",{style:"margin:0"},"KI-Feedback"),h("div",{style:"flex:1"}),h("button",{id:"aiClose",onclick:()=>ov.remove()},"Close")),aiPanel(cfg)));
+  document.body.append(ov);
 }
 
 /* ---- Bonus: Morse Room ---- */
@@ -1748,7 +1810,7 @@ function showTeacher(){
   const sec=(t,...k)=>h("div",{class:"task"},h("h2",{},t),...k);
   screen(h("div",{class:"wrap"},
     h("h1",{},"The Missing Pages: Lehrkraftansicht"),
-    h("p",{},`${maxPoints()} Punkte in fünf Sälen (Grammatik, Mediation, Fakten). Bericht: 12 Inhaltspunkte als Selbsteinschätzung. Code MPT-4054-W09-XX: Test run, 40 von 54 Punkten, Berichtsinhalt 9 von 12. MPP = Practice. Punkte nur für richtige Antworten im ersten Versuch. Test run: jeder Saal nur einmal. Practice: ab 5 Fehlern in einem Saal „Archive duty“ (falsche Aufgaben wiederholen, Punkte bleiben). Mail Catch nur im Practice-Modus, ohne Wertung.`),
+    h("p",{},`${maxPoints()} Punkte in fünf Sälen (Grammatik, Mediation, Fakten). Bericht: 12 Inhaltspunkte als Selbsteinschätzung. Code MPT-4059-W09-XX: Test run, 40 von 59 Punkten, Berichtsinhalt 9 von 12. MPP = Practice. Punkte nur für richtige Antworten im ersten Versuch. Test run: jeder Saal nur einmal. Practice: ab 5 Fehlern in einem Saal „Archive duty“ (falsche Aufgaben wiederholen, Punkte bleiben). Mail Catch nur im Practice-Modus, ohne Wertung.`),
     ...R.filter(r=>!r.writing).map(r=>sec(`${r.hall}: ${r.name} (${{G1:"Past perfect",G2:"Adverbial clauses",G3:"Relative clauses",M:"Mediation"}[r.area]})`,h("p",{},h("b",{},"Aufgabe: "),r.task),
       h("ol",{},r.items.map(it=>h("li",{},it.source?h("div",{class:"diary-de"},h("small",{},it.source.title),h("p",{},it.source.text)):null,h("div",{class:"muted"},itemLabel(it)),h("div",{},"→ "+solText(it)),
         it.criteria?h("ul",{},it.criteria.map(c=>h("li",{},c))):null))),
@@ -1759,6 +1821,9 @@ function showTeacher(){
     sec("Bonus: Morse Room",h("ol",{},B.words.map(w=>h("li",{},`${w.morse} = ${w.a.toUpperCase()} · ${w.s.replace("___",w.a)}`))),h("p",{class:"muted"},"Ursula bleibt offen: Das Foto hat keinen Ort und kein Datum.")),
     sec("Mail Catch (Snowcatch-Variante)",...Object.values(CONTENT.catchSets).map(s=>h("div",{},h("b",{},s.title+": "),s.items.map(x=>`${x.p} → ${x.a}`).join(" · ")))),
     sec("Study corner",h("ul",{},CONTENT.studyhall.items.filter(x=>!x.game).map(x=>h("li",{},h("b",{},x.title),": ",x.url)))),
+    sec("KI-Prompts (freiwillig)",h("p",{},aiOn()?"Eingeschaltet. Mit ?ki=0 am Link sind alle KI-Angebote ausgeblendet. SuS werden vorher gefragt und müssen eine Datenschutz-Checkliste abhaken, wenn ihr eigener Text mitkopiert wird. Im Test run gibt es kein KI-Feedback in Hall 2.":"Ausgeschaltet."),
+      ...[["Report (Newsroom)",CONTENT.aifeedback.report],["Mediation (Hall 2, nach dem Selbstcheck)",CONTENT.aifeedback.mediation]].map(([t,ps])=>h("div",{},h("h3",{style:"margin-top:10px"},t),
+        ...ps.map(pr=>h("details",{style:"margin:4px 0"},h("summary",{},h("b",{},pr.title)," · "+pr.tag),h("p",{style:"white-space:pre-line;font-size:15px"},pr.text)))))),
     sec("Glossar",h("ul",{},CONTENT.glossary.map(g=>h("li",{},h("b",{},g.term),`: ${g.de}`))))));
 }
 
