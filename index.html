@@ -690,6 +690,54 @@ a.sh-card:focus-visible{outline:3px solid var(--c-yellow)}
 .mc-review{list-style:none;padding:0;margin:10px auto;max-width:560px;text-align:left}
 .mc-review li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--c-line)}
 @media (prefers-reduced-motion:reduce){.mc-bag.bad{animation:none}}
+/* Inspection Line (Vokabelrunde, Ellis Island 1901) */
+.il-wrap{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;background:var(--bgimg) center/cover no-repeat;background-color:#2A3352}
+.il-wrap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,28,51,.55),rgba(22,28,51,.25) 40%,rgba(22,28,51,.6));pointer-events:none}
+.il-wrap>*{position:relative}
+.il-hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;color:#F6EFDD}
+.il-hud h2{margin:0;font:900 22px/1 var(--font-title);color:#F6EFDD;letter-spacing:.5px}
+.il-hud small{display:block;font:700 11px/1 var(--font-body);letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+.il-line{flex:1;display:flex;gap:5px;align-items:flex-end;justify-content:center;min-width:160px}
+.il-line i{width:14px;height:22px;border-radius:7px 7px 3px 3px;background:#F6EFDD;opacity:.85}
+.il-line i.back{background:#F0C04A}
+.il-line i.done{opacity:.18}
+.il-score{font:800 26px/1 var(--font-display);color:#F6EFDD;font-variant-numeric:tabular-nums;text-align:right}
+.il-score span{display:block;font:700 11px/1 var(--font-body);letter-spacing:1px;opacity:.8}
+.il-hud button{min-height:40px;padding:.3em 1em}
+.il-stage{flex:1;display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:22px;align-items:start;padding:8px 22px 14px;min-height:0}
+.il-person{align-self:end;position:relative;transition:transform .5s,opacity .5s}
+.il-person svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.il-person.out-ok{transform:translateX(140%);opacity:0}
+.il-person.out-bad{transform:translateX(-140%);opacity:0}
+.il-person.in{animation:il-in .45s ease-out}
+@keyframes il-in{from{transform:translateX(-60%);opacity:0}to{transform:none;opacity:1}}
+.il-card{position:relative;background:#F7EFD8;color:#2A2216;border:2px solid #7A5A2E;border-radius:6px;padding:16px 20px 18px;box-shadow:0 10px 26px rgba(0,0,0,.45);max-width:640px;
+  background-image:repeating-linear-gradient(#F7EFD8 0 31px,#E6D9B8 31px 32px)}
+.il-card .head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #7A5A2E;padding-bottom:6px;margin-bottom:10px;font:700 12px/1.2 var(--font-body);letter-spacing:1.5px;text-transform:uppercase;color:var(--c-burgundy)}
+.il-name{font:400 22px/1.2 var(--font-type)}
+.il-task{font:700 15px/1.3 var(--font-body);margin:10px 0 6px;color:var(--c-navy)}
+.il-q{font:400 clamp(20px,3vw,28px)/1.25 var(--font-type);background:rgba(255,255,255,.55);border:1px dashed #A88A5A;border-radius:4px;padding:8px 12px}
+.il-q small{display:block;font:700 11px/1 var(--font-body);letter-spacing:1.5px;text-transform:uppercase;color:#7A5A2E;margin-bottom:4px}
+.il-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.il-hint{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 4px}
+.il-hint .wd{display:flex;gap:4px}
+.il-hint i{display:block;width:22px;height:30px;border-bottom:3px solid #5E4526;font:normal 400 22px/30px var(--font-type);text-align:center;color:#5E4526}
+.il-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.il-form input{flex:1;min-width:180px;font:400 22px/1.2 var(--font-type);padding:8px 12px;border:2px solid var(--c-navy);border-radius:6px;background:#FFF}
+.il-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.il-btns .admit{background:var(--c-green);border-color:var(--c-green);color:#FFF}
+.il-btns .hold{background:var(--c-red);border-color:var(--c-red);color:#FFF}
+.il-fb{min-height:26px;margin-top:10px;font-weight:700}
+.il-fb.ok{color:var(--c-green)}.il-fb.bad{color:var(--c-red)}
+.il-stamp{position:absolute;right:18px;top:40px;font:900 30px/1 var(--font-display);letter-spacing:3px;padding:6px 14px;border:4px solid;border-radius:6px;transform:rotate(-12deg) scale(1.6);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none}
+.il-stamp.on{transform:rotate(-12deg) scale(1);opacity:.85}
+.il-stamp.ok{color:var(--c-green)}.il-stamp.bad{color:var(--c-red)}
+.il-inq{margin-top:10px;color:#F6EFDD;font:700 14px/1.3 var(--font-body);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.il-panel{margin:auto;max-width:680px;background:var(--c-paper);border:3px solid #4A3420;border-radius:6px;padding:22px 28px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.il-panel h2{font:900 34px/1.05 var(--font-title);color:var(--c-burgundy);margin:0 0 8px}
+.il-rank{font:700 28px/1.2 var(--font-hand);color:var(--c-navy)}
+@media (max-width:760px){.il-stage{grid-template-columns:1fr}.il-person{display:none}}
+@media (prefers-reduced-motion:reduce){.il-person,.il-person.in{transition:none;animation:none}.il-stamp{transition:none}}
 </style>
 <div id="app"></div>
 <script>
@@ -1051,6 +1099,54 @@ catchSets: {
   {p:"die Unabhängigkeit",a:"independence"},{p:"leiden unter",a:"to suffer from"},{p:"der Nachname",a:"last name"}]}
 },
 
+/* Inspection Line: Vokabelrunde zu Unit 2 (ohne Story). Pro Schicht 12 zufällige Wörter.
+   de = Deutsch, en = Lösung, alt = weitere richtige Lösungen, def = einfache englische Erklärung.
+   VORLÄUFIGE LISTE: bitte mit dem Vokabelverzeichnis von Green Line 4, Unit 2 abgleichen. */
+vocabgame: {
+ title:"Inspection Line", place:"Ellis Island · 1901", perShift:12,
+ intro:"It's 1901 and you are an inspector at Ellis Island. Check every traveller's card. A wrong answer gets a chalk mark, and the traveller comes back later.",
+ introDe:"Tipp: Falsche Wörter kommen in derselben Schicht wieder, bis du sie kannst. Am Ende bekommst du deine Lernliste.",
+ travellers:["Anna Nowak · Poland","Giuseppe Russo · Italy","Ingrid Larsen · Norway","Patrick Byrne · Ireland","Rosa Klein · Austria","Mikhail Petrov · Russia",
+  "Eleni Pappas · Greece","Karl Becker · Germany","Sofia Lindqvist · Sweden","Jan de Vries · Netherlands","Maria Santos · Portugal","Ferenc Kovács · Hungary",
+  "Bridget Doyle · Ireland","Lena Hoffmann · Germany","Antonio Esposito · Italy","Dorota Wiśniewska · Poland"],
+ words:[
+  {en:"settler",de:"der Siedler, die Siedlerin",def:"a person who goes to live in a new place where not many people live"},
+  {en:"settlement",de:"die Siedlung",def:"a small new village where settlers live"},
+  {en:"pioneer",de:"der Pionier, die Pionierin",def:"one of the first people who go to a new place or do something new"},
+  {en:"stagecoach",de:"die Postkutsche",def:"a big carriage, pulled by horses, that took people and mail"},
+  {en:"rider",de:"der Reiter, die Reiterin",def:"a person on a horse"},
+  {en:"mail",de:"die Post (Briefe)",def:"letters and parcels that are sent to people",alt:["post"]},
+  {en:"instantly",de:"sofort",def:"at once, without waiting",alt:["immediately"]},
+  {en:"bilingual",de:"zweisprachig",def:"able to speak two languages very well"},
+  {en:"way of life",de:"die Lebensweise",def:"how people live every day"},
+  {en:"ancestor",de:"der Vorfahr, die Vorfahrin",def:"a person in your family who lived a long time before you"},
+  {en:"medical examination",de:"die ärztliche Untersuchung",def:"when a doctor checks if you are healthy"},
+  {en:"to pronounce",de:"aussprechen",def:"to say a word in the right way"},
+  {en:"to be descended from",de:"abstammen von",def:"to have a certain person as your ancestor"},
+  {en:"independence",de:"die Unabhängigkeit",def:"when a country is free and not ruled by another country"},
+  {en:"to suffer from",de:"leiden unter",def:"to have an illness, a pain or a problem"},
+  {en:"last name",de:"der Nachname",def:"your family name",alt:["surname","family name"]},
+  {en:"immigrant",de:"der Einwanderer, die Einwanderin",def:"a person who comes to live in a new country"},
+  {en:"to emigrate",de:"auswandern",def:"to leave your country to live in another one"},
+  {en:"to settle",de:"sich niederlassen",def:"to start living in a place for a long time"},
+  {en:"journey",de:"die Reise",def:"a long trip from one place to another"},
+  {en:"crowded",de:"überfüllt",def:"full of people"},
+  {en:"freedom",de:"die Freiheit",def:"when you can do, say and believe what you want"},
+  {en:"to invent",de:"erfinden",def:"to make something completely new for the first time"},
+  {en:"invention",de:"die Erfindung",def:"something new that somebody has made for the first time"},
+  {en:"message",de:"die Nachricht",def:"information that you send to somebody"},
+  {en:"to deliver",de:"zustellen, liefern",def:"to bring letters or things to the person who gets them"},
+  {en:"colony",de:"die Kolonie",def:"an area that is ruled by another country"},
+  {en:"government",de:"die Regierung",def:"the group of people who rule a country"},
+  {en:"community",de:"die Gemeinschaft",def:"a group of people who live together and share things"},
+  {en:"to replace",de:"ersetzen",def:"to put something new in the place of something old"},
+  {en:"citizen",de:"der Bürger, die Bürgerin",def:"a person who belongs to a country by law"},
+  {en:"tradition",de:"die Tradition",def:"something people have done in the same way for a long time"},
+  {en:"harbour",de:"der Hafen",def:"a place by the sea where ships can stay safely",alt:["harbor","port"]},
+  {en:"to escape",de:"fliehen, entkommen",def:"to get away from a bad or dangerous place"}
+ ]
+},
+
 /* Study Hall: freie Übungen ohne Wertung. Öffnen in neuem Tab (Artifacts erlauben keine fremden iframes). */
 studyhall: {
  host:"Ms. Ortiz", asset:"ortiz",
@@ -1058,7 +1154,7 @@ studyhall: {
  items:[
   {title:"Mail Catch", info:"Catch the right word before the mail lands. Four sets.", tag:"Game", game:true},
   {title:"Johan's journey", info:"Drag the words into the story: past perfect, linking words, relative pronouns.", tag:"to-teach · all grammar", url:"https://to-teach.ai/collection/exercises/XL3eW1O9OXqRvmWR12Bi"},
-  {title:"Vocabulary Unit 2", info:"Green Line 4, Unit 2 words", tag:"Vocabulary", url:"https://learningapps.org/187630"},
+  {title:"Inspection Line", info:"Ellis Island, 1901: check the travellers' cards. Unit 2 words.", tag:"Vocabulary", game:"inspect"},
   {title:"Simple past or past perfect?", info:"Decide which action came first.", tag:"Past perfect", url:"https://learningapps.org/view5185353"},
   {title:"Past perfect: different exercises", info:"Several short exercises", tag:"Past perfect", url:"https://learningapps.org/17107976"},
   {title:"What had happened before?", info:"A short learning snack", tag:"Past perfect", url:"https://www.learningsnacks.de/share/6042"},
@@ -1580,6 +1676,128 @@ const RENDER={
   return el;}
 };
 
+/* ---- Inspection Line (Vokabelrunde) ---- */
+function ilNorm(t){return String(t).toLowerCase().replace(/[’`]/g,"'").replace(/[.!?,;:]+$/g,"").replace(/\s+/g," ").trim().replace(/^(to|a|an|the) /,"");}
+function ilDist(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[b.length];}
+function ilPerson(seed,marks){
+  /* Scherenschnitt-Silhouette (wie Porträts um 1900); Kreidezeichen auf dem Mantel wie bei den echten Inspektionen */
+  const ink="#141A2B",hat=seed%4,woman=seed%2===1,bag=seed%3;
+  const hats=[`<path d="M62 40 L138 40 L134 33 L124 33 L122 6 Q100 0 78 6 L76 33 L66 33 Z"/>`,
+    `<path d="M58 40 Q60 20 100 14 Q140 20 142 40 Z"/>`,
+    `<path d="M56 38 Q100 26 144 38 L140 44 L60 44 Z"/><path d="M74 38 Q76 14 100 12 Q124 14 126 38 Z"/>`,
+    `<path d="M66 44 Q64 10 100 8 Q136 10 134 44 Q122 30 100 30 Q78 30 66 44 Z"/>`];
+  const body=woman?`<path d="M58 118 Q100 98 142 118 L176 292 L24 292 Z"/>`:`<path d="M54 118 Q100 98 146 118 L158 292 L42 292 Z"/>`;
+  const luggage=bag===0?`<rect x="140" y="214" width="50" height="40" rx="4"/><path d="M155 214 Q165 200 175 214" fill="none" stroke="${ink}" stroke-width="5"/>`
+    :bag===1?`<path d="M4 230 Q4 206 30 206 Q56 206 56 230 L52 262 L8 262 Z"/>`:`<rect x="146" y="180" width="38" height="84" rx="6"/>`;
+  const chalk=marks?`<text x="100" y="190" text-anchor="middle" font-family="Caveat,cursive" font-size="58" font-weight="700" fill="#F4EFE2" opacity=".92">${["X","E","L"].slice(0,Math.min(marks,3)).join(" ")}</text>`:"";
+  return `<svg viewBox="0 0 200 300" aria-hidden="true"><ellipse cx="100" cy="294" rx="80" ry="6" fill="rgba(0,0,0,.35)"/>
+    <g fill="${ink}"><ellipse cx="100" cy="60" rx="24" ry="28"/><path d="M88 82 L112 82 L114 106 L86 106 Z"/>${body}${hats[hat]}${luggage}</g>${chalk}</svg>`;
+}
+function startInspection(onExit){
+  const V=CONTENT.vocabgame;onExit=onExit||showStudyHall;
+  const wrap=h("div",{class:"il-wrap",style:themeStyle("r1")});
+  const stop=h("button",{onclick:onExit},"Back");
+  wrap.append(h("div",{class:"il-hud"},h("div",{},h("small",{},V.place),h("h2",{},V.title)),h("div",{style:"flex:1"}),stop),
+    h("div",{class:"il-panel"},h("h2",{},"Your shift starts now"),h("p",{},V.intro),h("p",{class:"muted"},V.introDe),
+      h("ul",{},h("li",{},"Check the card: is the translation right?"),h("li",{},"Fill in the form: write the English word."),h("li",{},"Listen to the traveller: which word does the definition describe?")),
+      S.inspectBest?h("p",{class:"muted"},`Your best shift: ${S.inspectBest} of ${V.perShift} at the first try.`):null,
+      h("div",{class:"row",style:"justify-content:flex-end"},h("button",{id:"ilStart",class:"primary",onclick:()=>runInspection(onExit)},"Open the gate →"))));
+  screen(wrap);
+}
+function runInspection(onExit){
+  const V=CONTENT.vocabgame;const words=shuffle(V.words.slice()).slice(0,V.perShift);const names=shuffle(V.travellers.slice());
+  const types=["pair","spell","def"];
+  const queue=words.map((w,i)=>({w,id:i,type:types[(i+Math.floor(Math.random()*3))%3],name:names[i%names.length],seed:i*7+3,marks:0,back:false}));
+  const G={first:0,score:0,streak:0,done:new Set(),missed:new Map(),total:queue.length};
+  const line=h("div",{class:"il-line","aria-label":"travellers waiting"});
+  const score=h("div",{class:"il-score"});
+  const person=h("div",{class:"il-person"});const card=h("div",{class:"il-card"});const inq=h("div",{class:"il-inq"});
+  const wrap=h("div",{class:"il-wrap",style:themeStyle("r1")},
+    h("div",{class:"il-hud"},h("div",{},h("small",{},V.place),h("h2",{},V.title)),line,score,h("button",{onclick:onExit},"Stop")),
+    h("div",{class:"il-stage"},person,h("div",{},card,inq)));
+  screen(wrap);
+  function hud(){
+    line.replaceChildren(...[...Array(G.total).keys()].map(i=>h("i",{class:G.done.has(i)?"done":queue.some(q=>q.id===i&&q.back)?"back":""})));
+    score.replaceChildren(String(G.score),h("span",{},G.streak>1?`streak ${G.streak}`:"points"));
+    const waiting=queue.filter(q=>q.back).length;inq.textContent=waiting?`Inquiry room: ${waiting} traveller${waiting>1?"s":""} will come back.`:"";
+  }
+  function next(){
+    if(!queue.length)return finish();
+    const t=queue.shift();G.cur=t;t.tries=0;
+    person.className="il-person";person.innerHTML=ilPerson(t.seed,t.marks);void person.offsetWidth;person.classList.add("in");
+    const stamp=h("div",{class:"il-stamp"});const fb=h("div",{class:"il-fb",role:"status"});
+    const head=h("div",{class:"head"},h("span",{},"Inspection card"),h("span",{},t.back?"Second check":`No. ${String(t.id+1).padStart(2,"0")}`));
+    const body=t.type==="pair"?pairTask(t,stamp,fb):typeTask(t,stamp,fb);
+    card.replaceChildren(stamp,head,h("div",{class:"il-name"},t.name),...body,fb);hud();
+    const inp=card.querySelector("input");if(inp)setTimeout(()=>inp.focus({preventScroll:true}),350);
+  }
+  function pairTask(t,stamp,fb){
+    const right=Math.random()<.5;const other=V.words.filter(w=>w!==t.w);const shown=right?t.w.de:other[Math.floor(Math.random()*other.length)].de;
+    const decide=yes=>{btns.forEach(b=>b.disabled=true);const ok=yes===right;
+      if(ok){fb.className="il-fb ok";fb.textContent=right?"Correct! The card is right.":`Well spotted! ${t.w.en} = ${t.w.de}`;pass(t,stamp,10);}
+      else{fb.className="il-fb bad";fb.textContent=`Careful: ${t.w.en} = ${t.w.de}`;fail(t,stamp);}};
+    const btns=[h("button",{class:"admit",id:"ilAdmit",onclick:()=>decide(true)},"✓ Right: admit"),h("button",{class:"hold",id:"ilHold",onclick:()=>decide(false)},"✗ Wrong: hold")];
+    return [h("div",{class:"il-task"},"Is the translation on the card right?"),
+      h("div",{class:"il-pair"},h("div",{class:"il-q"},h("small",{},"English"),t.w.en),h("div",{class:"il-q"},h("small",{},"German"),shown)),
+      h("div",{class:"il-btns"},...btns)];
+  }
+  function typeTask(t,stamp,fb){
+    const ans=t.w.en,ok=[ans,...(t.w.alt||[])].map(ilNorm);
+    let shownLetters=1;
+    const hintEl=h("div",{class:"il-hint","aria-hidden":"true"});
+    const drawHint=()=>{let n=0;hintEl.replaceChildren(...ans.split(" ").map(part=>h("span",{class:"wd"},...[...part].map(ch=>h("i",{},n++<shownLetters?ch:"")))));};drawHint();
+    const inp=h("input",{type:"text",id:"ilInput",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false","aria-label":"English word",placeholder:"English word"});
+    const check=h("button",{class:"primary",id:"ilCheck",type:"submit"},"Check");
+    const idk=h("button",{type:"button",id:"ilIdk"},"I don't know");
+    let learning=false;
+    const form=h("form",{class:"il-form",onsubmit:e=>{e.preventDefault();const v=ilNorm(inp.value);if(!v)return;
+      if(learning){if(ok.includes(v)){fb.className="il-fb ok";fb.textContent="Good. Now you know it.";inp.disabled=check.disabled=true;setTimeout(()=>leave(false),700);}else{fb.className="il-fb bad";fb.textContent=`Copy it exactly: ${ans}`;}return;}
+      t.tries++;
+      if(ok.includes(v)){inp.disabled=check.disabled=idk.disabled=true;fb.className="il-fb ok";fb.textContent=t.tries===1?"Correct!":"Correct at the second try.";pass(t,stamp,t.tries===1?10:5);return;}
+      const close=ok.some(o=>ilDist(v,o)<=1);
+      if(t.tries<2){fb.className="il-fb bad";fb.textContent=close?"Almost! Check your spelling.":"Not quite. Here is one more letter.";if(!close){shownLetters=Math.min(shownLetters+1,ans.replace(/ /g,"").length-1);drawHint();}inp.select();return;}
+      showAnswer();}},inp,check,idk);
+    idk.onclick=()=>{t.tries=2;showAnswer();};
+    function showAnswer(){learning=true;idk.disabled=true;shownLetters=99;drawHint();fb.className="il-fb bad";fb.textContent=`The answer is „${ans}“. Type it once, then the traveller goes to the inquiry room.`;inp.value="";inp.focus();}
+    function leave(){fail(t,stamp);}
+    const q=t.type==="spell"?h("div",{class:"il-q"},h("small",{},"German"),t.w.de):h("div",{class:"il-q"},h("small",{},"The traveller says"),`“${t.w.def[0].toUpperCase()+t.w.def.slice(1)}.”`);
+    return [h("div",{class:"il-task"},t.type==="spell"?"Fill in the form: write the English word.":"Which English word is it?"),q,hintEl,form];
+  }
+  function pass(t,stamp,pts){
+    if(!t.back&&pts===10)G.first++;
+    G.streak=pts===10?G.streak+1:0;G.score+=pts+(G.streak>2?Math.min(G.streak-2,5)*2:0);G.done.add(t.id);
+    stamp.className="il-stamp ok";stamp.textContent="ADMITTED";void stamp.offsetWidth;stamp.classList.add("on");
+    setTimeout(()=>{person.classList.add("out-ok");setTimeout(next,450);},700);hud();
+  }
+  function fail(t,stamp){
+    G.streak=0;t.marks++;t.back=true;G.missed.set(t.id,t.w);
+    t.type="spell";t.seed=t.seed;queue.splice(Math.min(3,queue.length),0,t);
+    person.innerHTML=ilPerson(t.seed,t.marks);
+    stamp.className="il-stamp bad";stamp.textContent="HOLD";void stamp.offsetWidth;stamp.classList.add("on");
+    const go=h("button",{class:"primary",id:"ilNext",onclick:()=>{go.disabled=true;person.classList.add("out-bad");setTimeout(next,450);}},"Next traveller →");
+    card.append(h("div",{class:"il-btns"},go));go.focus({preventScroll:true});hud();
+  }
+  function finish(){
+    const V=CONTENT.vocabgame;if(G.first>(S.inspectBest||0)){S.inspectBest=G.first;save();}
+    const rank=G.first>=G.total-1?"Chief Inspector":G.first>=Math.round(G.total*.66)?"Inspector":"Junior Clerk";
+    const list=[...G.missed.values()];
+    const txt="Inspection Line: my learning list\n"+list.map(w=>`${w.en} = ${w.de}`).join("\n");
+    const cp=h("button",{id:"ilCopy"},"Copy my learning list");
+    cp.onclick=()=>{const ok=()=>{cp.textContent="Copied!";};const fb=()=>{const ta=h("textarea",{style:"width:100%;min-height:120px;margin-top:8px"});ta.value=txt;cp.after(ta);ta.focus();ta.select();cp.textContent="Selected below. Copy it.";};
+      try{navigator.clipboard.writeText(txt).then(ok,fb);}catch(e){fb();}};
+    screen(h("div",{class:"il-wrap",style:themeStyle("r1")},
+      h("div",{class:"il-hud"},h("div",{},h("small",{},V.place),h("h2",{},V.title))),
+      h("div",{class:"il-panel",style:"max-height:100%;overflow:auto"},h("h2",{},"Shift over!"),
+        h("div",{class:"il-rank"},`Your rank: ${rank}`),
+        h("p",{},`${G.first} of ${G.total} travellers at the first try · ${G.score} points`),
+        list.length?h("div",{},h("p",{style:"margin-bottom:4px"},h("b",{},"Your learning list")," ",h("span",{class:"muted"},"(Lerne diese Wörter bis zur nächsten Stunde.)")),
+          h("ul",{class:"mc-review",id:"ilList"},list.map(w=>h("li",{},h("b",{},w.en),h("span",{},w.de)))),cp)
+          :h("p",{},"No chalk marks today. Perfect shift!"),
+        h("div",{class:"row",style:"justify-content:flex-end;margin-top:14px"},h("button",{onclick:onExit},"Back"),h("button",{class:"primary",id:"ilAgain",onclick:()=>runInspection(onExit)},"New shift")))));
+  }
+  next();
+}
+
 /* ---- Mail Catch (Snowcatch, an die Geschichte angepasst) ---- */
 let catchRaf=0;
 function startCatch(setKey,onExit){
@@ -1849,7 +2067,7 @@ function runBonus(){
 function showStudyHall(){
   const SH=CONTENT.studyhall;
   const cards=SH.items.filter(it=>it.game||(it.url&&/^https:\/\//.test(it.url))).map(it=>it.game
-    ?h("button",{class:"sh-card",onclick:()=>startCatch(null,showStudyHall)},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},"in this game"))
+    ?h("button",{class:"sh-card",onclick:()=>it.game==="inspect"?startInspection(showStudyHall):startCatch(null,showStudyHall)},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},"in this game"))
     :h("a",{class:"sh-card",href:it.url,target:"_blank",rel:"noopener"},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},new URL(it.url).hostname.replace(/^www\./,"")+" ↗")));
   screen(topbar(),h("div",{class:"wrap"},roomBanner("study","Free practice","Study corner"),
     bubble({who:SH.host,asset:SH.asset,text:SH.intro}),
@@ -1876,6 +2094,8 @@ function showTeacher(){
       h("h3",{},"Inhaltsraster (Selbsteinschätzung)"),h("ul",{},W.rubric.map(c=>h("li",{},`${c.t} (${c.p} P)`)))),
     sec("Bonus: Morse Room",h("ol",{},B.words.map(w=>h("li",{},`${w.morse} = ${w.a.toUpperCase()} · ${w.s.replace("___",w.a)}`))),h("p",{class:"muted"},"Ursula bleibt offen: Das Foto hat keinen Ort und kein Datum.")),
     sec("Mail Catch (Snowcatch-Variante)",...Object.values(CONTENT.catchSets).map(s=>h("div",{},h("b",{},s.title+": "),s.items.map(x=>`${x.p} → ${x.a}`).join(" · ")))),
+    sec("Inspection Line: Vokabeln Unit 2",h("p",{class:"muted"},"Vorläufige Liste, bitte mit dem Vokabelverzeichnis abgleichen. Pro Schicht 12 zufällige Wörter, Aufgabentypen: Karte prüfen, Deutsch → Englisch, Definition → Wort."),
+      h("ul",{style:"columns:2"},CONTENT.vocabgame.words.map(w=>h("li",{},h("b",{},w.en),` = ${w.de}`)))),
     sec("Study corner",h("ul",{},CONTENT.studyhall.items.filter(x=>!x.game).map(x=>h("li",{},h("b",{},x.title),": ",x.url)))),
     sec("KI-Prompts (freiwillig)",h("p",{},aiOn()?"Eingeschaltet. Mit ?ki=0 am Link sind alle KI-Angebote ausgeblendet. SuS werden vorher gefragt und müssen eine Datenschutz-Checkliste abhaken, wenn ihr eigener Text mitkopiert wird. Im Test run gibt es kein KI-Feedback in Hall 2.":"Ausgeschaltet."),
       ...[["Report (Newsroom)",CONTENT.aifeedback.report],["Mediation (Hall 2, nach dem Selbstcheck)",CONTENT.aifeedback.mediation]].map(([t,ps])=>h("div",{},h("h3",{style:"margin-top:10px"},t),
