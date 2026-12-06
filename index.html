@@ -796,16 +796,16 @@ rooms: [
    model:"This page is from March 3, 1901, in Bremen. Johan's ship leaves for New York the next morning. His ticket cost 120 marks, which was almost all his money. There had been no work for him in the factory for two years, so his mother wants him to find a better life in America. His sister Ursula is only 16, so she stays with their mother. Johan promises to send her a ticket as soon as he has earned enough money. He is afraid of the long journey, but he is also excited.",
    criteria:["The ship leaves for New York the next morning.","The ticket cost 120 marks, almost all his money.","There has been no work for him in the factory for two years.","Ursula (16) stays with their mother. He promises to send her a ticket when he has enough money.","He is afraid of the journey, but also excited."]},
   {kind:"selfcheck", max:5, area:"M",
-   q:"Page 26: Now without help, like in the test. Tell Tim the five most important points in English.",
-   source:{title:"Seite 26 · Milwaukee, 14. Mai 1901", text:"Seit drei Wochen arbeite ich in einer Brauerei. Mein Chef, Herr Schulz, kommt auch aus Deutschland und spricht mit mir Deutsch. Ich verdiene zehn Dollar in der Woche, mehr als je zuvor in meinem Leben. Ich wohne in einem kleinen Zimmer über einer Bäckerei, morgens riecht es nach frischem Brot. Abends lerne ich Englisch mit einem alten Wörterbuch. Die Wörter sind schwer auszusprechen. Jede Woche spare ich drei Dollar für Ursulas Fahrkarte. Wenn alles gut geht, ist sie zu Weihnachten hier."},
-   model:"This page is from May 14, 1901, in Milwaukee. Johan has worked in a brewery for three weeks. His boss, Mr. Schulz, is also from Germany and speaks German with him. Johan earns ten dollars a week, which is more than ever before. He lives in a small room above a bakery. In the evenings he learns English with an old dictionary, but the words are hard to pronounce. Every week he saves three dollars for Ursula's ticket. He hopes that she will be there by Christmas.",
-   criteria:["He has worked in a brewery for three weeks. His boss is also German.","He earns ten dollars a week, more than ever before.","He lives in a small room above a bakery.","He learns English in the evenings, but pronunciation is hard.","He saves three dollars a week for Ursula's ticket. She could be there by Christmas."]},
-  {kind:"selfcheck", max:5, area:"M",
-   q:"Newspaper article: Ms. Ortiz can't read German. Tell her the five most important points of the article in English.",
+   q:"Newspaper article: Now without help, like in the test. Ms. Ortiz can't read German. Tell her the five most important points of the article in English.",
    source:{title:"Hafenblatt · Bremen · Aus aller Welt", text:"Bremer Auswanderer-Tagebuch taucht in den USA auf. Ein 14-jähriger Schüler aus dem US-Bundesstaat Wisconsin hat verlorene Seiten aus dem Tagebuch seines Ururgroßvaters entdeckt. Johan Förstner war 1901 mit 21 Jahren von Bremen nach New York ausgewandert. Sechs Seiten seines Tagebuchs lagen seit 1952 im Lakeside History Museum in Milwaukee, ohne dass jemand davon wusste. Sie erzählen, wie Förstner in einer Brauerei arbeitete und Geld für die Fahrkarte seiner jüngeren Schwester sparte. Ob sie jemals nach Amerika kam, ist bis heute unklar. Zwischen 1830 und 1974 verließen über sieben Millionen Menschen Europa über Bremerhaven. Das Museum zeigt die Seiten nun in einer neuen Ausstellung. Die Archivarin bittet Familien, auch in Deutschland, alte Briefe und Fotos nicht wegzuwerfen."},
    model:"A newspaper in Bremen wrote about Tim's discovery. A 14-year-old boy from Wisconsin found lost pages from his great-great-grandfather's diary. Johan Förstner had emigrated from Bremen to New York in 1901, when he was 21. Six pages had been in the Lakeside History Museum in Milwaukee since 1952, but nobody knew about them. The pages tell how Johan worked in a brewery and saved money for his younger sister's ticket. Nobody knows if she ever came to America. The museum is now showing the pages, and the archivist asks families in Germany, too, to keep old letters and photos.",
    criteria:["A 14-year-old boy from Wisconsin found lost pages of his great-great-grandfather's diary.","Johan Förstner emigrated from Bremen to New York in 1901, at the age of 21.","Six pages had been in the museum in Milwaukee since 1952.","Johan worked in a brewery and saved money for his sister's ticket. Nobody knows if she came.","The archivist asks families, also in Germany, to keep old letters and photos."],
-   skip:"Not important for Ms. Ortiz: the seven million people who left Europe through Bremerhaven. That's background, not news about the diary."}
+   skip:"Not important for Ms. Ortiz: the seven million people who left Europe through Bremerhaven. That's background, not news about the diary."},
+  {kind:"selfcheck", max:5, area:"M", extra:true,
+   q:"Extra practice: Page 26. Tell Tim the five most important points in English.",
+   source:{title:"Seite 26 · Milwaukee, 14. Mai 1901", text:"Seit drei Wochen arbeite ich in einer Brauerei. Mein Chef, Herr Schulz, kommt auch aus Deutschland und spricht mit mir Deutsch. Ich verdiene zehn Dollar in der Woche, mehr als je zuvor in meinem Leben. Ich wohne in einem kleinen Zimmer über einer Bäckerei, morgens riecht es nach frischem Brot. Abends lerne ich Englisch mit einem alten Wörterbuch. Die Wörter sind schwer auszusprechen. Jede Woche spare ich drei Dollar für Ursulas Fahrkarte. Wenn alles gut geht, ist sie zu Weihnachten hier."},
+   model:"This page is from May 14, 1901, in Milwaukee. Johan has worked in a brewery for three weeks. His boss, Mr. Schulz, is also from Germany and speaks German with him. Johan earns ten dollars a week, which is more than ever before. He lives in a small room above a bakery. In the evenings he learns English with an old dictionary, but the words are hard to pronounce. Every week he saves three dollars for Ursula's ticket. He hopes that she will be there by Christmas.",
+   criteria:["He has worked in a brewery for three weeks. His boss is also German.","He earns ten dollars a week, more than ever before.","He lives in a small room above a bakery.","He learns English in the evenings, but pronunciation is hard.","He saves three dollars a week for Ursula's ticket. She could be there by Christmas."]}
  ],
  diary:{date:"Pages 23 and 26", text:"Two pages in German: Bremen, March 1901, and Milwaukee, May 1901. Now Tim knows that Johan wanted to bring Ursula to America."},
  note:"Johan left Bremen in March 1901. In Milwaukee he worked in a brewery and saved three dollars a week for his sister Ursula's ticket.",
@@ -1098,7 +1098,7 @@ const HALLS=R.filter(r=>!r.writing);
 const isTest=()=>S.mode==="test";
 const unlocked=i=>params.get("all")==="1"||i===0||!!S.stamps[R[i-1].id];
 const allDone=()=>R.every(r=>S.stamps[r.id]);
-const wt=it=>it.max||1;
+const wt=it=>it.extra?0:(it.max||1);
 const roomMax=r=>r.items.reduce((a,it)=>a+wt(it),0);
 const maxPoints=()=>R.reduce((n,r)=>n+roomMax(r),0);
 const total=()=>R.reduce((n,r)=>n+(S.scores[r.id]||0),0);
@@ -1350,6 +1350,7 @@ function openRoom(i){
       h("button",{id:"enterBtn",onclick:()=>r.writing?runReport(r):runRoom(r)},r.writing?"Go to the desk →":"Start →")]})));
 }
 function runRoom(r){
+  if(isTest()&&r.items.some(it=>it.extra))r=Object.assign({},r,{items:r.items.filter(it=>!it.extra)});
   const ctx={tardy:0,res:r.items.map(()=>({tries:0,done:false,pts:0})),helpShown:false};
   const help=h("div",{});
   const finishBtn=h("button",{id:"finishBtn",class:"primary",disabled:true,onclick:()=>{ctx.left=true;
@@ -1373,8 +1374,8 @@ function runRoom(r){
     right(idx,el,fb,note){const st=ctx.res[idx];if(st.done)return;st.tries++;st.pts=st.tries===1?1:0;st.note=note;lockItem(idx,el,fb,true);},
     soft(idx,el,fb,msg){el.className="item";fb.className="fb";fb.textContent=msg;ctx.res[idx].softUsed=true;},
     softUsed(idx){return !!ctx.res[idx].softUsed;},
-    custom(idx,el,fb,n){const st=ctx.res[idx];st.tries=1;st.pts=n;st.done=true;el.className="item ok";
-      fb.className="fb ok";fb.textContent=`${n} of ${wt(r.items[idx])} points (your own check).`;check();}
+    custom(idx,el,fb,n){const st=ctx.res[idx],it=r.items[idx];st.tries=1;st.pts=it.extra?0:n;st.done=true;el.className="item ok";
+      fb.className="fb ok";fb.textContent=it.extra?`${n} of ${it.criteria.length} key points. Extra practice: no points, just for you.`:`${n} of ${wt(it)} points (your own check).`;check();}
   };
   function check(){if(ctx.res.every(x=>x.done))finishBtn.disabled=false;}
   function lockItem(idx,el,fb,ok,msg){const st=ctx.res[idx];st.done=true;const it=r.items[idx];
@@ -1517,7 +1518,7 @@ const RENDER={
       it.skip?h("p",{class:"muted"},it.skip):null,
       h("p",{class:"muted",style:"margin:10px 0 4px"},"Compare. Tick every key point that is in YOUR text. Be honest, it's for you."),
       ...it.criteria.map((c,i)=>h("div",{style:"margin:4px 0"},h("label",{},boxes[i]," "+c))),count));}},"I'm done: show the model");
-  el.append(h("div",{},`${idx+1}. `,h("b",{},it.q),h("span",{class:"muted"},` (${it.max} points)`)),
+  el.append(h("div",{},`${idx+1}. `,h("b",{},it.q),h("span",{class:"muted"},it.extra?" (extra practice, no points)":` (${it.max} points)`)),
     it.source?h("div",{class:"diary-de"},h("small",{},it.source.title),h("p",{},it.source.text)):null,
     it.help&&!isTest()?h("p",{class:"wordbank"},h("b",{},"Word bank: "),it.help.join(" · ")):null,
     ta,h("div",{style:"margin-top:8px"},show),crit,fb);
@@ -1810,9 +1811,9 @@ function showTeacher(){
   const sec=(t,...k)=>h("div",{class:"task"},h("h2",{},t),...k);
   screen(h("div",{class:"wrap"},
     h("h1",{},"The Missing Pages: Lehrkraftansicht"),
-    h("p",{},`${maxPoints()} Punkte in fünf Sälen (Grammatik, Mediation, Fakten). Bericht: 12 Inhaltspunkte als Selbsteinschätzung. Code MPT-4059-W09-XX: Test run, 40 von 59 Punkten, Berichtsinhalt 9 von 12. MPP = Practice. Punkte nur für richtige Antworten im ersten Versuch. Test run: jeder Saal nur einmal. Practice: ab 5 Fehlern in einem Saal „Archive duty“ (falsche Aufgaben wiederholen, Punkte bleiben). Mail Catch nur im Practice-Modus, ohne Wertung.`),
+    h("p",{},`${maxPoints()} Punkte in fünf Sälen (Grammatik, Mediation, Fakten). Bericht: 12 Inhaltspunkte als Selbsteinschätzung. Code MPT-4054-W09-XX: Test run, 40 von 54 Punkten, Berichtsinhalt 9 von 12. MPP = Practice. Punkte nur für richtige Antworten im ersten Versuch. Test run: jeder Saal nur einmal. Practice: ab 5 Fehlern in einem Saal „Archive duty“ (falsche Aufgaben wiederholen, Punkte bleiben). Mail Catch nur im Practice-Modus, ohne Wertung.`),
     ...R.filter(r=>!r.writing).map(r=>sec(`${r.hall}: ${r.name} (${{G1:"Past perfect",G2:"Adverbial clauses",G3:"Relative clauses",M:"Mediation"}[r.area]})`,h("p",{},h("b",{},"Aufgabe: "),r.task),
-      h("ol",{},r.items.map(it=>h("li",{},it.source?h("div",{class:"diary-de"},h("small",{},it.source.title),h("p",{},it.source.text)):null,h("div",{class:"muted"},itemLabel(it)),h("div",{},"→ "+solText(it)),
+      h("ol",{},r.items.map(it=>h("li",{},it.extra?h("b",{},"Nur im Practice-Modus, ohne Punkte:"):null,it.source?h("div",{class:"diary-de"},h("small",{},it.source.title),h("p",{},it.source.text)):null,h("div",{class:"muted"},itemLabel(it)),h("div",{},"→ "+solText(it)),
         it.criteria?h("ul",{},it.criteria.map(c=>h("li",{},c))):null))),
       h("p",{class:"muted"},h("b",{},r.diary.date+": "),r.diary.text))),
     sec("Newsroom: Report",h("p",{},W.situation),notesTable(),h("h3",{style:"margin-top:12px"},"Musterbericht"),...markModel(W.model),
