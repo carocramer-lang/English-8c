@@ -18,7 +18,7 @@ URL-Parameter: ?teacher=1  Lehrkraftansicht mit allen Lösungen
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bitter:wght@500;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Caveat:wght@600;700&family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 /* ===== 1. DESIGN TOKENS (übernommen aus Seven Periods) ===== */
 :root {
@@ -42,9 +42,11 @@ URL-Parameter: ?teacher=1  Lehrkraftansicht mit allen Lösungen
   --c-line: #D1C2A5;
   --c-accent: var(--c-burgundy);
 
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-display: 'Bitter', Georgia, serif;            /* Slab wie alte Plakate und Pässe */
+  --font-title: 'Playfair Display', Georgia, serif;     /* Zeitungsköpfe um 1900 */
+  --font-ink: 'Pinyon Script', cursive;                 /* Johans Tintenschrift */
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-hand: 'Permanent Marker', cursive;
+  --font-hand: 'Caveat', cursive;                       /* Tims Notizen */
 
   --fs-body: 18px;
   --fs-h1: 38px;
@@ -86,6 +88,7 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 .4em; color: var(--c-navy); text-transform: uppercase; letter-spacing: 0.5px; }
+h1, h2 { font-family: var(--font-title); font-weight: 900; letter-spacing: 1px; }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
@@ -286,7 +289,7 @@ input[type=text], textarea {
   padding: 4px 10px 4px 8px;
   transform: rotate(-1deg);
 }
-.hallpass > b { font-family: var(--font-hand); font-weight: 400; color: var(--c-burgundy); font-size: 15px; letter-spacing: .5px; margin-right: 2px; }
+.hallpass > b { font-family: var(--font-hand); font-weight: 700; color: var(--c-burgundy); font-size: 21px; letter-spacing: .5px; margin-right: 2px; }
 .stamp { width: 30px; height: 30px; border: 1.5px dashed #B9A986; color: #B9A986; font-size: 9px; font-family: var(--font-display); }
 .stamp.on {
   background: transparent; color: var(--c-burgundy); border: 2.5px solid var(--c-burgundy);
@@ -304,7 +307,7 @@ input[type=text], textarea {
   display: inline-flex; align-items: baseline; gap: 6px;
 }
 .tardy-badge .lbl { font-family: var(--font-display); font-size: 12px; letter-spacing: 1px; }
-.tardy-badge .n { font-family: var(--font-hand); color: var(--c-red); font-size: 20px; line-height: 1; }
+.tardy-badge .n { font-family: var(--font-hand); font-weight: 700; color: var(--c-red); font-size: 27px; line-height: 1; }
 /* Hallway: wall with lockers, wooden floor, doors in the wall */
 .hallway-container {
   background:
@@ -332,13 +335,13 @@ input[type=text], textarea {
     repeating-linear-gradient(var(--c-paper) 0 31px, #BFD3E6 31px 32px);
   padding-left: 70px; border-color: var(--c-navy);
 }
-.panel.notebook h2 { font-family: var(--font-hand); text-transform: none; font-weight: 400; color: var(--c-navy); }
+.panel.notebook h2 { font-family: var(--font-hand); text-transform: none; font-weight: 700; font-size: 34px; letter-spacing: 0; color: var(--c-navy); }
 .notebook .gcard { background: transparent; border: 0; border-bottom: 1px dashed var(--c-line); border-radius: 0; box-shadow: none; }
-.gcard .term { font-family: var(--font-hand); font-size: 20px; }
+.gcard .term { font-family: var(--font-hand); font-weight: 700; font-size: 25px; line-height: 1.1; }
 /* Rule card: Zach's clipboard */
 .rule { position: relative; background: var(--c-paper); border: 3px solid var(--c-wood); border-top-width: 16px; border-radius: 6px; }
 .rule::before { content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 64px; height: 12px; background: #9AA3AE; border-radius: 3px; }
-.rule > b { font-family: var(--font-hand); font-weight: 400; font-size: 20px; color: var(--c-burgundy); }
+.rule > b { font-family: var(--font-hand); font-weight: 700; font-size: 26px; color: var(--c-burgundy); }
 
 /* ===== HALLWAY: exit door with period signs, tiles for the other periods ===== */
 .exit-hero {
@@ -466,18 +469,47 @@ video.vn-actor { aspect-ratio: 4 / 3; width: auto; object-fit: cover; object-pos
   background: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--bgimg, none) var(--pos, center 38%) / cover no-repeat, #E8D9B8; }
 .room-banner .vn-sign { top: 50%; transform: translateY(-50%); font-size: 20px; }
 .room-banner .vn-mark { top: 10px; font-size: 64px; }
-.start-screen { background: linear-gradient(rgba(245,230,196,.55), rgba(245,230,196,.92) 70%), var(--bgimg) center / cover no-repeat; }
-.start-card { background: var(--c-paper); border: 4px solid var(--c-navy); border-radius: 6px; padding: 26px 34px 22px; box-shadow: 10px 10px 0 rgba(30,45,74,.35); transform: rotate(-1deg); max-width: 640px; }
-.start-card .kicker { font: 700 13px/1 var(--font-body); letter-spacing: 3px; text-transform: uppercase; color: var(--c-navy); }
-.start-card h1 { font-size: 64px; color: var(--c-burgundy); margin: 6px 0 2px; text-shadow: 3px 3px 0 rgba(234,168,22,.6); }
-.start-card .sub { font: 400 20px/1.3 var(--font-hand); color: var(--c-navy); }
+/* Startbildschirm: Museumsbild groß, Titel als Museumsschild unten links, Kofferanhänger rechts */
+.start-screen { padding: 0; position: relative; overflow: hidden;
+  background: linear-gradient(90deg, rgba(30,45,74,0) 0 55%, rgba(30,45,74,.55) 100%), linear-gradient(0deg, rgba(40,28,14,.45) 0, rgba(40,28,14,0) 45%), var(--bgimg, none) center 30% / cover no-repeat, var(--c-cream); }
+.st-stage { flex: 1; display: grid; grid-template-columns: 1fr minmax(270px, 310px); gap: 24px; padding: 22px 26px 22px 22px; min-height: 0; }
+.st-left { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-width: 0; }
+.st-plaque { position: relative; max-width: 590px; background: var(--c-paper); border: 3px solid var(--c-ink-brown, #4A3420); border-radius: 4px; padding: 22px 30px 18px;
+  box-shadow: 0 0 0 6px var(--c-paper), 0 0 0 8px #B9A986, 10px 12px 0 8px rgba(30,20,10,.35); transform: rotate(-1deg); }
+.st-plaque .kicker { font: 700 12px/1.3 var(--font-display); letter-spacing: 3px; text-transform: uppercase; color: var(--c-ink-brown, #4A3420); }
+.st-plaque h1 { font: 900 60px/0.98 var(--font-title); color: var(--c-burgundy); margin: 8px 0 6px; letter-spacing: 1px; }
+.st-plaque h1 i { display: block; font: italic 700 26px/1 var(--font-title); color: var(--c-navy); text-transform: none; letter-spacing: 0; margin-bottom: 2px; }
+.st-plaque .sub { font: 700 25px/1.2 var(--font-hand); color: var(--c-navy); margin: 0 0 12px; max-width: 420px; }
+.st-rule { height: 0; border-top: 3px double #B9A986; margin: 4px 0 10px; }
+.st-guide { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.st-guide b { font: 700 11px/1 var(--font-display); letter-spacing: 2px; text-transform: uppercase; color: var(--c-ink-brown, #4A3420); margin-right: 4px; }
+.st-guide span { font: 700 13px/1 var(--font-display); color: var(--c-navy); background: #FFF; border: 1.5px solid var(--c-navy); border-radius: 999px; padding: 5px 10px; }
+.st-photo { position: absolute; right: -34px; top: -58px; width: 104px; border: 6px solid #FFF; border-bottom-width: 20px; box-shadow: 3px 5px 10px rgba(0,0,0,.4); transform: rotate(7deg); }
+.st-photo + .st-pin { position: absolute; right: 8px; top: -64px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #E04A5F, var(--c-burgundy)); box-shadow: 1px 2px 2px rgba(0,0,0,.4); }
+.st-side { display: flex; flex-direction: column; justify-content: center; gap: 18px; min-height: 0; }
+.st-tag { position: relative; display: block; width: 100%; min-height: 0; text-align: left; padding: 14px 16px 14px 50px; border-radius: 8px 14px 14px 8px;
+  background: linear-gradient(#FBF4DF, #EFE2BF); border: 2px solid #8A6A3E; color: var(--c-ink); box-shadow: 0 6px 0 rgba(30,20,10,.45); transform: rotate(-1.5deg); }
+.st-tag:nth-of-type(even) { transform: rotate(1.2deg); }
+.st-tag::before { content: ""; position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #3A2C1C; box-shadow: 0 0 0 4px #C9B48A; }
+.st-tag::after { content: ""; position: absolute; left: -34px; top: 50%; width: 58px; height: 2px; background: #E9DCC0; transform: rotate(-14deg); transform-origin: right center; box-shadow: 0 1px 1px rgba(0,0,0,.4); }
+.st-tag .t { display: block; font: 800 24px/1.05 var(--font-display); text-transform: uppercase; letter-spacing: 1px; color: var(--c-navy); }
+.st-tag .d { display: block; margin-top: 5px; font: 400 15px/1.3 var(--font-body); color: var(--c-muted); }
+.st-tag.go { background: linear-gradient(#FFD45C, #EAA816); border-color: #7A5A1E; }
+.st-tag.go .t { color: var(--c-burgundy); }
+.st-tag:active { transform: translateY(3px) rotate(-1deg); box-shadow: 0 3px 0 rgba(30,20,10,.45); }
+.st-note { font-size: 14px; line-height: 1.35; color: #FFF; background: rgba(30,45,74,.82); border-radius: 8px; padding: 10px 12px; }
+.st-reset { align-self: flex-end; min-height: 36px; font-size: 12px; padding: .3em .9em; }
+@media (max-width: 760px) {
+  .st-stage { grid-template-columns: 1fr; padding: 16px; }
+  .st-plaque h1 { font-size: 42px; }
+  .st-photo, .st-pin { display: none; }
+}
 @media (max-width: 640px) {
   .vn-stage { min-height: 380px; }
   .vn-actor { height: 46%; top: 12%; bottom: auto; left: 6%; max-width: 70%; }
   img.vn-actor.wide { width: 80%; max-width: 80%; height: auto; }
   .vn-bubble { left: 4%; right: 4%; width: auto; bottom: 4%; font-size: 16px; }
   .vn-bubble::before, .vn-bubble::after { display: none; }
-  .start-card h1 { font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .vn-actor, .vn-bubble { animation: none; } }
 
@@ -488,7 +520,6 @@ video.vn-actor { aspect-ratio: 4 / 3; width: auto; object-fit: cover; object-pos
   .write-grid { grid-template-columns: 1fr; }
   .scene { gap: 12px; }
   .scene .asset, .scene .avatar-badge { width: 56px !important; height: 56px !important; }
-  .start-title { font-size: 38px !important; }
   .door { flex-basis: 128px; min-height: 230px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -605,7 +636,7 @@ html,body{background:var(--c-navy)}
 .diary-page small{font:700 12px/1 var(--font-body);letter-spacing:1px;color:var(--c-burgundy);text-transform:uppercase}
 .diary-page p{margin:8px 0 0;font:400 19px/1.55 var(--font-type);color:var(--c-ink-brown)}
 .diary-photo{float:right;width:84px;margin:0 0 8px 14px;border:5px solid #FFF;border-bottom-width:14px;box-shadow:2px 3px 6px rgba(0,0,0,.3);transform:rotate(4deg)}
-.diary-sig{position:absolute;right:20px;bottom:6px;font:400 18px/1 var(--font-hand);color:var(--c-ink-brown)}
+.diary-sig{position:absolute;right:20px;bottom:4px;font:400 30px/1 var(--font-ink);color:var(--c-ink-brown)}
 
 /* Report */
 .tablewrap{overflow-x:auto}
@@ -682,6 +713,8 @@ const PRON_THING=/^(who)\b/;
 const CONTENT = {
 title: "The Missing Pages",
 subtitle: "Find Johan's lost diary pages before the museum closes.",
+titleKicker: "A family story from 1901",
+startGuide: ["Past perfect","Linking words","Relative clauses","Mediation","Report"],
 
 intro: [
  {who:"Tim", asset:"tim", text:"Hi, I'm Tim. Remember the old diary from my attic? It belonged to Johan Förstner, my great-great-grandfather. He came to America in 1901."},
@@ -1198,17 +1231,23 @@ function roomBanner(themeKey,kicker,title){
 /* ---- Start ---- */
 function showStart(){
   const hasSave=S.mode&&S.introDone;
-  screen(h("div",{class:"wrap start-screen",style:"align-items:center;justify-content:center;text-align:center;"+(ASSETS.bg_museum?`--bgimg:url(${ASSETS.bg_museum})`:"")},
-    h("div",{class:"start-card"},h("div",{class:"kicker"},"Lakeside History Museum · Milwaukee"),
-      h("h1",{class:"start-title"},CONTENT.title),
-      h("p",{class:"sub"},CONTENT.subtitle)),
-    h("p",{class:"muted",style:"max-width:560px;margin:18px auto 0;font-size:15px"},"Dein Spielstand bleibt nur auf diesem iPad. Öffne das Spiel immer im selben Browser."),
-    hasSave?h("div",{style:"margin:12px"},h("button",{id:"continueBtn",class:"primary",style:"font-size:20px",onclick:showMap},"Continue")):null,
-    h("div",{class:"row",style:"justify-content:center;margin-top:16px"},
-      h("button",{id:"practiceBtn",style:"width:250px;padding:16px",onclick:()=>startMode("practice")},h("h3",{},"Practice"),h("div",{class:"muted"},"Mit Hilfen und mehreren Versuchen")),
-      h("button",{id:"testBtn",style:"width:250px;padding:16px",onclick:()=>startMode("test")},h("h3",{},"Test run"),h("div",{class:"muted"},"Wie die Klassenarbeit: ein Versuch, keine Hilfen"))),
-    h("div",{style:"margin-top:30px"},
-      h("button",{style:"font-size:12px",onclick:()=>ask("Delete all progress on this iPad?",()=>{try{localStorage.removeItem(KEY);}catch(e){}S=fresh();showStart();},"Delete")},"Reset progress"))));
+  const tag=(id,cls,t,d,fn)=>h("button",{id,class:"st-tag"+(cls?" "+cls:""),onclick:fn},h("span",{class:"t"},t),h("span",{class:"d"},d));
+  screen(h("div",{class:"wrap start-screen",style:ASSETS.bg_museum?`--bgimg:url(${ASSETS.bg_museum})`:""},
+    h("div",{class:"st-stage"},
+      h("div",{class:"st-left"},
+        h("div",{class:"st-plaque"},
+          ASSETS.johan?h("img",{class:"st-photo",src:ASSETS.johan,alt:"Johan Förstner, 1901"}):null,ASSETS.johan?h("span",{class:"st-pin"}):null,
+          h("div",{class:"kicker"},"Lakeside History Museum · Milwaukee"),
+          h("h1",{class:"start-title"},h("i",{},CONTENT.titleKicker),CONTENT.title),
+          h("p",{class:"sub"},CONTENT.subtitle),
+          h("div",{class:"st-rule"}),
+          h("div",{class:"st-guide"},h("b",{},"In the halls"),CONTENT.startGuide.map(g=>h("span",{},g))))),
+      h("div",{class:"st-side"},
+        hasSave?tag("continueBtn","go","Continue",isTest()?"Weiter im Test run":"Weiter im Practice-Modus",showMap):null,
+        tag("practiceBtn","","Practice","Mit Hilfen und mehreren Versuchen",()=>startMode("practice")),
+        tag("testBtn","","Test run","Wie die Klassenarbeit: ein Versuch, keine Hilfen",()=>startMode("test")),
+        h("p",{class:"st-note"},"Dein Spielstand bleibt nur auf diesem iPad. Öffne das Spiel immer im selben Browser."),
+        h("button",{class:"st-reset",onclick:()=>ask("Delete all progress on this iPad?",()=>{try{localStorage.removeItem(KEY);}catch(e){}S=fresh();showStart();},"Delete")},"Reset progress")))));
 }
 function startMode(m,sure){
   if(!sure&&S.mode&&S.mode!==m&&Object.keys(S.stamps).length)return ask("Switching mode resets your progress. Continue?",()=>startMode(m,true));
