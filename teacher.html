@@ -1084,18 +1084,18 @@ aifeedback: {
   "Ich habe meinen Eltern Bescheid gesagt, dass ich ein KI-Tool benutze."
  ],
  report:[
-  {id:"feedback", title:"Erst loben, dann verbessern", tag:"mit deinem Text", uses:"mine",
-   desc:"Zwei Stärken, drei Fehler mit Regel, aber ohne fertige Lösung.",
-   text:"Du bist ein freundlicher Englisch-Tutor für eine Schülerin oder einen Schüler der Klasse 8 (Niveau A2/B1). Unten steht mein englischer Zeitungsbericht (report) über eine Museumsgeschichte. Alle Namen darin sind erfunden.\nRegeln für dich: Schreibe meinen Text NICHT neu und gib mir keine fertigen Sätze. Frag mich nicht nach persönlichen Daten. Antworte kurz und auf Deutsch, englische Beispiele sind okay.\n1. Nenne zwei Dinge, die mir gut gelungen sind.\n2. Nenne genau drei Fehler oder Schwächen, vor allem bei past perfect, relative clauses (mit und ohne Kommas) und Konjunktionen wie although oder as soon as. Zitiere die Stelle und nenne die Regel, aber korrigiere sie nicht.\n3. Sag mir, ob mein Bericht sachlich ist (keine eigene Meinung).\n4. Frag mich zum Schluss, welchen Fehler ich zuerst selbst verbessern möchte, und prüfe meine Verbesserung."},
-  {id:"detective", title:"Fehler-Detektiv", tag:"mit deinem Text", uses:"mine",
-   desc:"Die KI gibt Tipps, du findest den Fehler selbst. Danach eine Mini-Übung.",
-   text:"Lass uns ein Spiel spielen: Ich bin Fehler-Detektiv, du bist mein Englisch-Tutor (Klasse 8, Niveau A2/B1). Unten steht mein englischer Text. Alle Namen darin sind erfunden.\n1. Such meinen wichtigsten Grammatikfehler. Verrate ihn nicht: Sag mir nur, in welchem Satz er steckt, und gib mir einen Tipp.\n2. Warte auf meine Korrektur. Stimmt sie, lobe mich kurz. Stimmt sie nicht, gib mir einen zweiten, genaueren Tipp.\n3. Erkläre die Regel danach in zwei oder drei einfachen Sätzen auf Deutsch.\n4. Gib mir eine Mini-Übung mit drei neuen Sätzen zu genau diesem Fehler. Warte auf meine Antworten und prüfe sie.\n5. Mach dann mit dem nächsten Fehler weiter, höchstens drei Runden.\nSchreibe meinen Text nicht neu und frag mich nicht nach persönlichen Daten."},
-  {id:"quiz", title:"Quiz aus meinen Fehlern", tag:"mit deinem Text", uses:"mine",
-   desc:"Die KI macht aus deinen Fehlern ein Quiz mit fünf Fragen und zählt Punkte.",
-   text:"Du bist Quizmaster für Englisch, Klasse 8 (Niveau A2/B1). Unten steht mein englischer Text. Alle Namen darin sind erfunden. Finde heraus, welche Grammatik mir noch schwerfällt, zum Beispiel past perfect, relative clauses, Kommas oder Konjunktionen. Zeig mir meinen Text nicht korrigiert.\nMach daraus ein Quiz mit fünf Fragen. Benutze neue Sätze über Einwanderer in den USA um 1900, nicht meine Sätze. Mische die Formate: Multiple Choice, Lückensatz und „Finde den Fehler“.\nStell immer nur eine Frage und warte auf meine Antwort. Sag mir nach jeder Antwort kurz auf Deutsch, ob sie stimmt und warum. Zähle meine Punkte mit. Sag mir am Ende, was ich gut kann und was ich noch üben sollte. Sei motivierend, aber ehrlich. Frag mich nicht nach persönlichen Daten."},
-  {id:"check", title:"KI-Antwort prüfen", tag:"ohne deinen Text", uses:"none",
-   desc:"Die KI baut Fehler ein, du findest sie. Ganz ohne deinen Text.",
-   text:"Schreibe sechs kurze englische Sätze über Einwanderer in den USA um 1900 (Niveau A2/B1). Benutze past perfect, relative clauses und Konjunktionen wie although. Baue drei typische Fehler ein (zum Beispiel ein fehlendes Komma bei einem non-defining relative clause), aber verrate nicht, welche. Frag mich danach, welche Fehler ich gefunden habe, und sag mir auf Deutsch, ob ich richtig liege."}
+  {id:"repfeedback", title:"Feedback zum Bericht", tag:"Notizen + dein Bericht", uses:"both",
+   desc:"Fehlen Fakten? Ist er sachlich? Fragen statt Lösungen, dann eine Mini-Übung.",
+   text:"Du bist ein freundlicher Englisch-Tutor für eine Schülerin oder einen Schüler der Klasse 8 (Niveau A2/B1). Ich übe, einen Zeitungsbericht (report) zu schreiben. Unten stehen die Aufgabe mit den Notizen des Reporters und mein englischer Bericht. Alle Namen sind erfunden.\nRegeln für dich: Schreibe meinen Text NICHT neu. Gib mir keinen Musterbericht und keine fertigen Sätze. Frag mich nicht nach persönlichen Daten. Antworte kurz und auf Deutsch, englische Beispiele sind okay.\n1. Nenne zwei Dinge, die mir gut gelungen sind.\n2. Aufbau: Sagt meine Überschrift, was passiert ist? Stehen who, what, when und where im ersten Absatz? Kommen die wichtigsten Fakten zuerst? Sag mir nur, was fehlt, nicht wie der Satz lauten soll.\n3. Inhalt: Fehlt ein wichtiger Fakt aus den Notizen? Verrate ihn nicht, sondern stell mir eine Frage dazu (zum Beispiel: „Was weiß man über Ursula?“). Stimmt ein Fakt nicht mit den Notizen überein? Zeig mir nur den Satz.\n4. Stil: Ist mein Bericht sachlich, ohne eigene Meinung? Habe ich ein Zitat richtig eingebaut?\n5. Sprache: Nenne höchstens drei Fehler, vor allem bei past perfect, relative clauses (mit und ohne Kommas) und linking words wie although oder as soon as. Zitiere die Stelle und nenne die Regel, aber korrigiere sie nicht.\n6. Gib mir zu meinem wichtigsten Fehler eine Mini-Übung mit drei neuen Sätzen. Warte auf meine Antworten und prüfe sie dann."},
+  {id:"repfacts", title:"Fakten-Check", tag:"Notizen + dein Bericht", uses:"both",
+   desc:"Die KI sagt nur „5 von 8“. Die fehlenden Fakten findest du mit Tipps selbst.",
+   text:"Lass uns Zeitungsberichte trainieren. Du bist mein Englisch-Tutor (Klasse 8, Niveau A2/B1). Unten stehen die Notizen des Reporters und mein englischer Bericht. Alle Namen sind erfunden.\n1. Bestimme die acht wichtigsten Fakten aus den Notizen, aber verrate sie mir nicht.\n2. Sag mir nur, wie viele davon in meinem Bericht stehen, zum Beispiel „5 von 8“. Wenn ein Fakt in meinem Text falsch ist, sag mir nur, dass es einen gibt. Ich suche ihn selbst.\n3. Hilf mir mit Fragen, die fehlenden Fakten selbst zu finden. Gib pro Fakt höchstens zwei Tipps.\n4. Wenn ich einen Fakt gefunden habe, lass mich einen englischen Satz dazu schreiben und prüfe ihn kurz. Wenn es passt, fordere mich heraus, einen relative clause oder ein linking word einzubauen.\n5. Prüfe zum Schluss die Reihenfolge: Kommt ein wichtiger Fakt zu spät? Lass mich selbst überlegen, wohin er gehört.\nAntworte auf Deutsch. Schreibe meinen Text nicht neu und frag mich nicht nach persönlichen Daten."},
+  {id:"repquiz", title:"Quiz aus meinen Fehlern", tag:"mit deinem Bericht", uses:"mine",
+   desc:"Fünf Quizfragen zu deinen Fehlern und zur Frage: Fakt oder Meinung?",
+   text:"Du bist Quizmaster für Englisch, Klasse 8 (Niveau A2/B1). Unten steht mein englischer Zeitungsbericht. Alle Namen darin sind erfunden. Finde heraus, was mir noch schwerfällt: Grammatik (zum Beispiel past perfect, relative clauses, Kommas oder linking words) und Berichtstil (wichtige Fakten zuerst, keine eigene Meinung). Zeig mir meinen Text nicht korrigiert.\nMach daraus ein Quiz mit fünf Fragen. Benutze neue Sätze über Einwanderer in den USA um 1900, nicht meine Sätze. Mische die Formate: Multiple Choice, Lückensatz, „Finde den Fehler“ und „Fakt oder Meinung?“.\nStell immer nur eine Frage und warte auf meine Antwort. Sag mir nach jeder Antwort kurz auf Deutsch, ob sie stimmt und warum. Zähle meine Punkte mit und sag mir am Ende, was ich gut kann und was ich noch üben sollte. Sei motivierend, aber ehrlich. Frag mich nicht nach persönlichen Daten."},
+  {id:"repcheck", title:"Finde die Fehler der KI", tag:"ohne deinen Text", uses:"none",
+   desc:"Die KI schreibt einen anderen Bericht mit drei Fehlern. Du findest sie.",
+   text:"Erfinde eine kurze Geschichte über eine Einwandererfamilie in den USA um 1900 und schreibe dazu einen englischen Zeitungsbericht mit sechs Sätzen (Niveau A2/B1). Baue genau drei Fehler ein: einen Satz mit eigener Meinung, einen wichtigen Fakt, der zu spät kommt, und einen Grammatikfehler (zum Beispiel beim past perfect oder ein fehlendes Komma bei einem non-defining relative clause). Verrate die Fehler nicht. Frag mich, welche ich gefunden habe, und sag mir dann auf Deutsch, ob ich richtig liege. Zeig mir danach keinen verbesserten Bericht, sondern lass mich die Fehler selbst verbessern."}
  ],
  mediation:[
   {id:"medfeedback", title:"Feedback zur Mediation", tag:"deutscher Text + deine Mediation", uses:"both",
@@ -1568,7 +1568,7 @@ const RENDER={
     const count=h("button",{class:"primary",style:"margin-top:8px",onclick:()=>{count.disabled=true;boxes.forEach(b=>b.disabled=true);
       api.custom(idx,el,fb,boxes.filter(b=>b.checked).length);
       if(aiOn()&&!isTest())count.after(h("button",{class:"ai-open",style:"margin:8px 0 0 10px",
-        onclick:()=>aiOptIn(()=>aiOverlay({prompts:CONTENT.aifeedback.mediation,what:"Mediation",source:it.source,mine:()=>ta.value}))},"KI-Feedback (freiwillig)"));}},"Count my points");
+        onclick:()=>aiOptIn(()=>aiOverlay({prompts:CONTENT.aifeedback.mediation,what:"deine Mediation",source:it.source,mine:()=>ta.value}))},"KI-Feedback (freiwillig)"));}},"Count my points");
     crit.replaceChildren(h("div",{class:"rule",style:"margin-top:12px"},h("b",{},"Model answer"),h("p",{},it.model),
       it.skip?h("p",{class:"muted"},it.skip):null,
       h("p",{class:"muted",style:"margin:10px 0 4px"},"Compare. Tick every key point that is in YOUR text. Be honest, it's for you."),
@@ -1730,12 +1730,13 @@ function evaluateReport(r){
     S.stamps[r.id]=true;S.scores[r.id]=0;save();
     out.replaceChildren(
       h("div",{class:"task"},h("h3",{},`Content: ${n} of 12 points (your own check)`),
-        h("p",{class:"muted"},"In der Klassenarbeit gibt es dazu Punkte für die Sprache. Die bewertet deine Lehrkraft.")),
+        h("p",{class:"muted"},"In der Klassenarbeit gibt es dazu Punkte für die Sprache. Die bewertet deine Lehrkraft."),
+        aiOn()?h("button",{class:"ai-open",id:"repAI",style:"margin-top:4px",onclick:()=>aiOptIn(()=>aiOverlay(reportAI()))},"KI-Feedback (freiwillig)"):null),
       h("div",{class:"task newspaper"},h("small",{},"Model report · Milwaukee Courier"),...markModel(W.model),
         h("p",{class:"muted"},h("mark",{class:"p"},"past perfect")," ",h("mark",{class:"i"},"relative clause")," ",h("mark",{class:"c"},"linking word")),
         h("p",{class:"muted"},"Your report can be quite different. Compare: What comes first? Which facts did the model leave out?")),
       vnScene(r.outro,{def:"ortiz",theme:"r6",kicker:"4:58 p.m.",title:"Report sent",
-        final:[copyBtn(),aiOn()?h("button",{onclick:showAIFeedback},"AI feedback"):null,h("button",{onclick:showResults},"My results"),h("button",{id:"backBtn",onclick:showMap},"Museum path")]}));
+        final:[copyBtn(),aiOn()?h("button",{onclick:()=>aiOptIn(()=>aiOverlay(reportAI()))},"KI-Feedback"):null,h("button",{onclick:showResults},"My results"),h("button",{id:"backBtn",onclick:showMap},"Museum path")]}));
     out.scrollIntoView&&out.scrollIntoView({behavior:"smooth"});};
   screen(topbar(),h("div",{class:"wrap"},h("h2",{},"Check your report"),
     h("div",{class:"task newspaper"},h("small",{},"Milwaukee Courier"),h("h3",{},S.report.title||"(no headline)"),...S.report.text.split(/\n+/).filter(Boolean).map(p=>h("p",{},p))),
@@ -1784,7 +1785,7 @@ function aiPanel(cfg){
     h("span",{class:"tag"},pr.tag),h("span",{class:"t"},pr.title),h("span",{class:"p"},pr.desc||pr.text));return c;});
   const withMine=pr=>pr.uses==="mine"||pr.uses==="both";
   const txt=pr=>[pr.text,
-    (pr.uses==="source"||pr.uses==="both")&&cfg.source?`Deutscher Text:\n${cfg.source.title}\n${cfg.source.text}`:null,
+    (pr.uses==="source"||pr.uses==="both")&&cfg.source?`${cfg.source.label||"Deutscher Text"}:\n${cfg.source.title}\n${cfg.source.text}`:null,
     withMine(pr)?`Mein englischer Text:\n${cfg.mine().trim()}`:null].filter(Boolean).join("\n\n");
   function blocked(){
     if(!withMine(pick))return null;
@@ -1798,7 +1799,7 @@ function aiPanel(cfg){
     const fb=()=>{out.focus();out.select();status.className="fb";status.textContent="Der Text ist markiert. Kopiere ihn jetzt.";};
     try{navigator.clipboard.writeText(out.value).then(done,fb);}catch(e){fb();}};
   const el=h("div",{},
-    h("p",{style:"margin-top:12px"},`Du hast deine ${cfg.what} selbst geschrieben. Die KI soll dir helfen, besser zu werden, nicht für dich schreiben. Die Prompts sagen ihr genau das.`),
+    h("p",{style:"margin-top:12px"},`Du hast ${cfg.what} selbst geschrieben. Die KI soll dir helfen, besser zu werden, nicht für dich schreiben. Die Prompts sagen ihr genau das.`),
     h("div",{class:"ai-safe"},h("h3",{},"Bevor du deinen Text kopierst"),A.checks.map((c,i)=>h("label",{},boxes[i],h("span",{},c))),
       h("p",{class:"ai-note"},"Benutze nur ein KI-Tool, das deine Eltern erlaubt haben. Viele KI-Dienste haben ein Mindestalter. Gib nie etwas Persönliches ein. Ohne deinen Text geht es auch: Wähle den letzten Prompt.")),
     h("h3",{style:"margin-top:16px"},"1. Wähle einen Prompt"),h("div",{class:"ai-grid"},cards),
@@ -1806,14 +1807,11 @@ function aiPanel(cfg){
     h("p",{class:"ai-note",style:"margin-top:12px"},"3. Antworte der KI selbst und mach ihre Übungen. Glaub ihr nicht alles: Vergleiche mit der Regelkarte und der Musterlösung."));
   update();return el;
 }
-function showAIFeedback(){
-  aiOptIn(()=>{
-    screen(topbar(),h("div",{class:"wrap"},roomBanner("r6","After writing","AI feedback"),
-      aiPanel({prompts:CONTENT.aifeedback.report,what:"Bericht",mine:()=>(S.report.title?S.report.title+"\n\n":"")+S.report.text}),
-      h("p",{class:"ai-note"},"Überarbeite deinen Bericht danach selbst im Newsroom. Dein Text ist gespeichert."),
-      h("div",{class:"row",style:"justify-content:flex-end;margin-top:auto;padding-top:16px"},h("button",{class:"primary",onclick:showMap},"Museum path"))));
-  });
-}
+/* Report: Notizen des Reporters als Quelle, damit die KI Fakten prüfen kann, ohne sie zu verraten */
+function reportAI(){const W=CONTENT.report;
+  return {prompts:CONTENT.aifeedback.report,what:"deinen Bericht",
+    source:{label:"Aufgabe und Notizen des Reporters",title:W.situation,text:W.notes.map(n=>`${n[0]}: ${n[1]}`).join("\n")+"\nTasks: "+W.tasks.join(" ")+` (${W.minWords} to ${W.maxWords} words)`},
+    mine:()=>(S.report.title?S.report.title+"\n\n":"")+S.report.text};}
 function aiOverlay(cfg){
   const ov=h("div",{class:"overlay",onclick:e=>{if(e.target===ov)ov.remove();}},
     h("div",{class:"panel"},h("div",{class:"row"},h("h2",{style:"margin:0"},"KI-Feedback"),h("div",{style:"flex:1"}),h("button",{id:"aiClose",onclick:()=>ov.remove()},"Close")),aiPanel(cfg)));
