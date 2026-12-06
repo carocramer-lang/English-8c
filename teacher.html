@@ -1214,7 +1214,7 @@ vocabgame: {
 
 /* Christmas extra: Hörverstehen zu „Christmas Tree Farm“ (Taylor Swift, 2019).
    Der Song läuft NICHT im Spiel: Der Link öffnet das offizielle Video auf YouTube in einem neuen Tab.
-   Kein Songtext im Spiel (Urheberrecht). check:true = bitte am Songtext prüfen. */
+   Kein Songtext im Spiel (Urheberrecht). Fragen am Songtext geprüft. */
 xmas: {
  title:"Christmas extra: Christmas Tree Farm", artist:"Taylor Swift (2019)",
  link:"https://www.youtube.com/watch?v=mN3rDTAdM2o",
@@ -1229,7 +1229,7 @@ xmas: {
    {q:"What is the song mainly about?", opts:["happy memories of a special place from her childhood","a trip to a big city at Christmas","a Christmas party at school"], a:0},
    {q:"How does the singer feel in her everyday life in winter?", opts:["stressed","bored","angry"], a:0},
    {q:"What helps her when she feels like this?", opts:["She thinks of the farm and feels better.","She goes shopping.","She calls her friends."], a:0}]},
-  {title:"2. Second listening: details", tip:"Lies erst alle Fragen, dann hör noch einmal zu. Die Antworten kommen in der Reihenfolge des Songs.", check:true, items:[
+  {title:"2. Second listening: details", tip:"Lies erst alle Fragen, dann hör noch einmal zu. Die Antworten kommen in der Reihenfolge des Songs.", items:[
    {q:"What makes her winter nights stressful?", opts:["stress and holiday shopping traffic","snow and cold weather","too much homework"], a:0},
    {q:"What does she do to get away from the stress?", opts:["She closes her eyes.","She sings a song.","She drives home."], a:0},
    {q:"Where is the Christmas tree farm in the chorus?", opts:["in her heart","in New York","in her garden"], a:0},
@@ -1257,7 +1257,7 @@ studyhall: {
   {title:"What had happened before?", info:"A short learning snack", tag:"Past perfect", url:"https://www.learningsnacks.de/share/6042"},
   {title:"Linking words in an email", info:"although, however, but, so, because", tag:"Linking words", url:"https://learningapps.org/view535699"},
   {title:"Linking words", info:"A short learning snack", tag:"Linking words", url:"https://www.learningsnacks.de/share/431656"},
-  {title:"Relative clauses: practice", info:"More practice with relative clauses", tag:"Relative clauses", url:"https://learningapps.org/2853194"},
+  {title:"Relative pronouns", info:"Match the right relative pronoun.", tag:"Relative clauses", url:"https://learningapps.org/2853194"},
   {title:"Defining or non-defining?", info:"Commas or no commas?", tag:"Relative clauses", url:"https://learningapps.org/38492763"},
   {title:"Relative clauses with who, that, which", info:"A short learning snack", tag:"Relative clauses", url:"https://www.learningsnacks.de/share/63311"}
  ]
@@ -2217,8 +2217,8 @@ function showTeacher(){
       h("h3",{},"Inhaltsraster (Selbsteinschätzung)"),h("ul",{},W.rubric.map(c=>h("li",{},`${c.t} (${c.p} P)`)))),
     sec("Bonus: Morse Room",h("ol",{},B.words.map(w=>h("li",{},`${w.morse} = ${w.a.toUpperCase()} · ${w.s.replace("___",w.a)}`))),h("p",{class:"muted"},"Ursula bleibt offen: Das Foto hat keinen Ort und kein Datum.")),
     sec("Mail Catch (Snowcatch-Variante)",...Object.values(CONTENT.catchSets).map(s=>h("div",{},h("b",{},s.title+": "),s.items.map(x=>`${x.p} → ${x.a}`).join(" · ")))),
-    sec("Christmas extra: Hörverstehen „Christmas Tree Farm“",h("p",{class:"muted"},"Lösung jeweils die erste Option (im Spiel gemischt). Teil 2 bitte am Songtext prüfen."),
-      ...CONTENT.xmas.parts.map(P=>h("div",{},h("b",{},P.title+(P.check?" (prüfen)":"")),h("ol",{},P.items.map(it=>h("li",{},`${it.q} → ${it.opts[it.a]}`)))))),
+    sec("Christmas extra: Hörverstehen „Christmas Tree Farm“",h("p",{class:"muted"},"Lösung jeweils die erste Option (im Spiel gemischt). Am Songtext geprüft."),
+      ...CONTENT.xmas.parts.map(P=>h("div",{},h("b",{},P.title),h("ol",{},P.items.map(it=>h("li",{},`${it.q} → ${it.opts[it.a]}`)))))),
     sec("Inspection Line: Vokabeln Unit 2",h("p",{class:"muted"},`${CONTENT.vocabgame.words.length} Wörter aus dem Vokabelverzeichnis (ohne Story und Across cultures). SuS wählen alle oder einen Abschnitt, pro Schicht 12 zufällige Wörter. Aufgabentypen: Karte prüfen, Deutsch → Englisch, Definition oder Lückensatz → Wort.`),
       h("ul",{style:"columns:2"},CONTENT.vocabgame.words.map(w=>h("li",{},h("b",{},w.en),` = ${w.de}`)))),
     sec("Study corner",h("ul",{},CONTENT.studyhall.items.filter(x=>!x.game).map(x=>h("li",{},h("b",{},x.title),": ",x.url)))),
