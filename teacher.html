@@ -1101,7 +1101,8 @@ catchSets: {
 
 /* Inspection Line: Vokabelrunde zu Unit 2 (ohne Story). Pro Schicht 12 zufällige Wörter.
    de = Deutsch, en = Lösung, alt = weitere richtige Lösungen, def = einfache englische Erklärung.
-   VORLÄUFIGE LISTE: bitte mit dem Vokabelverzeichnis von Green Line 4, Unit 2 abgleichen. */
+   Wörter aus dem Vokabelverzeichnis Unit 2 (Check-in, Station 1–3, Skills, Unit task; ohne Story und Across cultures).
+   sec = Abschnitt, ex = Lückensatz statt Definition, exA = Lösung im Lückensatz, pairOnly = nur „Karte prüfen“. */
 vocabgame: {
  title:"Inspection Line", place:"Ellis Island · 1901", perShift:12,
  intro:"It's 1901 and you are an inspector at Ellis Island. Check every traveller's card. A wrong answer gets a chalk mark, and the traveller comes back later.",
@@ -1109,41 +1110,102 @@ vocabgame: {
  travellers:["Anna Nowak · Poland","Giuseppe Russo · Italy","Ingrid Larsen · Norway","Patrick Byrne · Ireland","Rosa Klein · Austria","Mikhail Petrov · Russia",
   "Eleni Pappas · Greece","Karl Becker · Germany","Sofia Lindqvist · Sweden","Jan de Vries · Netherlands","Maria Santos · Portugal","Ferenc Kovács · Hungary",
   "Bridget Doyle · Ireland","Lena Hoffmann · Germany","Antonio Esposito · Italy","Dorota Wiśniewska · Poland"],
+ sections:[{k:"all",t:"All of Unit 2"},{k:"c",t:"Check-in"},{k:"s1",t:"Station 1"},{k:"s2",t:"Station 2"},{k:"s3",t:"Station 3, Skills, Unit task"}],
  words:[
-  {en:"settler",de:"der Siedler, die Siedlerin",def:"a person who goes to live in a new place where not many people live"},
-  {en:"settlement",de:"die Siedlung",def:"a small new village where settlers live"},
-  {en:"pioneer",de:"der Pionier, die Pionierin",def:"one of the first people who go to a new place or do something new"},
-  {en:"stagecoach",de:"die Postkutsche",def:"a big carriage, pulled by horses, that took people and mail"},
-  {en:"rider",de:"der Reiter, die Reiterin",def:"a person on a horse"},
-  {en:"mail",de:"die Post (Briefe)",def:"letters and parcels that are sent to people",alt:["post"]},
-  {en:"instantly",de:"sofort",def:"at once, without waiting",alt:["immediately"]},
-  {en:"bilingual",de:"zweisprachig",def:"able to speak two languages very well"},
-  {en:"way of life",de:"die Lebensweise",def:"how people live every day"},
-  {en:"ancestor",de:"der Vorfahr, die Vorfahrin",def:"a person in your family who lived a long time before you"},
-  {en:"medical examination",de:"die ärztliche Untersuchung",def:"when a doctor checks if you are healthy"},
-  {en:"to pronounce",de:"aussprechen",def:"to say a word in the right way"},
-  {en:"to be descended from",de:"abstammen von",def:"to have a certain person as your ancestor"},
-  {en:"independence",de:"die Unabhängigkeit",def:"when a country is free and not ruled by another country"},
-  {en:"to suffer from",de:"leiden unter",def:"to have an illness, a pain or a problem"},
-  {en:"last name",de:"der Nachname",def:"your family name",alt:["surname","family name"]},
-  {en:"immigrant",de:"der Einwanderer, die Einwanderin",def:"a person who comes to live in a new country"},
-  {en:"to emigrate",de:"auswandern",def:"to leave your country to live in another one"},
-  {en:"to settle",de:"sich niederlassen",def:"to start living in a place for a long time"},
-  {en:"journey",de:"die Reise",def:"a long trip from one place to another"},
-  {en:"crowded",de:"überfüllt",def:"full of people"},
-  {en:"freedom",de:"die Freiheit",def:"when you can do, say and believe what you want"},
-  {en:"to invent",de:"erfinden",def:"to make something completely new for the first time"},
-  {en:"invention",de:"die Erfindung",def:"something new that somebody has made for the first time"},
-  {en:"message",de:"die Nachricht",def:"information that you send to somebody"},
-  {en:"to deliver",de:"zustellen, liefern",def:"to bring letters or things to the person who gets them"},
-  {en:"colony",de:"die Kolonie",def:"an area that is ruled by another country"},
-  {en:"government",de:"die Regierung",def:"the group of people who rule a country"},
-  {en:"community",de:"die Gemeinschaft",def:"a group of people who live together and share things"},
-  {en:"to replace",de:"ersetzen",def:"to put something new in the place of something old"},
-  {en:"citizen",de:"der Bürger, die Bürgerin",def:"a person who belongs to a country by law"},
-  {en:"tradition",de:"die Tradition",def:"something people have done in the same way for a long time"},
-  {en:"harbour",de:"der Hafen",def:"a place by the sea where ships can stay safely",alt:["harbor","port"]},
-  {en:"to escape",de:"fliehen, entkommen",def:"to get away from a bad or dangerous place"}
+  {sec:"c",en:"innovation",de:"Innovation; Neuerung",def:"a new idea, method or product"},
+  {sec:"c",en:"modern-day",de:"modern; zeitgenössisch",def:"from our time, not from the past"},
+  {sec:"c",en:"to come to mind",de:"in den Sinn kommen; einfallen",ex:"What ___ when you think of the US?",exA:"comes to mind"},
+  {sec:"c",en:"technology",de:"Technologie",def:"computers, machines and other things that science makes possible"},
+  {sec:"c",en:"in order to",de:"um … zu; mit der Absicht",ex:"You often have to be creative ___ reach a goal."},
+  {sec:"c",en:"innovative",de:"innovativ; kreativ",def:"new and full of new ideas"},
+  {sec:"c",en:"to colonize",de:"kolonisieren",def:"to take control of a land and send people to live there",alt:["colonise"]},
+  {sec:"c",en:"permanent",de:"permanent; dauerhaft",def:"for a very long time or for ever, not for a short time"},
+  {sec:"c",en:"settlement",de:"Siedlung",ex:"The first English ___ in America was in Virginia."},
+  {sec:"c",en:"at the time",de:"damals",def:"back then"},
+  {sec:"c",en:"independence",de:"Unabhängigkeit",ex:"In 1776 the 13 British colonies declared ___ from Britain."},
+  {sec:"c",en:"to declare",de:"erklären; verkünden",ex:"In 1776 the 13 British colonies ___ independence from Britain.",exA:"declared"},
+  {sec:"c",en:"army",de:"Armee",def:"all the soldiers of a country"},
+  {sec:"c",en:"general",de:"General",def:"an officer at the top of an army"},
+  {sec:"c",en:"president",de:"Präsident/-in",def:"the leader of a country like the USA"},
+  {sec:"c",en:"settler",de:"Siedler/-in",def:"a person who goes to live in a new place where not many people live"},
+  {sec:"c",en:"to suffer (from)",de:"leiden (unter/an)",ex:"They were treated badly and ___ a lot.",exA:"suffered",alt:["suffer", "suffer from"]},
+  {sec:"c",en:"peak",de:"Haupt-; Spitzen-",ex:"The ___ immigration period was from 1880 to 1930."},
+  {sec:"c",en:"a total of",de:"insgesamt",ex:"For my vacation I paid ___ 500 dollars."},
+  {sec:"c",en:"to pass through",de:"durchreisen; durchgehen; durchfahren",ex:"The train has just ___ the station.",exA:"passed through"},
+  {sec:"c",en:"quotation",de:"Zitat; Belegstelle",def:"words that you repeat from what somebody else said or wrote",alt:["quote"]},
+  {sec:"c",en:"to grow up",de:"aufwachsen; erwachsen werden",ex:"I ___ in Berlin and later moved to Cologne.",exA:"grew up"},
+  {sec:"c",en:"to be descended from",de:"abstammen von; herstammen von",ex:"Are most of the people in Scandinavia ___ the Vikings?",exA:"descended from"},
+  {sec:"c",en:"war",de:"Krieg",def:"the opposite of peace"},
+  {sec:"s1",en:"grandfather",de:"Großvater",def:"grandpa, grandad"},
+  {sec:"s1",en:"last name",de:"Nachname; Familienname",def:"your family name, not your first name",alt:["surname", "family name"]},
+  {sec:"s1",en:"to pronounce",de:"aussprechen",def:"to say a word in the right way"},
+  {sec:"s1",en:"to pass",de:"bestehen",ex:"When you've ___ your driving test, you're allowed to drive a car alone.",exA:"passed"},
+  {sec:"s1",en:"medical",de:"medizinisch; ärztlich; Medizin-",def:"about medicine and doctors"},
+  {sec:"s1",en:"examination",de:"Prüfung; Untersuchung",def:"a test, or when a doctor checks you"},
+  {sec:"s1",en:"sick",de:"krank; unwohl",ex:"I can't go to school today. I'm ___.",alt:["ill"]},
+  {sec:"s1",en:"to make sense",de:"Sinn ergeben; einleuchten",ex:"If something ___, you can understand it.",exA:"makes sense"},
+  {sec:"s1",en:"to fall out of",de:"herausfallen aus",ex:"I've lost my keys. They must have ___ my pocket.",exA:"fallen out of"},
+  {sec:"s1",en:"great-great-grandfather",de:"Ururgroßvater",def:"the father of your grandfather's father or of your grandmother's father"},
+  {sec:"s1",en:"to catch (sth)",de:"sich etw. einfangen; sich anstecken",ex:"I'm not feeling well. I think I've ___ a cold.",exA:"caught",alt:["catch"]},
+  {sec:"s1",en:"infection",de:"Infektion",ex:"A spider bit me and now I've caught an ___."},
+  {sec:"s1",en:"by the time",de:"bis (zu dem Zeitpunkt)",ex:"___ the Revolutionary War in the 1770s, there were 13 British colonies."},
+  {sec:"s1",en:"Indian",de:"Ureinwohner/-in Amerikas (Begriff aus der Kolonialzeit)",def:"a term for Native Americans from colonial times"},
+  {sec:"s1",en:"to farm",de:"Landwirtschaft betreiben; bewirtschaften",def:"to grow food or keep animals on a farm"},
+  {sec:"s1",en:"to force",de:"zwingen",def:"to make somebody do something they don't want to do"},
+  {sec:"s1",en:"so-called",de:"so genannte/-r/-s; angeblich",ex:"My ___ friends were talking behind my back.",alt:["so called"]},
+  {sec:"s1",en:"reservation",de:"Reservat",def:"an area of land in the US where many Native Americans live"},
+  {sec:"s1",en:"to recognize",de:"erkennen; anerkennen",ex:"I didn't ___ him, he was wearing a costume.",alt:["recognise"]},
+  {sec:"s1",en:"tribal",de:"Stammes-",def:"belonging to a tribe"},
+  {sec:"s1",en:"way of life",de:"Lebensweise",def:"how you live, your traditions, beliefs etc."},
+  {sec:"s2",en:"Necessity is the mother of invention.",de:"Not macht erfinderisch.",pairOnly:true},
+  {sec:"s2",en:"communications network",de:"Kommunikationsnetz; Nachrichtennetz",def:"a system that lets people send messages and information"},
+  {sec:"s2",en:"although",de:"obwohl",ex:"Jenny's father speaks very good English ___ he's German."},
+  {sec:"s2",en:"to migrate",de:"abwandern; umsiedeln",ex:"Large numbers of people ___ from the East to the West in the 19th century.",exA:"migrated"},
+  {sec:"s2",en:"pioneer",de:"Pionier/-in",def:"one of the first people who go to a new place or do something new"},
+  {sec:"s2",en:"even though",de:"auch wenn; obwohl",ex:"I love my brother ___ he isn't always nice to me."},
+  {sec:"s2",en:"mass migration",de:"Massenwanderung",def:"when very many people move to another place at the same time"},
+  {sec:"s2",en:"expanding",de:"wachsend; expandierend",def:"growing"},
+  {sec:"s2",en:"advertisement",de:"Anzeige; Werbung; Reklame",def:"a text or picture that wants you to buy something",alt:["ad", "advert"]},
+  {sec:"s2",en:"service",de:"Service; Dienstleistung; Dienst",def:"work that a company does for people, for example delivering mail"},
+  {sec:"s2",en:"to publish",de:"veröffentlichen; publizieren; verlegen",def:"to prepare and print a book, newspaper or magazine"},
+  {sec:"s2",en:"wanted",de:"gesucht",def:"looked for"},
+  {sec:"s2",en:"skinny",de:"dünn; mager",def:"very thin"},
+  {sec:"s2",en:"fellow",de:"Bursche; Kerl",def:"an old word for 'guy' or 'man'"},
+  {sec:"s2",en:"rider",de:"Reiter/-in; Fahrer/-in",def:"a person who rides a horse or a bike"},
+  {sec:"s2",en:"to risk",de:"riskieren",ex:"This is too dangerous. We don't want to ___ an injury."},
+  {sec:"s2",en:"mail",de:"Post",def:"letters and parcels; today we often send email instead"},
+  {sec:"s2",en:"to employ",de:"einstellen; anstellen; beschäftigen",def:"to pay people to work for you"},
+  {sec:"s2",en:"stagecoach",de:"Postkutsche",def:"a carriage with horses that took passengers and mail"},
+  {sec:"s2",en:"electric",de:"elektrisch",def:"working with electricity"},
+  {sec:"s2",en:"line",de:"Leitung",ex:"The phone ___ was cut during the storm. There was no communication for three days."},
+  {sec:"s2",en:"to lay (laid, laid)",de:"legen; verlegen",ex:"Some animals ___ eggs.",exA:"lay",alt:["lay"]},
+  {sec:"s2",en:"instantly",de:"sofort",ex:"Emails and chat messages are sent and received ___.",alt:["immediately"]},
+  {sec:"s2",en:"working",de:"funktionierend",def:"if a machine is like this, it does what it should"},
+  {sec:"s2",en:"mass-market product",de:"Massenprodukt",ex:"Henry Ford made the car a ___.",alt:["mass market product"]},
+  {sec:"s2",en:"motion picture",de:"Film; Spielfilm",def:"a more formal way to say 'film' or 'movie'"},
+  {sec:"s2",en:"windshield wiper",de:"Scheibenwischer",def:"it cleans the front window of a car when it rains",alt:["windscreen wiper"]},
+  {sec:"s2",en:"according to",de:"gemäß; laut",ex:"___ the weather forecast, it'll be warm and sunny tomorrow."},
+  {sec:"s2",en:"importance",de:"Bedeutung; Wichtigkeit",def:"the noun of 'important'"},
+  {sec:"s2",en:"informative",de:"informativ",ex:"Brochures are usually ___."},
+  {sec:"s2",en:"colonial",de:"kolonial; Kolonial-",def:"from the time when a country was a colony"},
+  {sec:"s2",en:"spirit",de:"Geist; Stimmung",ex:"In the true ___ of sport, taking part is more important than winning."},
+  {sec:"s2",en:"to shape",de:"formen",ex:"Having friends from different countries has ___ my personality.",exA:"shaped"},
+  {sec:"s2",en:"barbecue",de:"Grill(party)",ex:"This is the first warm evening this spring. Let's have a ___!",alt:["bbq"]},
+  {sec:"s2",en:"stripe",de:"Streifen",ex:"The US flag is called 'the Stars and ___'.",exA:"Stripes"},
+  {sec:"s3",en:"belief",de:"Glaube; Überzeugung",def:"the noun of 'to believe'"},
+  {sec:"s3",en:"buggy",de:"Kutsche; Buggy",ex:"The Amish still don't use cars. They use ___ as a means of transportation.",exA:"buggies"},
+  {sec:"s3",en:"bilingual",de:"zweisprachig",ex:"I'm ___. I grew up with two languages, German and English."},
+  {sec:"s3",en:"standard German",de:"Hochdeutsch",def:"the German you learn at school, not a dialect"},
+  {sec:"s3",en:"mechanical tool",de:"mechanisches Werkzeug",def:"a tool that works without electricity"},
+  {sec:"s3",en:"farming equipment",de:"landwirtschaftliche Geräte",def:"things you need for working on farms"},
+  {sec:"s3",en:"furniture",de:"Möbel (immer Singular)",def:"tables, chairs, beds and so on"},
+  {sec:"s3",en:"law",de:"Gesetz; Recht",ex:"If you break the ___, you may get into serious trouble."},
+  {sec:"s3",en:"to separate",de:"(sich) trennen",def:"to move people or things apart"},
+  {sec:"s3",en:"ancestor",de:"Vorfahr/-in; Ahn/-in",ex:"My ___ came to America from Scotland long ago.",exA:"ancestors"},
+  {sec:"s3",en:"grandmother",de:"Großmutter",def:"the mother of your mother or father"},
+  {sec:"s3",en:"great-grandmother",de:"Urgroßmutter",ex:"My ___ is 101 years old."},
+  {sec:"s3",en:"oral historian",de:"Historiker/-in für mündlich überlieferte Geschichte",def:"a person who asks people about their personal experiences in the past"},
+  {sec:"s3",en:"normally",de:"normalerweise",ex:"At the weekend I ___ get up late. But today I had to wake up at 6 a.m.",alt:["usually"]}
  ]
 },
 
@@ -1699,15 +1761,16 @@ function startInspection(onExit){
   const stop=h("button",{onclick:onExit},"Back");
   wrap.append(h("div",{class:"il-hud"},h("div",{},h("small",{},V.place),h("h2",{},V.title)),h("div",{style:"flex:1"}),stop),
     h("div",{class:"il-panel"},h("h2",{},"Your shift starts now"),h("p",{},V.intro),h("p",{class:"muted"},V.introDe),
-      h("ul",{},h("li",{},"Check the card: is the translation right?"),h("li",{},"Fill in the form: write the English word."),h("li",{},"Listen to the traveller: which word does the definition describe?")),
+      h("ul",{},h("li",{},"Check the card: is the translation right?"),h("li",{},"Fill in the form: write the English word."),h("li",{},"Listen to the traveller: which word is it, or which word is missing?")),
       S.inspectBest?h("p",{class:"muted"},`Your best shift: ${S.inspectBest} of ${V.perShift} at the first try.`):null,
-      h("div",{class:"row",style:"justify-content:flex-end"},h("button",{id:"ilStart",class:"primary",onclick:()=>runInspection(onExit)},"Open the gate →"))));
+      h("p",{style:"margin:14px 0 6px"},h("b",{},"Which words? ")),
+      h("div",{class:"row",style:"flex-wrap:wrap;gap:8px"},V.sections.map((x,k)=>h("button",{id:k?"ilSec_"+x.k:"ilStart",class:k?"":"primary",onclick:()=>runInspection(onExit,x.k)},x.t)))));
   screen(wrap);
 }
-function runInspection(onExit){
-  const V=CONTENT.vocabgame;const words=shuffle(V.words.slice()).slice(0,V.perShift);const names=shuffle(V.travellers.slice());
+function runInspection(onExit,sec){
+  const V=CONTENT.vocabgame;sec=sec||"all";const words=shuffle(V.words.filter(w=>sec==="all"||w.sec===sec)).slice(0,V.perShift);const names=shuffle(V.travellers.slice());
   const types=["pair","spell","def"];
-  const queue=words.map((w,i)=>({w,id:i,type:types[(i+Math.floor(Math.random()*3))%3],name:names[i%names.length],seed:i*7+3,marks:0,back:false}));
+  const queue=words.map((w,i)=>({w,id:i,type:w.pairOnly?"pair":types[(i+Math.floor(Math.random()*3))%3],name:names[i%names.length],seed:i*7+3,marks:0,back:false}));
   const G={first:0,score:0,streak:0,done:new Set(),missed:new Map(),total:queue.length};
   const line=h("div",{class:"il-line","aria-label":"travellers waiting"});
   const score=h("div",{class:"il-score"});
@@ -1732,7 +1795,7 @@ function runInspection(onExit){
     const inp=card.querySelector("input");if(inp)setTimeout(()=>inp.focus({preventScroll:true}),350);
   }
   function pairTask(t,stamp,fb){
-    const right=Math.random()<.5;const other=V.words.filter(w=>w!==t.w);const shown=right?t.w.de:other[Math.floor(Math.random()*other.length)].de;
+    const right=Math.random()<.5;const parts=x=>x.de.toLowerCase().split(/[;,(]/).map(y=>y.replace(/[)\s]+$/,"").trim()).filter(Boolean);const mine=parts(t.w);const other=V.words.filter(w=>w!==t.w&&!parts(w).some(y=>mine.includes(y)));const shown=right?t.w.de:other[Math.floor(Math.random()*other.length)].de;
     const decide=yes=>{btns.forEach(b=>b.disabled=true);const ok=yes===right;
       if(ok){fb.className="il-fb ok";fb.textContent=right?"Correct! The card is right.":`Well spotted! ${t.w.en} = ${t.w.de}`;pass(t,stamp,10);}
       else{fb.className="il-fb bad";fb.textContent=`Careful: ${t.w.en} = ${t.w.de}`;fail(t,stamp);}};
@@ -1742,7 +1805,8 @@ function runInspection(onExit){
       h("div",{class:"il-btns"},...btns)];
   }
   function typeTask(t,stamp,fb){
-    const ans=t.w.en,ok=[ans,...(t.w.alt||[])].map(ilNorm);
+    const exMode=t.type==="def"&&!t.w.def&&!!t.w.ex;
+    const ans=exMode?(t.w.exA||t.w.en.replace(/^to /,"")):t.w.en.replace(/ \(.*\)$/,""),ok=[ans,...(exMode&&t.w.exA?[]:(t.w.alt||[]))].map(ilNorm);
     let shownLetters=1;
     const hintEl=h("div",{class:"il-hint","aria-hidden":"true"});
     const drawHint=()=>{let n=0;hintEl.replaceChildren(...ans.split(" ").map(part=>h("span",{class:"wd"},...[...part].map(ch=>h("i",{},n++<shownLetters?ch:"")))));};drawHint();
@@ -1760,8 +1824,10 @@ function runInspection(onExit){
     idk.onclick=()=>{t.tries=2;showAnswer();};
     function showAnswer(){learning=true;idk.disabled=true;shownLetters=99;drawHint();fb.className="il-fb bad";fb.textContent=`The answer is „${ans}“. Type it once, then the traveller goes to the inquiry room.`;inp.value="";inp.focus();}
     function leave(){fail(t,stamp);}
-    const q=t.type==="spell"?h("div",{class:"il-q"},h("small",{},"German"),t.w.de):h("div",{class:"il-q"},h("small",{},"The traveller says"),`“${t.w.def[0].toUpperCase()+t.w.def.slice(1)}.”`);
-    return [h("div",{class:"il-task"},t.type==="spell"?"Fill in the form: write the English word.":"Which English word is it?"),q,hintEl,form];
+    const q=t.type==="spell"?h("div",{class:"il-q"},h("small",{},"German"),t.w.de)
+      :exMode?h("div",{class:"il-q"},h("small",{},"From the traveller's letter"),t.w.ex)
+      :h("div",{class:"il-q"},h("small",{},"The traveller says"),`“${t.w.def[0].toUpperCase()+t.w.def.slice(1)}${/[.!?]$/.test(t.w.def)?"":"."}”`);
+    return [h("div",{class:"il-task"},t.type==="spell"?"Fill in the form: write the English word.":exMode?"Which word is missing?":"Which English word is it?"),q,hintEl,form];
   }
   function pass(t,stamp,pts){
     if(!t.back&&pts===10)G.first++;
@@ -1771,7 +1837,7 @@ function runInspection(onExit){
   }
   function fail(t,stamp){
     G.streak=0;t.marks++;t.back=true;G.missed.set(t.id,t.w);
-    t.type="spell";t.seed=t.seed;queue.splice(Math.min(3,queue.length),0,t);
+    if(!t.w.pairOnly)t.type="spell";queue.splice(Math.min(3,queue.length),0,t);
     person.innerHTML=ilPerson(t.seed,t.marks);
     stamp.className="il-stamp bad";stamp.textContent="HOLD";void stamp.offsetWidth;stamp.classList.add("on");
     const go=h("button",{class:"primary",id:"ilNext",onclick:()=>{go.disabled=true;person.classList.add("out-bad");setTimeout(next,450);}},"Next traveller →");
@@ -1793,7 +1859,7 @@ function runInspection(onExit){
         list.length?h("div",{},h("p",{style:"margin-bottom:4px"},h("b",{},"Your learning list")," ",h("span",{class:"muted"},"(Lerne diese Wörter bis zur nächsten Stunde.)")),
           h("ul",{class:"mc-review",id:"ilList"},list.map(w=>h("li",{},h("b",{},w.en),h("span",{},w.de)))),cp)
           :h("p",{},"No chalk marks today. Perfect shift!"),
-        h("div",{class:"row",style:"justify-content:flex-end;margin-top:14px"},h("button",{onclick:onExit},"Back"),h("button",{class:"primary",id:"ilAgain",onclick:()=>runInspection(onExit)},"New shift")))));
+        h("div",{class:"row",style:"justify-content:flex-end;margin-top:14px"},h("button",{onclick:onExit},"Back"),h("button",{class:"primary",id:"ilAgain",onclick:()=>runInspection(onExit,sec)},"New shift")))));
   }
   next();
 }
@@ -2094,7 +2160,7 @@ function showTeacher(){
       h("h3",{},"Inhaltsraster (Selbsteinschätzung)"),h("ul",{},W.rubric.map(c=>h("li",{},`${c.t} (${c.p} P)`)))),
     sec("Bonus: Morse Room",h("ol",{},B.words.map(w=>h("li",{},`${w.morse} = ${w.a.toUpperCase()} · ${w.s.replace("___",w.a)}`))),h("p",{class:"muted"},"Ursula bleibt offen: Das Foto hat keinen Ort und kein Datum.")),
     sec("Mail Catch (Snowcatch-Variante)",...Object.values(CONTENT.catchSets).map(s=>h("div",{},h("b",{},s.title+": "),s.items.map(x=>`${x.p} → ${x.a}`).join(" · ")))),
-    sec("Inspection Line: Vokabeln Unit 2",h("p",{class:"muted"},"Vorläufige Liste, bitte mit dem Vokabelverzeichnis abgleichen. Pro Schicht 12 zufällige Wörter, Aufgabentypen: Karte prüfen, Deutsch → Englisch, Definition → Wort."),
+    sec("Inspection Line: Vokabeln Unit 2",h("p",{class:"muted"},`${CONTENT.vocabgame.words.length} Wörter aus dem Vokabelverzeichnis (ohne Story und Across cultures). SuS wählen alle oder einen Abschnitt, pro Schicht 12 zufällige Wörter. Aufgabentypen: Karte prüfen, Deutsch → Englisch, Definition oder Lückensatz → Wort.`),
       h("ul",{style:"columns:2"},CONTENT.vocabgame.words.map(w=>h("li",{},h("b",{},w.en),` = ${w.de}`)))),
     sec("Study corner",h("ul",{},CONTENT.studyhall.items.filter(x=>!x.game).map(x=>h("li",{},h("b",{},x.title),": ",x.url)))),
     sec("KI-Prompts (freiwillig)",h("p",{},aiOn()?"Eingeschaltet. Mit ?ki=0 am Link sind alle KI-Angebote ausgeblendet. SuS werden vorher gefragt und müssen eine Datenschutz-Checkliste abhaken, wenn ihr eigener Text mitkopiert wird. Im Test run gibt es kein KI-Feedback in Hall 2.":"Ausgeschaltet."),
