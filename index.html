@@ -1,3 +1,1773 @@
-<!doctype html><html lang="en" data-frame-uuid="83d2ffdd-fae5-43df-88aa-eb4d3ea23462"><head><meta property="og:title" content="Claude Artifact"><meta name="twitter:title" content="Claude Artifact"><meta name="description" content="Try out Artifacts created by Claude users"><meta property="og:description" content="Try out Artifacts created by Claude users"><meta name="twitter:description" content="Try out Artifacts created by Claude users"><meta property="og:image" content="https://claude.ai/images/claude_ogimage.png"><meta name="twitter:image" content="https://claude.ai/images/claude_ogimage.png"><meta property="og:image:width" content="1138"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Claude Artifact"><meta name="twitter:card" content="summary"><meta name="robots" content="noindex, nofollow"><link rel="preconnect" href="https://assets-proxy.anthropic.com" crossorigin><link rel="dns-prefetch" href="https://assets-proxy.anthropic.com"><meta name="build-timestamp" content="1788654510"><meta name="build-git-hash" content="4de2d48262e4c5f75df01dcb0ee0134cff55af7f"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Claude Artifact</title><script nonce="dJ7+PvWMx4zl4ZERdH7wvA==">window.__frameInlineProbe=new Error,function(e,t,o){if(t?.embedded&&(e.embedded=e.host=""),parent!==window){var n=location.origin,r=location.ancestorOrigins;if(r)r[0]===n&&r[r.length-1]===n&&(e.embedded="");else if(parent===top&&document.referrer)try{new URL(document.referrer).origin===n&&(e.embedded="")}catch{}}"embedded"in e&&"none"===(t?.chrome??o.get("chrome"))&&(e.chrome="none",document.querySelector("meta[name=viewport]").setAttribute("content","width=device-width,initial-scale=1,viewport-fit=cover"));var d=("embedded"in e&&(t?.hostcaps??o.get("hostcaps"))||"").split(" ").filter(function(e,t,o){return("comment-mode"===e||"artifact-nav"===e||"comment-summon"===e||"open-in-claude"===e||"cloud-session"===e||"cowork-task"===e||"no-send-all"===e||"confirm-page-sends"===e||"viewer-context"===e||"chrome"===e||"export"===e||"chrome-readonly"===e||"presence"===e||"host-tools"===e||"context-card"===e||"context-send"===e||"host-nav"===e)&&o.indexOf(e)===t});d.length&&(e.hostcaps=d.join(" "));var a={mode:["light","dark","system"],platform:["web","desktop"],font:["anthropic","system"]};for(var c of Object.keys(a)){var i=t?.[c]??o.get(c[0]);if("mode"===c&&null==t?.mode&&!("embedded"in e))try{var s=JSON.parse(localStorage.getItem("LSS-userThemeMode"));s&&"object"==typeof s&&(s=s.value),"light"!==s&&"dark"!==s||(i=s)}catch(e){}a[c].includes(i)&&(e[c]=i)}}(document.documentElement.dataset,window.claudeDesktopArtifactPane,new URLSearchParams(location.search))</script><script nonce="dJ7+PvWMx4zl4ZERdH7wvA==">!function(){try{var e=document.documentElement.dataset.frameUuid;if(!e)return;var t=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,a=new URLSearchParams(location.search),r=a.get("org"),n=(document.cookie.match(/(?:^|;\s*)lastActiveOrg=([^;]*)/)||[])[1],o=r&&t.test(r)?r:n&&t.test(n)?n:null,i=self===top&&!("embedded"in document.documentElement.dataset),s=a.get("via"),c=null!==s?s:i?"user_open":"embedded_view",l=a.get("sk"),m=new URLSearchParams;o&&m.set("org",o),c&&m.set("via",c),l&&/^[A-Za-z0-9_-]{16,64}$/.test(l)&&m.set("sk",l);var d=location.pathname.split("/").pop()||"";try{d=decodeURIComponent(d)}catch(e){}var u="";d.toLowerCase().slice(-37)==="-"+e.toLowerCase()?u=d.slice(0,d.length-37):d.length>23&&"-"===d.charAt(d.length-23)&&/^[1-9A-HJ-NP-Za-km-z]{22}$/.test(d.slice(-22))&&(u=d.slice(0,d.length-23)),/^[a-z0-9][a-z0-9-]{0,59}$/.test(u)&&m.set("vanity",u);var f=window.__frameSessionId;null==f&&(f=window.__frameSessionId=crypto.randomUUID?crypto.randomUUID():"");var g="initial";try{var h=function(e){try{var t=sessionStorage.getItem(e);if(!f||!t)return!1;var a=e+"_claim",r=f+"|"+t,n=sessionStorage.getItem(a);if(n===r)return!0;var o=n?n.split("|"):[],i=Number(o[2]);return!(3!==o.length||"reload"!==o[0]||o[1]!==t||!Number.isFinite(i)||Date.now()-i>=3e4)&&(sessionStorage.setItem(a,r),sessionStorage.getItem(a)===r)}catch(e){return!1}},v=function(t){var a=sessionStorage.getItem(t);if(!a)return!1;var r=a.lastIndexOf(":"),n=Number(a.slice(r+1));return a.slice(0,r)===e&&Number.isFinite(n)&&Date.now()-n<3e5},_=(sessionStorage.getItem("frame_chunk_reload")||"").split(":"),p=Number(_[2]),w=_[0]===e&&("chrome"===_[1]||"deferred"===_[1]||"broker"===_[1])&&Number.isFinite(p)&&Date.now()-p<3e5,b=v("frame_pin_reload")&&h("frame_pin_reload"),S=v("frame_asset_reload")&&h("frame_asset_reload"),I=w&&h("frame_chunk_reload");(b||S||I)&&(g="reboot")}catch(e){}m.set("bk",g);var k="/api/frame/"+e+"?"+m.toString(),P=function(e,t){var a=null==e?null:e.toLowerCase();return null!==a&&-1!==t.indexOf(a)?a:null},y=navigator.userAgent,A={"X-Frame-CP":"go","X-Frame-Platform":P(a.get("platform"),["web","desktop","ios","android","cli"])||(y.includes(" Electron/")?"desktop":/Android/.test(y)?"android":/iPad|iPhone|iPod/.test(y)||y.includes("Macintosh")&&navigator.maxTouchPoints>1?"ios":"web")},F=P(a.get("surface"),["chat","cowork","code","slack","teams","standalone"])||(i?"standalone":"");F&&(A["X-Frame-Surface"]=F);var U=document.head.querySelector('meta[name="build-timestamp"]');U&&U.content&&(A["X-Frame-Client-Version"]=U.content),f&&(A["X-Frame-Session-Id"]=f);var N=fetch(k,{credentials:"same-origin",headers:A,priority:"high",signal:AbortSignal.timeout(2e4)});if(N.catch(function(){}),window.__frameBootPrefetch={url:k,res:N},!o){var C=fetch("/api/account",{credentials:"same-origin",signal:AbortSignal.timeout(8e3)});C.catch(function(){}),window.__frameAccountPrefetch={res:C}}}catch(e){}}()</script><link rel="preload" as="font" type="font/woff2" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/cc27851ad-DDVos-BJ.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c0f671921-BcCEXi7X.woff2"><script type="module" crossorigin src="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/frame-shell-iAdDS_0y.js" nonce="dJ7+PvWMx4zl4ZERdH7wvA=="></script><link rel="modulepreload" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/preload-helper-BWst14uo.js"><link rel="modulepreload" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/shared-frame-boot-tcMC75su.js"><link rel="modulepreload" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/frame-shell-chrome-DbWDRYCb.js"><link rel="modulepreload" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/vendor-frame-CRbNLYL8.js"><link rel="modulepreload" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/rolldown-runtime-CAJkiChf.js"><link rel="modulepreload" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/shared-frame-CFc80Fk1.js"><link rel="modulepreload" crossorigin href="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/frame-shell-deferred-DvD3v-Q9.js"><style nonce="dJ7+PvWMx4zl4ZERdH7wvA==">:root{--font-anthropic-sans:"anthropic-sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif}@font-face{font-family:anthropic-sans;src:url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/cc27851ad-DDVos-BJ.woff2)format("woff2");font-weight:300 800;font-style:normal;font-display:swap;font-feature-settings:"dlig" 0}@font-face{font-family:anthropic-sans;src:url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c9d3a3a49-CJtkx3-S.woff2)format("woff2");font-weight:300 800;font-style:italic;font-display:swap;font-feature-settings:"dlig" 0}:root{--font-anthropic-serif:"anthropic-serif", ui-serif, Georgia, "Times New Roman", serif}@font-face{font-family:anthropic-serif;src:url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c66fc489e-2VcCjn5t.woff2)format("woff2");font-weight:300 800;font-style:normal;font-display:swap;font-feature-settings:"dlig" 0}@font-face{font-family:anthropic-serif;src:url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/cc410af59-Dcb-9NUS.woff2)format("woff2");font-weight:300 800;font-style:italic;font-display:swap;font-feature-settings:"dlig" 0}:root{--bg:#fff;--fg:#0b0b0b;--mut:#52514e;--spin:#898781;--line:#0b0b0b1a;--div:#0b0b0b0d;--bord:#0b0b0b33;--hov:#0b0b0b0d;--surf:#fff;--brand:#c6613f;--primary:#0b0b0b;--on-primary:#fff}@media (prefers-color-scheme:dark){html:not([data-mode]){--bg:#1a1a19;--fg:#f0efec;--mut:#c3c2b7;--line:#ffffff1a;--div:#ffffff0d;--bord:#fff3;--hov:#ffffff13;--surf:#20201f;--primary:#fff;--on-primary:#0b0b0b}}html[data-mode=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}html[data-mode=dark]{--bg:#1a1a19;--fg:#f0efec;--mut:#c3c2b7;--line:#ffffff1a;--div:#ffffff0d;--bord:#fff3;--hov:#ffffff13;--surf:#20201f;--primary:#fff;--on-primary:#0b0b0b;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}@font-face{font-family:Anthropicons-Variable;src:url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c0f671921-BcCEXi7X.woff2)format("woff2-variations");font-weight:400 700;font-display:block}:root{--bar-h:40px;--strip:0px;--bar:calc(var(--bar-h) + var(--strip));--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}html[data-promote-strip]{--strip:36px}@layer{*{box-sizing:border-box;margin:0;padding:0}button{font:inherit;border:0;background:0 0;cursor:pointer;color:inherit}}html,body{overscroll-behavior:none;background:var(--bg);height:100%;color:var(--fg);overflow:hidden}body{font:13px/1.4 anthropic-sans,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}#hdr{height:var(--bar-h);justify-content:space-between;align-items:center;gap:8px;padding:0 12px;display:flex;position:relative}html:not([data-embedded]) #hdr,html:not([data-embedded]) #hdr-degraded{border-bottom:1px solid var(--div)}.l,.r{align-items:center;gap:8px;display:flex}.l{flex:1;min-width:0}.r{flex:none}.byline{font-size:var(--cds-font-size-caption,12px);color:var(--mut);white-space:nowrap;text-overflow:ellipsis;flex-shrink:0;max-width:312px;overflow:hidden}.l>button[data-title-menu]{flex-shrink:1000;min-width:0;margin-left:-6px;overflow:hidden}.l button[data-title-menu]>span,.l button[data-title-menu] .truncate{min-width:0}.skel{background:var(--hov);border-radius:4px;display:inline-block}.skel-title{width:8em;height:1em}.skel-avatar{border-radius:50%;width:24px;height:24px}.degraded-title{white-space:nowrap;text-overflow:ellipsis;font-size:13px;font-weight:400;overflow:hidden}#hdr-degraded,body.chrome-degraded #hdr{display:none}body.chrome-degraded #hdr-degraded{height:var(--bar-h);align-items:center;gap:8px;padding:0 12px;display:flex}@media (width<=768px){html:not([data-embedded]) .l{grid-template-columns:minmax(0,1fr);place-items:center start;gap:0;display:grid}html:not([data-embedded]) .l>*{max-width:100%}html:not([data-embedded]) .l>.byline{margin-top:-3px}html:not([data-embedded]) .l>[data-storage]{margin-top:-4px}}html[data-embedded]{--bar-h:42px}html[data-embedded] #hdr{padding:0 8px}html[data-embedded] .byline{flex-shrink:1;max-width:100%}html[data-embedded] .skel-title,html[data-embedded] .skel-avatar,html[data-embedded][data-chrome=none] #hdr,html[data-embedded][data-chrome=none] #hdr-degraded,html[data-header-hidden] #hdr,html[data-header-hidden] #hdr-degraded,html[data-header-hidden] [data-chrome-pill]{display:none}html[data-embedded][data-chrome=none],html[data-header-hidden]{--bar:0px}html[data-host][data-chrome=none]{--bar:env(safe-area-inset-top,0px)}main{inset:var(--bar) 0 0 0;display:flex;position:absolute}#frame-slot{flex:1;min-width:0;position:relative}#loading{justify-content:center;align-items:center;display:flex;position:absolute;inset:0}#loading[hidden]{display:none}#loading.slow{text-align:center;color:var(--mut);flex-direction:column;gap:12px;padding:0 24px;font-size:13px}#loading.slow>button{order:1}#loading:after{content:"";box-sizing:border-box;background:conic-gradient(transparent 40%, var(--spin)) border-box, linear-gradient(var(--line), var(--line)) border-box;border:2px solid #0000;border-radius:50%;width:20px;height:20px;animation:1s linear infinite spin;mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 calc(100% - 1.5px))}@keyframes spin{to{transform:rotate(360deg)}}#frame-content{opacity:0;border:0;width:100%;height:100%;transition:opacity .12s;position:absolute;inset:0}#frame-slot>iframe.swap:not(.ready){opacity:0;pointer-events:none;border:0;width:100%;height:100%;position:absolute;inset:0}#frame-content.swap{transition:none}#frame-content.swap.crossfade{transition:opacity .12s}#frame-slot>iframe.fading-out{opacity:1;pointer-events:none;border:0;width:100%;height:100%;position:absolute;inset:0}#frame-content.ready{opacity:1}@media (prefers-reduced-motion:reduce){#loading:after{animation:none}#frame-content{transition:none}}body.err #hdr,body.err #hdr-degraded,#err[hidden]{display:none}#err{text-align:center;color:var(--fg);place-content:safe center;gap:8px;padding:96px 16px 128px;display:grid;position:absolute;inset:0;overflow-y:auto}
-@font-face{font-family:Anthropicons-Variable;src:url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c0f671921-BcCEXi7X.woff2)format("woff2-variations");font-weight:400 700;font-display:block}
-</style><meta name="shell-inline-span" content="4416"><meta name="robots" content="noindex, nofollow"><link rel="preconnect" href="https://83d2ffdd-fae5-43df-88aa-eb4d3ea23462.frame.claudeusercontent.com"></head><body><header id="hdr" tabindex="-1" aria-label="Artifact controls"><div class="l" aria-hidden="true"><span class="skel skel-title"></span></div><div class="r" aria-hidden="true"><span class="skel skel-avatar"></span></div></header><div id="hdr-degraded"><span class="degraded-title"></span> <span class="byline">Content is user-generated and unverified.</span></div><main><div id="frame-slot" data-frame-uuid="83d2ffdd-fae5-43df-88aa-eb4d3ea23462" data-frame-uchost="83d2ffdd-fae5-43df-88aa-eb4d3ea23462.frame.claudeusercontent.com" data-frame-tophost="83d2ffdd-fae5-43df-88aa-eb4d3ea23462-top.frame.claudeusercontent.com"><div id="loading"><div class="loading-status" role="status" aria-label="Loading" tabindex="-1"></div></div></div></main><div id="err" hidden></div></body></html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Missing Pages</title>
+<!--
+=====================================================================
+THE MISSING PAGES – Lernspiel Klasse 8c, Green Line 4, Unit 2
+Vorbereitung Klassenarbeit (Grammatik, Mediation, Report)
+Basis: Seven Periods (Design-Version aus Claude Code), umgebaut.
+
+AUFBAU:
+ 1./2. CSS: Design Tokens + Komponenten (Seven Periods) + Museum-Skin
+ 3. ASSETS: Bildplätze (Figuren, Hintergrund). null = Initialen-Badge
+ 4. CONTENT: alle Texte, Aufgaben, Lösungen. Nur hier Inhalte ändern.
+ 5. ENGINE: Spiellogik. Für Design-Arbeit nicht anfassen.
+
+URL-Parameter: ?teacher=1  Lehrkraftansicht mit allen Lösungen
+               ?all=1      alle Säle freigeschaltet
+=====================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. DESIGN TOKENS (übernommen aus Seven Periods) ===== */
+:root {
+  color-scheme: light;
+  --c-burgundy: #800020;
+  --c-navy: #1E2D4A;
+  --c-cream: #F5E6C4;
+  --c-cream-light: #FAF3E0;
+  --c-yellow: #EAA816;
+  --c-green: #2E6F40;
+  --c-green-bg: #E3F2E8;
+  --c-red: #B22222;
+  --c-red-bg: #F8E3E3;
+  --c-wood: #8B4513;
+  --c-wood-dark: #5C2E0B;
+
+  --c-bg: var(--c-navy);
+  --c-surface: var(--c-cream-light);
+  --c-ink: #1F1F1F;
+  --c-muted: #555555;
+  --c-line: #D1C2A5;
+  --c-accent: var(--c-burgundy);
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-hand: 'Permanent Marker', cursive;
+
+  --fs-body: 18px;
+  --fs-h1: 38px;
+  --fs-h2: 26px;
+  --fs-h3: 20px;
+
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 24px;
+  --gap: 16px;
+  --tap: 48px;
+}
+
+/* ===== 2. BASE & LAYOUT ===== */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--c-bg); color: var(--c-ink); font: var(--fs-body)/1.5 var(--font-body); }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+}
+
+#app {
+  width: 100%;
+  max-width: 1150px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 720px;
+  background: var(--c-cream);
+  border: 6px solid var(--c-burgundy);
+  border-radius: var(--r-l);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 .4em; color: var(--c-navy); text-transform: uppercase; letter-spacing: 0.5px; }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+p { margin: 0 0 .8em; }
+
+button {
+  font-family: var(--font-display);
+  font-size: 16px;
+  min-height: var(--tap);
+  padding: .5em 1.2em;
+  border-radius: var(--r-m);
+  border: 2px solid var(--c-navy);
+  background: var(--c-surface);
+  color: var(--c-navy);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--c-navy);
+  transition: all 0.1s ease;
+}
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-navy); }
+button.primary { background: var(--c-burgundy); color: #FFF; border-color: #4A0013; box-shadow: 0 3px 0 #4A0013; }
+button.primary:active { box-shadow: 0 1px 0 #4A0013; }
+button:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: 2px; }
+
+input[type=text], textarea {
+  font-family: var(--font-body);
+  font-size: 17px;
+  padding: .5em .7em;
+  border: 2px solid var(--c-navy);
+  border-radius: var(--r-s);
+  background: #FFF;
+  color: var(--c-ink);
+}
+
+.wrap { padding: var(--gap); overflow-y: auto; flex: 1; display: flex; flex-direction: column; }
+.muted { color: var(--c-muted); }
+.row { display: flex; gap: var(--gap); align-items: center; flex-wrap: wrap; }
+
+/* Avatars */
+.asset { border-radius: 50%; flex-shrink: 0; }
+.avatar-badge {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--c-navy);
+  color: var(--c-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 32px;
+  border: 4px solid var(--c-yellow);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+/* ===== TOPBAR (HALL PASS & TARDY SLIP) ===== */
+.topbar {
+  background: var(--c-navy);
+  border-bottom: 4px solid var(--c-burgundy);
+  color: #FFF;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px var(--gap);
+  align-items: center;
+  z-index: 5;
+}
+
+.hallpass {
+  background: #FFF8DC;
+  color: #333;
+  border: 2px dashed var(--c-burgundy);
+  border-radius: var(--r-s);
+  padding: 4px 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--font-display);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.stamp {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px dashed #AAA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+}
+.stamp.on { background: var(--c-burgundy); color: #FFF; border: 2px solid var(--c-burgundy); }
+.stamp.gold.on { background: var(--c-yellow); color: var(--c-navy); border-color: var(--c-navy); }
+
+.tardy-badge {
+  background: var(--c-red-bg);
+  color: var(--c-red);
+  border: 2px solid var(--c-red);
+  padding: 2px 8px;
+  border-radius: var(--r-s);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+/* ===== SCENE & DIALOGUES ===== */
+.scene { display: flex; gap: 20px; align-items: flex-end; margin: 16px 0; }
+.bubble {
+  background: #FFF;
+  border: 3px solid var(--c-navy);
+  border-radius: var(--r-m);
+  padding: 16px 20px;
+  position: relative;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+  flex: 1;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  bottom: 15px;
+  left: -14px;
+  border-width: 8px 14px 8px 0;
+  border-style: solid;
+  border-color: transparent var(--c-navy) transparent transparent;
+}
+.bubble .who { font-family: var(--font-display); color: var(--c-burgundy); font-size: 18px; display: block; }
+
+/* ===== GLOSSARY (MATT'S SURVIVAL GUIDE) ===== */
+.gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+.gcard {
+  background: #FFF;
+  border: 2px solid var(--c-navy);
+  border-radius: var(--r-m);
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--c-line);
+}
+.gcard .term { font-family: var(--font-display); font-size: 18px; color: var(--c-burgundy); }
+.gcard .de { display: none; margin-top: 6px; color: var(--c-green); font-weight: bold; font-size: 15px; }
+.gcard.open .de { display: block; }
+
+/* ===== TASK CARDS ===== */
+.task {
+  background: #FFF;
+  border: 3px solid var(--c-navy);
+  border-radius: var(--r-m);
+  padding: 18px 20px;
+  margin: 14px 0;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+}
+.item { padding: 12px 0; border-top: 2px dashed var(--c-line); }
+.item:first-of-type { border-top: 0; }
+.item.ok { background: var(--c-green-bg); padding: 10px; border-radius: var(--r-s); border-top: 0; }
+.item.bad { background: var(--c-red-bg); padding: 10px; border-radius: var(--r-s); border-top: 0; }
+.fb { font-weight: bold; margin-top: 6px; }
+.fb.ok { color: var(--c-green); }
+.fb.bad { color: var(--c-red); }
+
+.cue { font-weight: 700; color: var(--c-burgundy); white-space: nowrap; }
+.choices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Chunk selector */
+.chunk { display: inline-block; padding: 2px 6px; margin: 2px; border: 2px solid transparent; border-radius: var(--r-s); cursor: pointer; }
+.chunk:hover { border-color: var(--c-navy); }
+.chunk.sel { border-color: var(--c-red); background: var(--c-red-bg); font-weight: bold; }
+
+/* Rule Card Overlay */
+.rule { border: 3px solid var(--c-burgundy); border-radius: var(--r-m); padding: 16px; background: #FFF8DC; margin-bottom: 12px; }
+.rule ul { margin: .4em 0 0; padding-left: 1.2em; }
+
+/* Writing Hub */
+.write-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--gap); }
+.write-grid textarea { width: 100%; min-height: 260px; line-height: 1.5; font-size: 16px; }
+.check li { list-style: none; margin: 4px 0; }
+.check li::before { content: "☐ "; color: var(--c-muted); font-size: 18px; }
+.check li.hit::before { content: "☑ "; color: var(--c-green); font-size: 18px; }
+
+/* Notebook & Modals */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 20; padding: 20px; }
+.panel { background: var(--c-cream-light); border: 4px solid var(--c-navy); border-radius: var(--r-l); max-width: 850px; width: 100%; max-height: 85vh; overflow: auto; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+/* ===== SKIN: Paper, ink and lockers (Design concept "Seven Periods") ===== */
+:root {
+  --c-paper: #FBF4DF;
+  --c-slip: #F6D96B;
+  --c-locker: #2B3F63;
+  --c-locker-dark: #18243A;
+  --c-wall: #D9C9A3;
+  --c-floor: #A0623A;
+}
+/* Hall pass: folded paper with ink stamps */
+.hallpass {
+  background: linear-gradient(90deg, var(--c-paper) 0 49.6%, #EADFC2 49.6% 50.4%, var(--c-paper) 50.4%);
+  border: 2px solid var(--c-burgundy);
+  border-radius: 4px;
+  padding: 4px 10px 4px 8px;
+  transform: rotate(-1deg);
+}
+.hallpass > b { font-family: var(--font-hand); font-weight: 400; color: var(--c-burgundy); font-size: 15px; letter-spacing: .5px; margin-right: 2px; }
+.stamp { width: 30px; height: 30px; border: 1.5px dashed #B9A986; color: #B9A986; font-size: 9px; font-family: var(--font-display); }
+.stamp.on {
+  background: transparent; color: var(--c-burgundy); border: 2.5px solid var(--c-burgundy);
+  box-shadow: inset 0 0 0 2px var(--c-paper), inset 0 0 0 3px var(--c-burgundy);
+  transform: rotate(-12deg); opacity: .9;
+}
+.stamp.on:nth-child(odd) { color: var(--c-navy); border-color: var(--c-navy); box-shadow: inset 0 0 0 2px var(--c-paper), inset 0 0 0 3px var(--c-navy); transform: rotate(8deg); }
+.stamp.gold { border-color: var(--c-yellow); color: var(--c-yellow); }
+.stamp.gold.on { background: var(--c-yellow); color: var(--c-navy); border-color: var(--c-navy); box-shadow: none; transform: rotate(-6deg); }
+/* Tardy slip: yellow paper with a red count */
+.tardy-badge {
+  background: var(--c-slip); color: var(--c-ink); border: 0; border-radius: 2px;
+  padding: 4px 10px; transform: rotate(2deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,.35);
+  display: inline-flex; align-items: baseline; gap: 6px;
+}
+.tardy-badge .lbl { font-family: var(--font-display); font-size: 12px; letter-spacing: 1px; }
+.tardy-badge .n { font-family: var(--font-hand); color: var(--c-red); font-size: 20px; line-height: 1; }
+/* Hallway: wall with lockers, wooden floor, doors in the wall */
+.hallway-container {
+  background:
+    linear-gradient(to bottom, transparent 0 calc(100% - 46px), var(--c-floor) calc(100% - 46px)),
+    linear-gradient(to bottom, var(--c-wall) 0 22px, var(--c-burgundy) 22px 30px, var(--c-wall) 30px);
+  padding: 44px 16px 20px;
+}
+.hallway {
+  gap: 74px; padding: 0 30px 14px;
+  background:
+    repeating-linear-gradient(90deg, var(--c-locker) 0 31px, var(--c-locker-dark) 31px 34px) 0 30px / 100% calc(100% - 44px) no-repeat;
+}
+.door { position: relative; background: linear-gradient(var(--c-wood), #7A3B10); box-shadow: inset 0 0 0 6px rgba(0,0,0,.12), 0 6px 10px rgba(0,0,0,.35); }
+.door::after { content: ''; position: absolute; right: 12px; top: 56%; width: 12px; height: 12px; border-radius: 50%; background: var(--c-yellow); box-shadow: inset -2px -2px 0 rgba(0,0,0,.3); }
+.door { color: #FFF; }
+.door .sign { font-size: 13px; }
+.door.locked { background: linear-gradient(#6B6B6B, #4E4E4E); opacity: .8; }
+.door.done { background: linear-gradient(#3F6E4B, #2E5638); }
+.door.bonus { background: linear-gradient(#9C8414, #7A670C); }
+/* Notebook: lined paper with margin and spiral */
+.panel.notebook {
+  background:
+    radial-gradient(circle at 14px 50%, var(--c-navy) 5px, transparent 6px) 0 0 / 28px 32px repeat-y,
+    linear-gradient(90deg, transparent 52px, #D9534F 52px 54px, transparent 54px),
+    repeating-linear-gradient(var(--c-paper) 0 31px, #BFD3E6 31px 32px);
+  padding-left: 70px; border-color: var(--c-navy);
+}
+.panel.notebook h2 { font-family: var(--font-hand); text-transform: none; font-weight: 400; color: var(--c-navy); }
+.notebook .gcard { background: transparent; border: 0; border-bottom: 1px dashed var(--c-line); border-radius: 0; box-shadow: none; }
+.gcard .term { font-family: var(--font-hand); font-size: 20px; }
+/* Rule card: Zach's clipboard */
+.rule { position: relative; background: var(--c-paper); border: 3px solid var(--c-wood); border-top-width: 16px; border-radius: 6px; }
+.rule::before { content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 64px; height: 12px; background: #9AA3AE; border-radius: 3px; }
+.rule > b { font-family: var(--font-hand); font-weight: 400; font-size: 20px; color: var(--c-burgundy); }
+
+/* ===== HALLWAY: exit door with period signs, tiles for the other periods ===== */
+.exit-hero {
+  position: relative; height: clamp(300px, 46vh, 420px); flex-shrink: 0; overflow: hidden;
+  border: 5px solid var(--c-navy); border-radius: 22px;
+  background: radial-gradient(ellipse 42% 75% at 50% 45%, #4A4136 0%, #463D33 55%, #2E2720 100%);
+  box-shadow: inset 0 0 60px rgba(0,0,0,.45);
+}
+.exit-art { position: absolute; left: 50%; bottom: 0; height: 100%; transform: translateX(-50%); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+.hero-wrap { position: relative; flex-shrink: 0; }
+.period-sign {
+  position: absolute; top: 50%; transform: translateY(-50%); width: min(31%, 330px); min-height: 0;
+  padding: 14px 16px; border: 4px solid #2A2A2A; border-radius: 14px; text-align: center;
+  background: linear-gradient(#FFFFFF, #DCDAD5); color: var(--c-navy); box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 12px 24px rgba(0,0,0,.45);
+  font: 800 clamp(16px, 2.3vw, 26px)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .3px;
+}
+.period-sign.left { left: 2.5%; } .period-sign.right { right: 2.5%; }
+.period-sign small { display: block; font-size: .72em; color: var(--c-burgundy); margin-bottom: 4px; }
+.period-sign .hint { display: block; margin-top: 8px; font: 700 12px/1 var(--font-body); letter-spacing: 1.5px; color: var(--c-navy); opacity: .75; }
+.period-sign.current { background: linear-gradient(#FFD45C, #F2A900); animation: sign-glow 1.8s ease-in-out infinite alternate; }
+.period-sign:disabled { opacity: 1; filter: none; transform: translateY(-50%); box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 12px 24px rgba(0,0,0,.45); }
+.period-sign:disabled .hint { opacity: .6; }
+.period-sign:not(:disabled):hover { transform: translateY(calc(-50% - 2px)); }
+/* Posters and notes on the wall next to the exit door */
+.wall-deco { position: absolute; inset: 0; pointer-events: none; }
+.poster, .note, .sticker { position: absolute; box-shadow: 0 4px 8px rgba(0,0,0,.5); text-align: center; line-height: 1.1; }
+.poster { width: 96px; padding: 9px 5px; font: 800 10px/1.1 var(--font-display); text-transform: uppercase; }
+.poster b { display: block; font-size: 14px; margin: 2px 0; }
+.poster::before, .note::before { content: ''; position: absolute; top: -7px; left: 50%; width: 34px; height: 12px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,250,230,.6); box-shadow: 0 1px 1px rgba(0,0,0,.15); }
+.note { width: 92px; padding: 12px 6px 9px; font: 400 12px/1.15 var(--font-hand); color: #2A2A2A; background: #FFE873; }
+.sticker { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 800 11px/1 var(--font-display); }
+.p-home { background: var(--c-burgundy); color: var(--c-yellow); transform: rotate(-4deg); }
+.p-fit { background: #FF6FA8; color: #FFF; transform: rotate(3deg); }
+.p-film { background: #111; color: #FFF; transform: rotate(-2deg); border: 3px solid #FFF; }
+.p-buzz { background: var(--c-yellow); color: var(--c-navy); transform: rotate(2deg); }
+.p-beat { background: var(--c-navy); color: #FFF; transform: rotate(-3deg); border-bottom: 5px solid var(--c-yellow); }
+.p-rule { background: #FFF; color: var(--c-red); border: 3px solid var(--c-red); transform: rotate(2deg); }
+@media (max-width: 640px) { .wall-deco { display: none; } }
+@keyframes sign-glow { from { box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 0 12px 2px rgba(255,200,40,.35); } to { box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 0 34px 10px rgba(255,200,40,.65); } }
+.period-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 18px; }
+.period-tiles > .period-tile { flex: 0 1 calc(33.333% - 12px); min-width: 200px; }
+.period-tile {
+  position: relative; min-height: 96px; padding: 12px 14px; border: 4px solid #2E2E33; border-radius: 16px;
+  background: var(--tile); color: #FFF; text-align: center; box-shadow: 0 7px 0 rgba(0,0,0,.28), 0 10px 18px rgba(0,0,0,.18);
+  font: 800 clamp(20px, 2.4vw, 30px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .3px;
+  text-shadow: 0 2px 0 rgba(0,0,0,.18);
+}
+.period-tile small { display: block; font-size: .62em; color: rgba(25,25,35,.78); text-shadow: none; margin-bottom: 4px; }
+.period-tile .st { position: absolute; top: -12px; right: 12px; font: 700 12px/1 var(--font-body); letter-spacing: .5px; text-transform: none; text-shadow: none;
+  background: #FFF; color: var(--c-ink); border: 2px solid #2E2E33; border-radius: 999px; padding: 4px 9px; }
+.period-tile.done .st { background: var(--c-green); color: #FFF; }
+.period-tile:disabled { opacity: .62; filter: saturate(.55); }
+@media (max-width: 640px) {
+  .exit-hero { height: 300px; }
+  .period-sign { position: static; transform: none; width: auto; display: block; margin-top: 12px; }
+  .period-sign:not(:disabled):hover, .period-sign:disabled { transform: none; }
+  .hero-signs { display: grid; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .period-sign.current { animation: none; box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 0 24px 6px rgba(255,200,40,.5); } }
+
+/* ===== AI FEEDBACK: checklist gate, prompt cards, copy ===== */
+.ai-safe { background: #FFF4D6; border: 3px solid var(--c-yellow); border-radius: var(--r-m); padding: 14px 16px; }
+.ai-safe h3 { margin-bottom: 8px; }
+.ai-safe label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 16px; cursor: pointer; }
+.ai-safe input { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--c-green); }
+.ai-note { font-size: 14px; color: var(--c-ink); margin-top: 6px; }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+.ai-card { text-align: left; padding: 14px; background: var(--c-paper); display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.ai-card .t { font: 800 18px/1.15 var(--font-display); color: var(--c-burgundy); }
+.ai-card .tag { align-self: flex-start; font: 700 11px/1 var(--font-body); letter-spacing: 1px; text-transform: uppercase; background: var(--c-navy); color: #FFF; padding: 4px 8px; border-radius: 3px; }
+.ai-card .p { font: 400 14px/1.4 var(--font-body); color: var(--c-ink); }
+.ai-card.sel { outline: 4px solid var(--c-yellow); outline-offset: 0; }
+.ai-out { width: 100%; min-height: 160px; font-size: 14px; margin-top: 10px; }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+
+/* ===== STUDY HALL: cards and embedded exercise ===== */
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 8px; }
+.sh-card { text-align: left; padding: 16px; min-height: 130px; display: flex; flex-direction: column; gap: 6px; background: var(--c-paper); }
+.sh-card .tag { align-self: flex-start; font: 700 11px/1 var(--font-body); letter-spacing: 1px; text-transform: uppercase; background: var(--c-navy); color: #fff; padding: 4px 8px; border-radius: 3px; }
+.sh-card .t { font: 800 19px/1.15 var(--font-display); color: var(--c-burgundy); }
+.sh-card > span:not(.tag):not(.t) { font: 400 15px/1.35 var(--font-body); color: var(--c-ink); }
+.sh-card > .src { margin-top: auto; font-size: 12px; color: var(--c-muted); }
+.sh-empty { background: var(--c-paper); border: 2px dashed var(--c-line); border-radius: var(--r-m); padding: 20px; color: var(--c-muted); }
+.sh-view { position: fixed; inset: 0; z-index: 30; background: var(--c-navy); display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0); }
+.sh-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; color: #fff; }
+.sh-bar b { font-family: var(--font-display); font-size: 18px; flex: 1; min-width: 0; }
+.sh-bar a { color: var(--c-yellow); font-size: 14px; }
+.sh-view iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+.sh-note { color: #C9D3E6; font-size: 12px; padding: 0 12px 6px; }
+
+/* ===== SCENES: stage with background, actor, speech bubble ===== */
+.vn { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+.vn-stage {
+  position: relative; flex: 1; min-height: 320px; max-height: 540px; overflow: hidden; cursor: pointer;
+  border: 4px solid var(--c-navy); border-radius: var(--r-m);
+  background: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--bgimg, none) var(--pos, center 40%) / cover no-repeat, #E8D9B8;
+  box-shadow: inset 0 -60px 80px rgba(0,0,0,.18);
+}
+.vn-mark { position: absolute; top: 18%; left: 0; right: 0; text-align: center; font: 800 clamp(48px, 10vw, 120px)/1 var(--font-display); letter-spacing: 4px; color: var(--mark, rgba(30,45,74,.10)); pointer-events: none; }
+.vn-sign { position: absolute; top: 14px; left: 14px; z-index: 2; background: linear-gradient(#FFFFFF, #E9E4D8); border: 3px solid #5E646B; border-radius: 4px; padding: 6px 12px; box-shadow: 0 4px 8px rgba(0,0,0,.3); font: 800 16px/1.1 var(--font-display); text-transform: uppercase; color: var(--c-navy); }
+.vn-sign small { display: block; font: 700 11px/1 var(--font-body); letter-spacing: 1px; color: var(--c-burgundy); margin-bottom: 2px; }
+.vn-actor {
+  position: absolute; left: 4%; bottom: 4%; height: 80%; max-width: 46%; object-fit: cover; object-position: center 25%;
+  background: #F6E9CD; border: 7px solid #FFF; border-bottom-width: 26px; border-radius: 3px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.4); transform: rotate(-2deg); animation: vn-in .35s ease-out;
+}
+img.vn-actor.wide { width: 50%; height: auto; max-width: 50%; max-height: 82%; }
+video.vn-actor { aspect-ratio: 4 / 3; width: auto; object-fit: cover; object-position: center top; }
+.vn-actor.avatar-badge { height: 120px; width: 120px; border-radius: 50%; border-width: 4px; }
+@keyframes vn-in { from { transform: translateY(24px) rotate(-2deg); } }
+.vn-bubble {
+  position: absolute; right: 3%; bottom: 8%; width: min(54%, 640px); z-index: 2;
+  background: #FFF; color: var(--c-ink); border: 3px solid var(--c-navy); border-radius: 18px;
+  padding: 22px 22px 16px; font-size: 19px; line-height: 1.45; box-shadow: 6px 6px 0 rgba(30,45,74,.35);
+  animation: vn-pop .25s ease-out;
+}
+.vn-bubble::before { content: ''; position: absolute; left: -22px; bottom: 26px; border-width: 10px 22px 10px 0; border-style: solid; border-color: transparent var(--c-navy) transparent transparent; }
+.vn-bubble::after { content: ''; position: absolute; left: -16px; bottom: 29px; border-width: 7px 17px 7px 0; border-style: solid; border-color: transparent #FFF transparent transparent; }
+@keyframes vn-pop { from { transform: scale(.96); } }
+.vn-name { position: absolute; top: -17px; left: 18px; background: var(--c-burgundy); color: #FFF; font: 800 15px/1 var(--font-display); text-transform: uppercase; letter-spacing: .5px; padding: 6px 12px; border-radius: 6px; transform: rotate(-2deg); }
+.vn-count { position: absolute; right: 14px; bottom: 6px; font-size: 12px; color: var(--c-muted); }
+.vn-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.room-banner { position: relative; height: 112px; border: 4px solid var(--c-navy); border-radius: var(--r-m); overflow: hidden; flex-shrink: 0;
+  background: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--bgimg, none) var(--pos, center 38%) / cover no-repeat, #E8D9B8; }
+.room-banner .vn-sign { top: 50%; transform: translateY(-50%); font-size: 20px; }
+.room-banner .vn-mark { top: 10px; font-size: 64px; }
+.start-screen { background: linear-gradient(rgba(245,230,196,.55), rgba(245,230,196,.92) 70%), var(--bgimg) center / cover no-repeat; }
+.start-card { background: var(--c-paper); border: 4px solid var(--c-navy); border-radius: 6px; padding: 26px 34px 22px; box-shadow: 10px 10px 0 rgba(30,45,74,.35); transform: rotate(-1deg); max-width: 640px; }
+.start-card .kicker { font: 700 13px/1 var(--font-body); letter-spacing: 3px; text-transform: uppercase; color: var(--c-navy); }
+.start-card h1 { font-size: 64px; color: var(--c-burgundy); margin: 6px 0 2px; text-shadow: 3px 3px 0 rgba(234,168,22,.6); }
+.start-card .sub { font: 400 20px/1.3 var(--font-hand); color: var(--c-navy); }
+@media (max-width: 640px) {
+  .vn-stage { min-height: 380px; }
+  .vn-actor { height: 46%; top: 12%; bottom: auto; left: 6%; max-width: 70%; }
+  img.vn-actor.wide { width: 80%; max-width: 80%; height: auto; }
+  .vn-bubble { left: 4%; right: 4%; width: auto; bottom: 4%; font-size: 16px; }
+  .vn-bubble::before, .vn-bubble::after { display: none; }
+  .start-card h1 { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .vn-actor, .vn-bubble { animation: none; } }
+
+/* Small screens */
+@media (max-width: 640px) {
+  :root { --fs-body: 16px; --fs-h2: 21px; --gap: 12px; }
+  #app { border-width: 3px; border-radius: 0; max-height: none; }
+  .write-grid { grid-template-columns: 1fr; }
+  .scene { gap: 12px; }
+  .scene .asset, .scene .avatar-badge { width: 56px !important; height: 56px !important; }
+  .start-title { font-size: 38px !important; }
+  .door { flex-basis: 128px; min-height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* Print Mode */
+#printpage { display: none; }
+@media print {
+  body > *:not(#printpage) { display: none !important; }
+  #printpage { display: block; padding: 20mm; font-family: 'Times New Roman', serif; background: #fff; }
+  #printpage h1 { font-size: 28pt; color: #000; }
+}
+
+/* ===== THE MISSING PAGES: museum skin (on top of the Seven Periods base) ===== */
+/* Layout: one framed museum screen; map = timeline grid (centuries x three layers) */
+:root{
+  --c-archive:#EFE4C8;      /* archive paper */
+  --c-ink-brown:#4A3420;    /* diary ink */
+  --c-telegraph:#F3EBD3;    /* telegram form */
+  --c-ev:#0D9488;           /* EVENTS layer (teal, as in the timeline) */
+  --c-pe:#C9663E;           /* PEOPLE layer (terracotta) */
+  --c-in:#D9A441;           /* INVENTIONS layer (mustard) */
+  --c-prairie:#2A3352;      /* Mail Catch night sky */
+  --font-type:'Special Elite','Courier New',monospace;
+}
+html,body{background:var(--c-navy)}
+.vn-mark{font-family:var(--font-type);letter-spacing:6px}
+.lead{font-size:17px;color:var(--c-muted);font-weight:700}
+
+/* Museum path = timeline stage 2: one long horizontal timeline, halls hang at their year */
+.map-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.map-head h2{margin:0}
+.map-head p{margin:0;flex:1 1 300px}
+.mp-hint{font-size:14px;color:var(--c-muted);margin:6px 0 0}
+.mp-next{min-height:40px;padding:.3em 1em;font-size:14px}
+.mp-scroll{flex-shrink:0;max-width:100%;overflow-x:auto;overflow-y:hidden;margin-top:10px;border:3px solid var(--c-navy);border-radius:var(--r-m);
+  background:linear-gradient(#FFFDF6 0 111px,var(--c-archive) 111px);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.mp-track{position:relative;display:flex;width:max-content;padding:12px 44px 16px 28px}
+.mp-line{position:absolute;left:0;right:22px;top:109px;height:5px;border-radius:3px;background:linear-gradient(90deg,rgba(30,45,74,.25),var(--c-navy) 90px)}
+.mp-line::after{content:"";position:absolute;right:-18px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:16px solid var(--c-navy);border-right:0}
+.mp-col{width:150px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:0 6px}
+.mp-col.wide{width:300px}
+.mp-top{height:80px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding-bottom:6px}
+.mp-top>*{max-width:138px}
+.mp-axis{height:52px;display:flex;flex-direction:column;align-items:center;z-index:1}
+.mp-dot{margin-top:8px;width:22px;height:22px;border-radius:50%;background:#FFF;border:4px solid var(--c-navy)}
+.mp-dot.done{background:var(--c-green);border-color:var(--c-green)}
+.mp-dot.cur{background:var(--c-yellow)}
+.mp-col.today .mp-dot{border-radius:5px}
+.mp-yr{margin-top:3px;font:800 16px/1 var(--font-display);color:var(--c-navy);white-space:nowrap}
+.mp-bot{position:relative;width:100%;display:flex;gap:10px;justify-content:center;padding-top:12px}
+.mp-col.wide .mp-bot::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--c-navy)}
+.mp-stop{position:relative;flex:0 0 138px;display:flex;flex-direction:column;align-items:center}
+.mp-stop::before{content:"";position:absolute;top:-12px;left:50%;width:2px;height:12px;background:var(--c-navy)}
+.mp-head{width:100%;min-height:0;padding:6px 8px;text-align:left;font:700 13px/1.2 var(--font-body);color:var(--c-navy);background:#FFF;
+  border:2px solid var(--c-ev);border-left-width:6px;border-radius:8px;box-shadow:0 2px 0 rgba(13,148,136,.35)}
+.mp-head:active{box-shadow:none}
+.mp-fact{width:100%;padding:5px 8px;font:700 12px/1.2 var(--font-body);color:var(--c-ink);background:#FFF;border-left:6px solid var(--c-pe);border-radius:6px;box-shadow:0 1px 3px rgba(13,27,42,.18)}
+.mp-station{width:100%;min-height:0;padding:9px 8px 10px;border:3px solid var(--c-navy);border-radius:10px;background:var(--c-paper);text-align:center;
+  font:800 15px/1.1 var(--font-display);text-transform:uppercase;color:var(--c-navy);box-shadow:0 4px 0 var(--c-navy)}
+.mp-station small{display:block;font:700 11px/1 var(--font-body);letter-spacing:1px;color:var(--c-burgundy);margin-bottom:3px}
+.mp-station .st{display:block;margin-top:6px;font:700 11px/1 var(--font-body);text-transform:none;color:var(--c-muted)}
+.mp-station.current{background:linear-gradient(#FFD45C,#F2A900);animation:sign-glow 1.8s ease-in-out infinite alternate}
+.mp-station.done{background:#E3F2E8;border-color:var(--c-green);box-shadow:0 4px 0 var(--c-green)}
+.mp-station.done .st{color:var(--c-green)}
+.mp-station.bonus{background:linear-gradient(#F5E3A0,#E8C860)}
+.mp-page{margin-top:12px;min-height:0;padding:6px 12px 8px;font:400 14px/1.15 var(--font-type);color:var(--c-ink-brown);background:var(--c-archive);
+  border:1px solid #CDB98E;border-radius:2px;box-shadow:3px 3px 0 rgba(30,45,74,.25);transform:rotate(-3deg)}
+.mp-stop:nth-child(2) .mp-page{transform:rotate(3deg)}
+.mp-page small{display:block;font:700 10px/1 var(--font-body);letter-spacing:1px;color:var(--c-burgundy);text-transform:uppercase;margin-bottom:2px}
+.mp-page.news{font-family:var(--font-display);background:#FCFBF7;border-top:3px double var(--c-ink)}
+.mp-fact.new,.mp-page.new{animation:mp-new 1.2s ease-out 2}
+@keyframes mp-new{50%{box-shadow:0 0 0 4px var(--c-yellow)}}
+@media (prefers-reduced-motion:reduce){.mp-station.current,.mp-fact.new,.mp-page.new{animation:none}}
+
+/* Timeline stage 1 */
+.tl-scroll{flex-shrink:0;overflow-x:auto;padding:10px 0}
+.tl-axis{position:relative;display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:8px;min-width:760px;padding-top:4px}
+.tl-bar{position:absolute;left:0;right:0;top:52px;height:4px;background:var(--c-navy);border-radius:2px}
+.tl-slot{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center}
+.tl-yr{font:800 19px/1 var(--font-display);color:var(--c-navy);height:28px;display:flex;align-items:flex-end}
+.tl-dot{width:20px;height:20px;border-radius:50%;background:#FFF;border:4px solid var(--c-line);z-index:1}
+.tl-drop{min-height:52px;width:100%;border:2px dashed var(--c-line);border-radius:10px;background:#FFF;display:flex;align-items:center;justify-content:center;padding:6px;font-size:13px;font-weight:700;color:var(--c-muted)}
+.tl-slot.sel .tl-drop{border:2px solid var(--c-navy);color:var(--c-navy)}
+.tl-slot.done .tl-dot{border-color:var(--c-ev)}
+.tl-slot.done .tl-drop{border:2px solid var(--c-ev);background:rgba(13,148,136,.09);color:var(--c-navy);cursor:default}
+.tl-slot.bad .tl-drop,.tl-chip.bad{border-color:var(--c-pe);animation:mp-shake .3s}
+.tl-slot:focus-visible .tl-drop{outline:3px solid var(--c-yellow)}
+@keyframes mp-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tl-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.tl-chip{font:700 15px/1.25 var(--font-body);border-color:var(--c-line);box-shadow:0 3px 0 var(--c-line)}
+.tl-chip.sel{background:var(--c-navy);color:#FFF;border-color:var(--c-navy)}
+.tl-done{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--c-navy);color:#FFF;border-radius:12px;padding:14px 18px}
+.tl-done b{font:800 18px/1.2 var(--font-display);flex:1;min-width:200px}
+.tl-done span{opacity:.8;font-size:14px}
+@media (prefers-reduced-motion:reduce){.tl-slot.bad .tl-drop,.tl-chip.bad{animation:none}}
+
+/* Task formats */
+.cue{font-weight:700;color:var(--c-burgundy);white-space:nowrap}
+.evcard{font:700 16px/1.3 var(--font-body);text-align:left;max-width:360px;background:var(--c-archive)}
+.telegram{display:block;font:400 18px/1.4 var(--font-type);background:var(--c-telegraph);border:2px solid #B9A986;border-left:8px solid var(--c-burgundy);padding:10px 14px;margin-top:6px;color:#2A2216;letter-spacing:.5px}
+.telegram small{display:block;font:700 11px/1 var(--font-body);letter-spacing:1.5px;color:var(--c-burgundy);margin-bottom:6px}
+.museum-sign{display:inline-block;background:#FFF;border:2px solid var(--c-navy);border-radius:4px;padding:8px 12px;box-shadow:3px 3px 0 rgba(30,45,74,.25);font-weight:700}
+.diary-de{background:var(--c-archive);border:1px solid #CDB98E;border-radius:4px;padding:12px 16px;margin-top:8px;box-shadow:inset 0 0 30px rgba(120,90,40,.12)}
+.diary-de small{display:block;font:700 12px/1 var(--font-body);letter-spacing:1px;color:var(--c-burgundy);margin-bottom:6px;text-transform:uppercase}
+.diary-de p{margin:0;font:400 18px/1.55 var(--font-type);color:var(--c-ink-brown)}
+.wordbank{font-size:15px;color:var(--c-ink);background:#FFF8DC;border-radius:6px;padding:6px 10px;margin:8px 0 0}
+.nb-notes{margin:4px 0 0;padding-left:1.2em}
+.nb-notes li{margin:4px 0}
+
+/* Found diary page */
+.diary-page{position:relative;max-width:620px;margin:6px auto 10px;background:var(--c-archive);border:1px solid #CDB98E;padding:16px 22px 26px;transform:rotate(-1deg);box-shadow:6px 6px 0 rgba(30,45,74,.25)}
+.diary-page small{font:700 12px/1 var(--font-body);letter-spacing:1px;color:var(--c-burgundy);text-transform:uppercase}
+.diary-page p{margin:8px 0 0;font:400 19px/1.55 var(--font-type);color:var(--c-ink-brown)}
+.diary-sig{position:absolute;right:20px;bottom:6px;font:400 18px/1 var(--font-hand);color:var(--c-ink-brown)}
+
+/* Report */
+.tablewrap{overflow-x:auto}
+table.notes{border-collapse:collapse;width:100%;margin:8px 0 6px;font-size:15px}
+table.notes th,table.notes td{border:1px solid var(--c-line);padding:6px 10px;text-align:left;vertical-align:top}
+table.notes th{background:var(--c-archive);white-space:nowrap;width:1%}
+.newspaper{background:#FCFBF7}
+.newspaper small{display:block;font:700 12px/1 var(--font-body);letter-spacing:2px;text-transform:uppercase;color:var(--c-muted);border-bottom:3px double var(--c-ink);padding-bottom:6px;margin-bottom:10px}
+.newspaper h3{text-transform:none;font-size:24px}
+mark{background:none;padding:0 2px;border-radius:3px;color:inherit}
+mark.p{box-shadow:inset 0 -3px 0 var(--c-ev)}
+mark.i{box-shadow:inset 0 -3px 0 var(--c-pe)}
+mark.c{box-shadow:inset 0 -3px 0 var(--c-in)}
+.bar{height:14px;background:var(--c-cream);border-radius:999px;overflow:hidden;border:1px solid var(--c-line)}
+.bar>i{display:block;height:100%;background:var(--c-burgundy)}
+
+/* Study corner: links open in a new tab */
+a.sh-card{text-decoration:none;color:inherit;border:2px solid var(--c-navy);border-radius:var(--r-m);box-shadow:0 3px 0 var(--c-navy)}
+a.sh-card:focus-visible{outline:3px solid var(--c-yellow)}
+
+/* Morse room */
+.morse-chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}
+.morse-chart span{display:flex;gap:8px;align-items:baseline;font:400 16px/1.2 var(--font-type);background:var(--c-telegraph);border-radius:4px;padding:4px 8px}
+.morse-chart b{font-family:var(--font-display);color:var(--c-burgundy)}
+
+/* Mail Catch (Snowcatch, Pony Express edition) */
+.mc-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:radial-gradient(120% 80% at 50% 0%,#3B4775 0%,var(--c-prairie) 50%,#161C33 100%);color:#F6EFDD}
+.mc-hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px 0}
+.mc-lives{display:flex;gap:4px;font-size:24px}
+.mc-horse.gone{opacity:.2;filter:grayscale(1)}
+.mc-routebox{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;font:700 12px/1 var(--font-body);letter-spacing:.5px;opacity:.9}
+.mc-route{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.mc-route i{display:block;height:100%;width:0;background:var(--c-yellow);transition:width .4s}
+.mc-score{font:800 28px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.mc-hud button{min-height:40px;padding:.3em 1em}
+.mc-prompt{margin:10px 14px 0;background:var(--c-telegraph);color:#2A2216;border-radius:6px;padding:10px 16px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.mc-prompt small{display:block;font:700 12px/1 var(--font-body);letter-spacing:1.5px;color:var(--c-burgundy);text-transform:uppercase}
+.mc-ptext{font:400 clamp(18px,3.2vw,26px)/1.3 var(--font-type);margin-top:4px}
+.mc-fieldwrap{position:relative;flex:1;min-height:260px;overflow:hidden}
+.mc-field{position:absolute;inset:0;touch-action:manipulation}
+.mc-ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#8A6A3E,#5E4526);border-top:3px solid #B08A52;pointer-events:none}
+.mc-bag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px 6px 8px;border-radius:6px;border:2px solid #7A5A2E;
+  background:#F6EBD0;color:#2A2216;font:700 18px/1.1 var(--font-body);white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35);will-change:transform;transition:background .2s,opacity .35s}
+.mc-env{width:26px;height:18px;border:2px solid #7A5A2E;border-radius:2px;background:linear-gradient(155deg,transparent 48%,#7A5A2E 49% 52%,transparent 53%),linear-gradient(25deg,transparent 48%,#7A5A2E 49% 52%,transparent 53%)}
+.mc-bag.ok,.mc-bag.hint{background:#7FD3A8;border-color:#2E6F40}
+.mc-bag.bad{background:#E8798A;border-color:var(--c-red);color:#FFF;animation:mp-shake .35s}
+.mc-bag.fade{opacity:0;pointer-events:none}
+.mc-toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(22,28,51,.92);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 14px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+.mc-toast.on{opacity:1}
+.mc-big{font:800 72px/1 var(--font-display);color:var(--c-burgundy);margin:8px 0}
+.mc-review{list-style:none;padding:0;margin:10px auto;max-width:560px;text-align:left}
+.mc-review li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--c-line)}
+@media (prefers-reduced-motion:reduce){.mc-bag.bad{animation:none}}
+</style>
+<div id="app"></div>
+<script>
+/* ===== 3. ASSETS =====
+   Bildplätze für Figuren und Hintergründe. Wert: data:-URI (webp/png) oder null.
+   null = Initialen-Badge. Figuren: Hochformat, ca. 245 x 300 px. Hintergrund: Querformat. */
+const ASSETS = {
+  tim: null,        // Tim Forester, 14
+  lee: null,        // Lee, Tims bester Freund
+  grandpa: null,    // Tims Großvater, spricht Deutsch
+  ortiz: null,      // Ms. Ortiz, Archivarin im Museum
+  harris: null,     // nicht benutzt, Platz frei
+  johan: null,      // Johan Förstner, 1901 (Foto im Tagebuch)
+  bg_museum: null   // Hintergrund für Szenen
+};
+
+/* ===== 4. CONTENT ===== */
+/* Prüfmuster für offene Antworten (geprüft wird die Grammatik, nicht der Inhalt) */
+const PRON_THING=/^(who)\b/;
+
+const CONTENT = {
+title: "The Missing Pages",
+subtitle: "Find Johan's lost diary pages before the museum closes.",
+
+intro: [
+ {who:"Tim", asset:"tim", text:"Hi, I'm Tim. Remember the old diary from my attic? It belonged to Johan Förstner, my great-great-grandfather. He came to America in 1901."},
+ {who:"Tim", asset:"tim", text:"Some pages are missing. And a piece of paper fell out of the book. It's a note from 1952: 'Pages 23 to 29 given to the Lakeside History Museum, Milwaukee.'"},
+ {who:"Lee", asset:"lee", text:"So the pages are in a museum! Maybe they tell us what happened to Ursula, Johan's sister. In the diary she just disappears."},
+ {who:"Ms. Ortiz", asset:"ortiz", text:"Welcome to the Lakeside History Museum. I'm Ms. Ortiz, the archivist. Bad news: we moved everything for our new exhibition, 'A nation invents itself'. Johan's pages are now in different halls."},
+ {who:"Ms. Ortiz", asset:"ortiz", text:"Here's your museum pass. Every hall you finish gives you a stamp and a page. Every mistake costs you a mail bag. Fun fact: the Pony Express only ever lost one. Let's see how many you lose."},
+ {glossary:true},
+ {who:"Ms. Ortiz", asset:"ortiz", text:"One more thing. Somebody mixed up our big timeline in the entrance hall. Put it back together. Then the timeline shows you the way through the museum."}
+],
+
+glossary: [
+ {term:"settler", en:"a person who goes to live in a new place where few people live", de:"Siedler/-in"},
+ {term:"settlement", en:"a place where people start to live", de:"Siedlung"},
+ {term:"to migrate", en:"to move from one place to another to live there", de:"abwandern; umsiedeln"},
+ {term:"pioneer", en:"one of the first people who go to live in a new area", de:"Pionier/-in"},
+ {term:"to pass through", en:"to go through a place on your way", de:"durchreisen; durchgehen"},
+ {term:"medical examination", en:"a doctor checks if you are healthy", de:"ärztliche Untersuchung"},
+ {term:"peak", en:"the time when something is highest", de:"Haupt-; Spitzen-", uk:"peak immigration period: 1880 to 1930"},
+ {term:"to be descended from", en:"your family comes from this person", de:"abstammen von"},
+ {term:"ancestor", en:"a person in your family who lived a long time ago", de:"Vorfahr/-in"},
+ {term:"great-great-grandfather", en:"the grandfather of your grandparent", de:"Ururgroßvater"},
+ {term:"rider", en:"a person who rides a horse", de:"Reiter/-in"},
+ {term:"stagecoach", en:"an old carriage pulled by horses for people and mail", de:"Postkutsche"},
+ {term:"instantly", en:"at once, immediately", de:"sofort"},
+ {term:"buggy", en:"a small carriage that a horse pulls", de:"Kutsche; Buggy"},
+ {term:"bilingual", en:"able to speak two languages", de:"zweisprachig"},
+ {term:"way of life", en:"how you live: your traditions and beliefs", de:"Lebensweise"},
+ {term:"archive", en:"a place where old papers and documents are kept", de:"Archiv"},
+ {term:"exhibition", en:"things that a museum shows to visitors", de:"Ausstellung"}
+],
+
+/* Zeitstrahl Stufe 1 (aus dem Unterricht): Schlagzeilen den Jahren zuordnen */
+timeline: [
+ {t:"1492", s:"Columbus reaches America", d:"European countries begin to explore and colonize the continent."},
+ {t:"1607", s:"Jamestown", d:"The first permanent English settlement, in Virginia."},
+ {t:"1776", s:"Independence", d:"The 13 colonies declare independence from Britain."},
+ {t:"1803", s:"Westward", d:"Jefferson buys land from France. Settlers move west, Native Americans lose their land."},
+ {t:"1880–1930", s:"28 million arrive", d:"The peak years of immigration. Most come by ship and pass through Ellis Island."},
+ {t:"1954", s:"Ellis Island closes", d:"The immigration center shuts after 62 years."}
+],
+/* Museumsweg = Zeitstrahl Stufe 2: eine Zeitleiste von 1492 bis heute, Reihenfolge = links nach rechts.
+   tl: Schlagzeile aus Stufe 1 (Nummer in timeline, ab 0) · rooms: Säle, die an diesem Jahr hängen
+   fact: erscheint über der Linie, sobald der Saal "after" geschafft ist · bonus: Morse Room (erst wenn alles fertig)
+   Freigeschaltet wird weiter in der Reihenfolge von rooms (Hall 1 bis 5, dann Newsroom), nicht nach Jahren. */
+path: [
+ {y:"1492", tl:0},
+ {y:"1607", tl:1},
+ {y:"1700s", rooms:["r5"], fact:{after:"r5", s:"The Amish arrive"}},
+ {y:"1776", tl:2},
+ {y:"1803", tl:3},
+ {y:"1844", bonus:true, fact:{after:"r4", s:"First Morse message"}},
+ {y:"1860", rooms:["r3"], fact:{after:"r3", s:"Pony Express starts"}},
+ {y:"1861", rooms:["r4"], fact:{after:"r4", s:"Telegraph coast to coast"}},
+ {y:"1880–1930", tl:4},
+ {y:"1901", rooms:["r1","r2"], fact:{after:"r1", s:"Johan Förstner arrives"}},
+ {y:"1954", tl:5},
+ {y:"today", rooms:["r6"]}
+],
+
+rooms: [
+/* ---------- Ellis Island Hall ---------- */
+{id:"r1", hall:"Hall 1", name:"Ellis Island Hall", asset:"ortiz", area:"G1", page:24,
+ intro:[{who:"Ms. Ortiz", asset:"ortiz", text:"This hall shows the immigration center on Ellis Island. Between 1880 and 1930, 28 million people came to the US. One of Johan's pages is behind Johan's inspection card."},
+        {who:"Tim", asset:"tim", text:"First we have to understand the order of things. What had happened before, and what happened after?"}],
+ task:"Part 1: Which happened first? Tap the earlier event. Part 2: Fill in the gaps: past perfect or simple past. Part 3: Join the sentences.",
+ rule:{title:"Past perfect simple", points:[
+  "Form: had + past participle: had lost, had seen, had been, had had",
+  "Use: an action that happened BEFORE another action in the past",
+  "Earlier action: past perfect. Later action: simple past.",
+  "After Johan had lost his job, he went to America.",
+  "Signal words: after, before, as soon as, by the time, when, already, never … before"]},
+ items:[
+  {kind:"first", a:"Johan lost his job in the factory.", b:"Johan decided to go to America.", sol:"After Johan had lost his job, he decided to go to America."},
+  {kind:"first", a:"Johan said goodbye to his mother in Bremen.", b:"The ship arrived in New York.", sol:"When the ship arrived in New York, Johan had said goodbye to his mother weeks before."},
+  {kind:"first", a:"A doctor checked Johan's eyes.", b:"Johan got into America.", sol:"Johan got into America after a doctor had checked his eyes."},
+  {kind:"first", a:"Other Germans settled in Wisconsin.", b:"Johan moved to Wisconsin.", sol:"When Johan moved to Wisconsin, other Germans had already settled there."},
+  {kind:"gap", before:"When Johan arrived at Ellis Island, he", verb:"be", after:"at sea for twelve days.", a:["had been"], tip:"He was at sea first, then he arrived: had + been."},
+  {kind:"gap", before:"He", verb:"never see", after:"such a big city before.", a:["had never seen"], tip:"had + never + past participle (see, saw, seen)"},
+  {kind:"gap", before:"As soon as the doctor", verb:"check", after:"his eyes, Johan could go on.", a:["had checked"], tip:"The check came first: had + checked."},
+  {kind:"gap", before:"Johan was tired because he", verb:"not sleep", after:"much on the ship.", a:["had not slept","hadn't slept"], tip:"had not + past participle (sleep, slept, slept)"},
+  {kind:"gap", before:"After he had bought a train ticket, he", verb:"travel", after:"to Wisconsin.", a:["traveled","travelled"], tip:"This is the LATER action: simple past."},
+  {kind:"gap", before:"Grandpa didn't know that his grandfather", verb:"have", after:"a sister.", a:["had had"], tip:"had + had. Yes, really!"},
+  {kind:"open", q:"Johan saved money. Then he bought a ticket.", start:"Johan bought a ticket after he", must:[/^had saved\b/], sol:"Johan bought a ticket after he had saved some money.", tip:"Saving came first: had saved."},
+  {kind:"open", q:"The train left. Then Johan reached the station.", start:"When Johan reached the station, the train", must:[/^had (already )?left\b/], sol:"When Johan reached the station, the train had already left.", tip:"The train left first: had left."}
+ ],
+ diary:{date:"Page 24 · March 18, 1901", text:"The doctor looked into my eyes with a small metal hook. I had heard terrible stories about it on the ship. But I passed! Tomorrow I take the train west to Wisconsin."},
+ note:"Johan arrived at Ellis Island in March 1901 and passed the medical examination.",
+ outro:[{who:"Ms. Ortiz", asset:"ortiz", text:"Here it is, page 24. Johan wrote it on his first day in America."},
+        {who:"Lee", asset:"lee", text:"But where is page 23? It must be the page before the journey."},
+        {who:"Grandpa", asset:"grandpa", text:"I found it in the reading room. It's in German. Come with me."}]},
+
+/* ---------- Grandpa's Reading Room ---------- */
+{id:"r2", hall:"Hall 2", name:"Grandpa's Reading Room", asset:"grandpa", area:"M", page:"23 + 26",
+ intro:[{who:"Grandpa", asset:"grandpa", text:"Johan wrote the first pages in German. Tim doesn't understand a word of it."},
+        {who:"Tim", asset:"tim", text:"Can you help me? You don't have to translate every word. Just tell me the important things in English."}],
+ task:"Mediation: Read Johan's German diary pages. Tell Tim the five most important points in English.",
+ rule:{title:"How to do a mediation", points:[
+  "Don't translate word for word. Find the five most important points.",
+  "Leave out small details (the weather, the smell of bread …).",
+  "Write full English sentences in your own words.",
+  "Say who wrote it, when and where in your first sentence.",
+  "Use linking words: so, because, but, as soon as …"]},
+ items:[
+  {kind:"mc", q:"In a mediation, you …", opts:["translate every word.","give the most important information in English.","write your own opinion about the text."], a:1, area:"M"},
+  {kind:"mc", q:"Grandpa reads: „Der Himmel über dem Hafen war grau. Morgen früh fährt unser Schiff.“ Which point is important for Tim?", opts:["The ship leaves the next morning.","The sky over the port was grey."], a:0, area:"M"},
+  {kind:"selfcheck", max:5, area:"M",
+   q:"Page 23: Tell Tim the five most important points in English.",
+   source:{title:"Seite 23 · Bremen, 3. März 1901", text:"Morgen früh fährt unser Schiff nach New York. Ich habe 120 Mark für die Fahrkarte bezahlt, das war fast mein ganzes Geld. In der Fabrik gibt es schon seit zwei Jahren keine Arbeit mehr für mich. Mutter hat geweint, aber sie sagt, ich soll in Amerika mein Glück suchen. Ursula darf noch nicht mitkommen, denn sie ist erst sechzehn. Sie bleibt bei Mutter, bis ich genug Geld verdient habe. Dann schicke ich ihr eine Fahrkarte, das habe ich ihr versprochen. Im Hafen warten Hunderte Menschen. Ich habe Angst vor der langen Reise, aber ich freue mich auch."},
+   help:["ship","to leave for","ticket","marks (Mark)","almost all his money","factory","to promise","as soon as","to be afraid of","excited"],
+   model:"This page is from March 3, 1901, in Bremen. Johan's ship leaves for New York the next morning. His ticket cost 120 marks, which was almost all his money. There had been no work for him in the factory for two years, so his mother wants him to find a better life in America. His sister Ursula is only 16, so she stays with their mother. Johan promises to send her a ticket as soon as he has earned enough money. He is afraid of the long journey, but he is also excited.",
+   criteria:["The ship leaves for New York the next morning.","The ticket cost 120 marks, almost all his money.","There has been no work for him in the factory for two years.","Ursula (16) stays with their mother. He promises to send her a ticket when he has enough money.","He is afraid of the journey, but also excited."]},
+  {kind:"selfcheck", max:5, area:"M",
+   q:"Page 26: Now without help, like in the test. Tell Tim the five most important points in English.",
+   source:{title:"Seite 26 · Milwaukee, 14. Mai 1901", text:"Seit drei Wochen arbeite ich in einer Brauerei. Mein Chef, Herr Schulz, kommt auch aus Deutschland und spricht mit mir Deutsch. Ich verdiene zehn Dollar in der Woche, mehr als je zuvor in meinem Leben. Ich wohne in einem kleinen Zimmer über einer Bäckerei, morgens riecht es nach frischem Brot. Abends lerne ich Englisch mit einem alten Wörterbuch. Die Wörter sind schwer auszusprechen. Jede Woche spare ich drei Dollar für Ursulas Fahrkarte. Wenn alles gut geht, ist sie zu Weihnachten hier."},
+   model:"This page is from May 14, 1901, in Milwaukee. Johan has worked in a brewery for three weeks. His boss, Mr. Schulz, is also from Germany and speaks German with him. Johan earns ten dollars a week, which is more than ever before. He lives in a small room above a bakery. In the evenings he learns English with an old dictionary, but the words are hard to pronounce. Every week he saves three dollars for Ursula's ticket. He hopes that she will be there by Christmas.",
+   criteria:["He has worked in a brewery for three weeks. His boss is also German.","He earns ten dollars a week, more than ever before.","He lives in a small room above a bakery.","He learns English in the evenings, but pronunciation is hard.","He saves three dollars a week for Ursula's ticket. She could be there by Christmas."]}
+ ],
+ diary:{date:"Pages 23 and 26", text:"Two pages in German: Bremen, March 1901, and Milwaukee, May 1901. Now Tim knows that Johan wanted to bring Ursula to America."},
+ note:"Johan left Bremen in March 1901. In Milwaukee he worked in a brewery and saved three dollars a week for his sister Ursula's ticket.",
+ outro:[{who:"Tim", asset:"tim", text:"So Johan wanted to bring Ursula to America! Did she ever come?"},
+        {who:"Grandpa", asset:"grandpa", text:"I don't know, Tim. Nobody in our family ever talked about her."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"Then let's keep looking. The next page is in the Pony Express Hall."}]},
+
+/* ---------- Pony Express Trail ---------- */
+{id:"r3", hall:"Hall 3", name:"Pony Express Trail", asset:"lee", area:"G2", page:25, ride:true,
+ intro:[{who:"Lee", asset:"lee", text:"Why would a page from 1901 be in the Pony Express Hall? The Pony Express stopped in 1861!"},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"Because Johan wrote about the mail. Riders carried letters 1,800 miles from Missouri to California, and one rider rode about 70 miles. Before you take the page, ride the trail with us."}],
+ task:"Part 1: Choose the right linking word. Part 2: Join the sentences. Start with the words given.",
+ rule:{title:"Adverbial clauses", points:[
+  "Contrast: although, even though, while (= but at the same time)",
+  "Reason: because, since, as",
+  "Time: when, as soon as, after, before, until, while",
+  "Purpose: so that",
+  "Adverbial clause first? Put a comma after it: Although it was dangerous, they rode on."]},
+ items:[
+  {kind:"mc", q:"___ the riders were very young, they were brave.", opts:["Although","Because","As soon as"], a:0},
+  {kind:"mc", q:"The Pony Express only employed skinny boys ___ the horses could run faster.", opts:["so that","although","until"], a:0},
+  {kind:"mc", q:"___ a rider arrived at a station, he changed horses.", opts:["As soon as","Although","So that"], a:0},
+  {kind:"mc", q:"The Pony Express wasn't needed anymore ___ the telegraph lines connected the coasts.", opts:["after","although","so that"], a:0},
+  {kind:"open", q:"The journey was dangerous. The Pony Express only lost one mail bag.", start:"Although", must:[/^the journey was (very |really |so )?dangerous (the pony express|it) (only )?lost (only )?one (mail ?bag|bag)/], sol:"Although the journey was dangerous, the Pony Express only lost one mail bag.", tip:"Although + first sentence, comma, second sentence."},
+  {kind:"open", q:"A rider arrived at a station. He changed horses.", start:"As soon as", must:[/^(a|the) rider (had )?arrived at (a|the) station (he|the rider) changed (the |his )?horses?/], sol:"As soon as a rider arrived at a station, he changed horses.", tip:"As soon as + first action, comma, second action."},
+  {kind:"open", q:"Gold was discovered in California. Many settlers moved there.", start:"Many settlers moved to California because", must:[/^gold (had been|was) (discovered|found)( there| in california)?$/], sol:"Many settlers moved to California because gold had been discovered there.", tip:"because + the reason"},
+  {kind:"open", q:"The settlers moved west. The Native Americans lost their land.", start:"While", must:[/^(the )?settlers (were moving|moved) west (the )?native americans lost (their|a lot of their|large parts of their) land/], sol:"While the settlers moved west, the Native Americans lost their land.", tip:"While + first sentence, comma, second sentence."},
+  {kind:"open", q:"Morse sent his first message in 1844. Telegraph lines were laid across the country.", start:"After", must:[/^morse (had )?sent his first (telegraph )?message( in 1844)? (the )?telegraph lines were (laid|built)/], sol:"After Morse had sent his first message in 1844, telegraph lines were laid across the country.", tip:"After + the earlier action. Past perfect is a good idea here."}
+ ],
+ diary:{date:"Page 25 · June 30, 1901", text:"A letter from Mother. It had taken five weeks to reach me. Ursula is well, Mother writes. Five weeks! A Pony Express rider would have laughed at our post office."},
+ note:"Letters from Germany took about five weeks to reach Johan.",
+ outro:[{who:"Ms. Ortiz", asset:"ortiz", text:"Page 25. It was in a mail bag in our display. Very clever, whoever put it there."},
+        {who:"Lee", asset:"lee", text:"Five weeks for one letter. Today it takes five seconds."},
+        {who:"Tim", asset:"tim", text:"Faster than letters: the telegraph. Let's go to the Telegraph Office."}]},
+
+/* ---------- Telegraph Office ---------- */
+{id:"r4", hall:"Hall 4", name:"Telegraph Office", asset:"ortiz", area:"G3", page:27,
+ intro:[{who:"Ms. Ortiz", asset:"ortiz", text:"In 1844, Samuel Morse sent the first telegraph message from Washington to Baltimore. In 1861, the lines connected the Atlantic and the Pacific coast."},
+        {who:"Tim", asset:"tim", text:"Look! A box of old telegrams. They're all written in that short telegram style. Johan's page is under them."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"Telegrams were expensive, so people used as few words as possible. Turn them into full sentences, and you can have the page."}],
+ task:"Part 1: Choose who, which, whose or where. Part 2: Turn the telegrams into full sentences with a relative clause.",
+ rule:{title:"Relative clauses (defining)", points:[
+  "who: people. The man who helped Johan …",
+  "which: things. The book which fell out …",
+  "that: people or things (only without commas)",
+  "whose: something belongs to someone. The man whose diary …",
+  "where: places. The state where many Germans settled …",
+  "Defining relative clauses: necessary information, no commas."]},
+ items:[
+  {kind:"gap", before:"Samuel Morse was the man", verb:"who / which / whose / where", after:"invented the Morse code.", a:["who","that"]},
+  {kind:"gap", before:"The telegraph was an invention", verb:"who / which / whose / where", after:"changed communication.", a:["which","that"]},
+  {kind:"gap", before:"Ellis Island was the place", verb:"who / which / whose / where", after:"most immigrants arrived.", a:["where"]},
+  {kind:"gap", before:"Johan was a young man", verb:"who / which / whose / where", after:"sister stayed in Germany.", a:["whose"]},
+  {kind:"open", tele:"MAN HELPED JOHAN. STOP. MAN WAS HERR SCHULZ. STOP.", q:"Telegram 1", start:"The man", must:[/^(who|that) helped johan (in milwaukee )?was (herr|mr) schulz$/], soft:[{re:/^which/, msg:"Herr Schulz is a person: use who or that."}], sol:"The man who helped Johan was Herr Schulz."},
+  {kind:"open", tele:"RIDERS CARRIED MAIL. STOP. RIDERS WERE OFTEN ONLY 14. STOP.", q:"Telegram 2", start:"The riders", must:[/^(who|that) carried (the )?mail were (often )?(only )?(14|fourteen)( years old)?$/], soft:[{re:/^which/, msg:"Riders are people: use who or that."}], sol:"The riders who carried the mail were often only 14."},
+  {kind:"open", tele:"BOOK FELL OUT OF SUITCASE. STOP. BOOK IS JOHAN'S DIARY. STOP.", q:"Telegram 3", start:"The book", must:[/^(which|that) fell out of the suitcase is johan'?s diary$/], soft:[{re:/^who/, msg:"A book is a thing: use which or that."}], sol:"The book which fell out of the suitcase is Johan's diary."},
+  {kind:"open", tele:"WISCONSIN IS STATE. STOP. MANY GERMANS SETTLED THERE. STOP.", q:"Telegram 4", start:"Wisconsin is a state", must:[/^(where|in which) many germans (had )?settled$/], soft:[{re:/^(which|that) many germans/, msg:"Wisconsin is a place: use where."}], sol:"Wisconsin is a state where many Germans settled."},
+  {kind:"open", tele:"JOHAN IS MAN. STOP. MAN'S DIARY WAS IN ATTIC. STOP.", q:"Telegram 5", start:"Johan is the man", must:[/^whose diary was in (the|tim'?s) attic$/], soft:[{re:/^(who|that|which)/, msg:"The diary belongs to the man: use whose."}], sol:"Johan is the man whose diary was in the attic."}
+ ],
+ diary:{date:"Page 27 · September 2, 1901", text:"Today I asked at the telegraph office how much a telegram to Germany costs. Far too much for me. So I wrote another letter to Ursula instead. I hope she gets it before she leaves."},
+ note:"A telegram to Germany was too expensive for Johan, so he wrote letters to Ursula.",
+ outro:[{who:"Tim", asset:"tim", text:"'Before she leaves'! So Ursula was planning to come."},
+        {who:"Lee", asset:"lee", text:"Or Johan only hoped she would. We still don't know."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"The next page is in the Amish Hall. Don't ask me why. Museums are full of surprises."}]},
+
+/* ---------- Amish Hall ---------- */
+{id:"r5", hall:"Hall 5", name:"Amish Hall", asset:"ortiz", area:"G3", page:28,
+ intro:[{who:"Ms. Ortiz", asset:"ortiz", text:"The Amish first came to America in the 18th century. Most of them settled in Pennsylvania. Today about 350,000 Amish live in the US and Canada."},
+        {who:"Lee", asset:"lee", text:"Oh no. Somebody mixed up the signs in this hall. Some sentences need commas, some don't."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"Fix the signs, and check what's true. The page is in the case with the buggy."}],
+ task:"Part 1: Defining or non-defining? Part 2: Fact or myth? Part 3: Join the sentences with which. Don't forget the commas!",
+ rule:{title:"Non-defining relative clauses", points:[
+  "Non-defining: extra information. You could leave it out.",
+  "Commas before and after the relative clause.",
+  "who for people, which for things. Never that!",
+  "Buggies, which are pulled by horses, are slow.",
+  "Defining: necessary information, no commas: The Amish don't use machines that need electricity."]},
+ items:[
+  {kind:"comma", s:"Buggies which are pulled by horses are a symbol of the Amish.", a:"nd", sol:"Buggies, which are pulled by horses, are a symbol of the Amish."},
+  {kind:"comma", s:"Many Amish don't use machines that need electricity.", a:"d", sol:"Many Amish don't use machines that need electricity. (no commas)"},
+  {kind:"comma", s:"Pennsylvania Dutch which is based on German is spoken by most Amish.", a:"nd", sol:"Pennsylvania Dutch, which is based on German, is spoken by most Amish."},
+  {kind:"comma", s:"Children who grow up in Amish families usually go to Amish schools.", a:"d", sol:"Children who grow up in Amish families usually go to Amish schools. (no commas)"},
+  {kind:"comma", s:"Pennsylvania where most Amish live is in the east of the USA.", a:"nd", sol:"Pennsylvania, where most Amish live, is in the east of the USA."},
+  {kind:"comma", s:"This is the table that an Amish family made by hand.", a:"d", sol:"This is the table that an Amish family made by hand. (no commas)"},
+  {kind:"mc", area:"F", q:"Fact or myth? „The Amish never use any machines.“", opts:["Fact","Myth"], a:1, why:"Myth. It depends on the community. Some Amish use mechanical tools and farming equipment."},
+  {kind:"mc", area:"F", q:"Fact or myth? „All Amish children receive an education.“", opts:["Fact","Myth"], a:0, why:"Fact. It's the law in the US and Canada. Most of them go to Amish schools."},
+  {kind:"mc", area:"F", q:"Fact or myth? „All Amish are farmers.“", opts:["Fact","Myth"], a:1, why:"Myth. Many have furniture or building businesses."},
+  {kind:"open", commas:true, q:"Buggies are slow. They are pulled by horses.", must:[/^buggies, which are pulled by (horses|a horse), are (very |quite |really )?slow$/], soft:[{re:/^buggies,? which are pulled by (horses|a horse),? are/, msg:"Almost! A non-defining relative clause needs two commas: Buggies, which …, are …"},{re:/that/, msg:"Non-defining relative clauses never use that. Use which."}], sol:"Buggies, which are pulled by horses, are slow."},
+  {kind:"open", commas:true, q:"Pennsylvania has the biggest Amish community. It is in the east of the USA.", must:[/^pennsylvania, which is in the east of the usa, has the (biggest|largest) amish community$/], soft:[{re:/^pennsylvania,? which is in the east of the usa,? has/, msg:"Almost! Check your two commas."}], sol:"Pennsylvania, which is in the east of the USA, has the biggest Amish community."},
+  {kind:"open", commas:true, q:"Amish furniture is very popular. It is made by hand.", must:[/^amish furniture, which is made by hand, is (very |really )?popular$/], soft:[{re:/^amish furniture,? which is made by hand,? is/, msg:"Almost! Check your two commas."}], sol:"Amish furniture, which is made by hand, is very popular."}
+ ],
+ diary:{date:"Page 28 · October 6, 1901", text:"On Sunday I met a family at the market who spoke a kind of German. 'Pennsylvania Dutch', they called it. They asked about my family. When they asked about Ursula, I had no answer."},
+ note:"Johan met Pennsylvania Dutch speakers in 1901. He didn't know where Ursula was.",
+ outro:[{who:"Lee", asset:"lee", text:"'I had no answer.' What does that mean? Hadn't she written back?"},
+        {who:"Tim", asset:"tim", text:"Page 29 is the last one. It's still missing."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"Then let the newspaper help us. A reporter from the Milwaukee Courier is waiting in the Newsroom."}]},
+
+/* ---------- Newsroom ---------- */
+{id:"r6", hall:"Exit", name:"Newsroom", asset:"tim", writing:true, page:null,
+ intro:[{who:"Ms. Ortiz", asset:"ortiz", text:"The Milwaukee Courier wants a report about your search. Here are the notes from today."},
+        {who:"Tim", asset:"tim", text:"You write it, you were there. Maybe someone reads it and knows something about Ursula."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"Your teacher reads it too. At the end, copy it into your Teams assignment."}],
+ task:"Write a report for the Milwaukee Courier (120 to 160 words).",
+ rule:{title:"How to write a report", points:[
+  "Headline: short, says what happened.",
+  "First paragraph: who, what, when, where.",
+  "Most important facts first, details later.",
+  "Only facts, no opinion. You can quote people: Tim said: „…“",
+  "Simple past. Past perfect for things that happened before.",
+  "Use relative clauses and linking words to join your facts.",
+  "Turn the notes into your own sentences. Don't copy them."]},
+ items:[],
+ outro:[{who:"Ms. Ortiz", asset:"ortiz", text:"4:58 p.m. The report goes to the newspaper. Thank you!"},
+        {who:"Tim", asset:"tim", text:"Maybe someone reads it and knows something about Ursula."},
+        {who:"Grandpa", asset:"grandpa", text:"Maybe. Some stories take a hundred years."}]}
+],
+
+report: {
+ title:"Lost diary pages found in Milwaukee museum",
+ situation:"You were at the Lakeside History Museum with Tim, Lee and Tim's grandfather. Now you write a report for the local newspaper, the Milwaukee Courier. Use the notes below.",
+ notes:[
+  ["Who","Tim Forester (14) and his best friend Lee · Tim's grandfather · Ms. Ortiz, archivist at the Lakeside History Museum"],
+  ["What","Tim found the diary of his great-great-grandfather Johan Förstner in his attic · pages 23 to 29 were missing · an old note: pages given to the museum in 1952"],
+  ["When, where","diary found last month in Tim's attic, Wisconsin · museum visit last Saturday, Milwaukee"],
+  ["Johan's story","21 years old, left Germany in 1901 · had lost his factory job in 1899 · passed the medical examination at Ellis Island · worked in a brewery in Milwaukee · saved 3 dollars a week for his sister Ursula's ticket"],
+  ["Found","six of seven pages · now part of the exhibition „A nation invents itself“"],
+  ["Open questions","page 29 still missing · nobody knows what happened to Ursula"],
+  ["Quotes","Tim: „It felt like Johan was talking to us.“ · Ms. Ortiz: „If you have old family letters, please bring them to us.“"]
+ ],
+ tasks:["Give your report a headline.","Start with who, what, when and where.","Tell Johan's story in a few sentences.","Say what is still missing.","Use one quote."],
+ minWords:120, maxWords:160,
+ linking:["although","even though","because","since","as soon as","while","after","before","until","so that","when"],
+ model:"Lost diary pages found in Milwaukee museum\n\nLast Saturday, 14-year-old Tim Forester and his best friend Lee found six lost pages of an old diary at the Lakeside History Museum in Milwaukee. The diary belonged to Johan Förstner, [[i:who]] was Tim's great-great-grandfather.\n\nTim had found the diary in his attic last month, but pages 23 to 29 were missing. Johan was 21 when he left Germany in 1901. He [[p:had lost]] his factory job two years before. [[c:After]] he [[p:had passed]] the medical examination at Ellis Island, he worked in a brewery in Milwaukee. He saved three dollars a week for his sister Ursula, [[i:who]] was still in Germany.\n\n[[c:Although]] Tim and Lee found six pages, page 29 is still missing, and nobody knows what happened to Ursula. „It felt like Johan was talking to us,“ Tim said. The museum now asks people with old family letters to help.",
+ rubric:[
+  {t:"My headline says what happened.",p:1},
+  {t:"First paragraph: who and what.",p:1},
+  {t:"First paragraph: when and where.",p:1},
+  {t:"The most important facts come first, details later.",p:1},
+  {t:"Johan's journey: why he left and Ellis Island.",p:2},
+  {t:"Johan's life in Milwaukee and his plan for Ursula.",p:2},
+  {t:"What is still missing: page 29 and Ursula.",p:1},
+  {t:"I used one quote correctly.",p:1},
+  {t:"Only facts, no own opinion.",p:1},
+  {t:"A clear last sentence (what happens next).",p:1}]
+},
+
+bonus: {
+ name:"Morse Room", asset:"ortiz",
+ intro:[{who:"Ms. Ortiz", asset:"ortiz", text:"You found my favorite room: the Morse Room. In the drawer there's an old envelope with Johan's name on it."},
+        {who:"Ms. Ortiz", asset:"ortiz", text:"The drawer has a lock with four words in Morse code. Decode them, and the drawer opens."}],
+ task:"Decode the four Morse words. Each word completes one sentence.",
+ words:[
+  {morse:".-- .... --- ... .", a:"whose", s:"Johan, ___ sister stayed in Germany, worked in Milwaukee."},
+  {morse:".... .- -..", a:"had", s:"By May 1901, Johan ___ found a job."},
+  {morse:".- ...", a:"as", s:"___ a telegram was too expensive, Johan wrote a letter."},
+  {morse:".-- .... . .-. .", a:"where", s:"This is the museum ___ the pages were found."}
+ ],
+ outro:[{who:"Ms. Ortiz", asset:"ortiz", text:"Click. The drawer is open. Here's your golden stamp."},
+        {who:"Tim", asset:"tim", text:"The envelope! There's an old photo inside. A young woman. On the back someone wrote one word: 'Ursula'."},
+        {who:"Lee", asset:"lee", text:"No date. No place. So where is she?"},
+        {who:"Grandpa", asset:"grandpa", text:"That's a question for another day. Maybe for an oral historian like you."}]
+},
+
+/* Mail Catch (Snowcatch-Spiel, an die Geschichte angepasst): Sätze mit Lücke, die richtige Lösung fangen */
+catchSets: {
+ linking:{title:"Linking words", prompt:"Catch the linking word", items:[
+  {p:"___ the riders were young, they were brave.", a:"Although", w:["Because","So that","Until"]},
+  {p:"He changed horses ___ he arrived at a station.", a:"as soon as", w:["although","so that","even though"]},
+  {p:"The riders were skinny ___ the horses could run faster.", a:"so that", w:["although","until","while"]},
+  {p:"Johan left Germany ___ he had lost his job.", a:"because", w:["although","so that","until"]},
+  {p:"___ letters took five weeks, Johan wrote every month.", a:"Even though", w:["So that","As soon as","Until"]},
+  {p:"Johan saved money ___ he had enough for a ticket.", a:"until", w:["although","so that","because"]},
+  {p:"___ the settlers moved west, Native Americans lost their land.", a:"While", w:["So that","Until","Because of"]},
+  {p:"Call me ___ you arrive at the museum.", a:"as soon as", w:["although","so that","even though"]},
+  {p:"The Amish use buggies ___ they don't drive cars.", a:"because", w:["although","until","so that"]},
+  {p:"___ it was raining, Tim and Lee walked to the museum.", a:"Although", w:["Because","As soon as","So that"]}]},
+ relative:{title:"Relative pronouns", prompt:"Catch the right word", items:[
+  {p:"Johan was the man ___ wrote the diary.", a:"who", w:["which","where","whose"]},
+  {p:"This is the ship ___ took Johan to America.", a:"which", w:["who","where","whose"]},
+  {p:"Milwaukee is the city ___ Johan worked.", a:"where", w:["which","who","whose"]},
+  {p:"Tim is the boy ___ grandpa speaks German.", a:"whose", w:["who","which","where"]},
+  {p:"Buggies, ___ are pulled by horses, are slow.", a:"which", w:["that","who","where"]},
+  {p:"Ms. Ortiz, ___ works at the museum, helped Tim.", a:"who", w:["that","which","whose"]},
+  {p:"Ellis Island was the place ___ doctors checked immigrants.", a:"where", w:["which","who","whose"]},
+  {p:"Morse, ___ code is still famous, was an inventor.", a:"whose", w:["who","which","that"]}]},
+ pastperfect:{title:"Past perfect", prompt:"Catch the right verb form", items:[
+  {p:"When Johan arrived, the ship ___ at sea for twelve days.", a:"had been", w:["has been","was being","have been"]},
+  {p:"He ___ never seen such a big city before.", a:"had", w:["has","was","did"]},
+  {p:"After he had saved money, he ___ a ticket.", a:"bought", w:["had buyed","has bought","buys"]},
+  {p:"Johan left because he ___ his job.", a:"had lost", w:["has lost","had losted","loses"]},
+  {p:"By 1905 Johan ___ his name to Forester.", a:"had changed", w:["has changed","had change","changes"]},
+  {p:"Grandpa didn't know that Johan ___ a sister.", a:"had had", w:["has had","had has","have had"]},
+  {p:"As soon as the doctor ___ his eyes, Johan could go.", a:"had checked", w:["has checked","had check","checks"]},
+  {p:"Tim found the bat after his dad ___ it in a suitcase.", a:"had put", w:["has put","had putted","puts"]}]},
+ vocab:{title:"Unit 2 words", prompt:"Catch the English word", items:[
+  {p:"der Siedler",a:"settler"},{p:"die Siedlung",a:"settlement"},{p:"der Pionier",a:"pioneer"},
+  {p:"die Postkutsche",a:"stagecoach"},{p:"der Reiter",a:"rider"},{p:"die Post",a:"mail"},
+  {p:"sofort",a:"instantly"},{p:"zweisprachig",a:"bilingual"},{p:"die Lebensweise",a:"way of life"},
+  {p:"der Vorfahr",a:"ancestor"},{p:"ärztliche Untersuchung",a:"medical examination"},
+  {p:"aussprechen",a:"to pronounce"},{p:"abstammen von",a:"to be descended from"},
+  {p:"die Unabhängigkeit",a:"independence"},{p:"leiden unter",a:"to suffer from"},{p:"der Nachname",a:"last name"}]}
+},
+
+/* Study Hall: freie Übungen ohne Wertung. Öffnen in neuem Tab (Artifacts erlauben keine fremden iframes). */
+studyhall: {
+ host:"Ms. Ortiz", asset:"ortiz",
+ intro:"Welcome to the study corner. No mail bags, no points, just practice. The cards open in a new tab.",
+ items:[
+  {title:"Mail Catch", info:"Catch the right word before the mail lands. Four sets.", tag:"Game", game:true},
+  {title:"Johan's journey", info:"Drag the words into the story: past perfect, linking words, relative pronouns.", tag:"to-teach · all grammar", url:"https://to-teach.ai/collection/exercises/XL3eW1O9OXqRvmWR12Bi"},
+  {title:"Vocabulary Unit 2", info:"Green Line 4, Unit 2 words", tag:"Vocabulary", url:"https://learningapps.org/187630"},
+  {title:"Simple past or past perfect?", info:"Decide which action came first.", tag:"Past perfect", url:"https://learningapps.org/view5185353"},
+  {title:"Past perfect: different exercises", info:"Several short exercises", tag:"Past perfect", url:"https://learningapps.org/17107976"},
+  {title:"What had happened before?", info:"A short learning snack", tag:"Past perfect", url:"https://www.learningsnacks.de/share/6042"},
+  {title:"Linking words in an email", info:"although, however, but, so, because", tag:"Linking words", url:"https://learningapps.org/view535699"},
+  {title:"Linking words", info:"A short learning snack", tag:"Linking words", url:"https://www.learningsnacks.de/share/431656"},
+  {title:"Join the sentences", info:"who, which, whose, where, that", tag:"Relative clauses", url:"https://learningapps.org/view5386635"},
+  {title:"Defining or non-defining?", info:"Sort the sentences. Commas or no commas?", tag:"Relative clauses", url:"https://learningapps.org/6137593"},
+  {title:"Relative clauses with who, that, which", info:"A short learning snack", tag:"Relative clauses", url:"https://www.learningsnacks.de/share/63311"}
+ ]
+},
+
+/* KI-Feedback nach dem Schreiben: der Text wird nur kopiert, nie vom Spiel verschickt */
+aifeedback: {
+ checks:[
+  "Mein Text enthält keine echten Namen: nicht meinen, nicht von Freunden, Lehrkräften oder meiner Schule.",
+  "Kein Wohnort, keine Adresse, keine Telefonnummer, keine E-Mail.",
+  "Nichts Privates, das ich nicht auch an die Pinnwand im Klassenraum hängen würde.",
+  "Ich habe meinen Eltern Bescheid gesagt, dass ich ein KI-Tool benutze."
+ ],
+ prompts:[
+  {id:"feedback", title:"Erst selbst, dann Feedback", tag:"mit deinem Text",
+   text:"Ich bin in Klasse 8 und lerne Englisch (ungefähr Niveau A2/B1). Hier ist mein englischer Zeitungsbericht (report). Gib mir Feedback, aber schreibe meinen Text NICHT neu. Nenne genau drei konkrete Verbesserungen, vor allem zu past perfect, relative clauses (mit und ohne Kommas) und Konjunktionen wie although oder as soon as. Sag mir auch, ob mein Bericht sachlich ist. Erkläre alles kurz und einfach auf Deutsch.", withText:true},
+  {id:"tutor", title:"KI als Tutor", tag:"mit deinem Text",
+   text:"Ich bin in Klasse 8 und lerne Englisch. Hier ist mein englischer Bericht. Such meinen wichtigsten Grammatikfehler heraus. Verrate die Lösung nicht sofort: Gib mir zuerst einen Tipp und lass mich selbst korrigieren. Erkläre danach Schritt für Schritt und gib mir eine ähnliche Übung mit drei Sätzen.", withText:true},
+  {id:"check", title:"KI-Antwort prüfen", tag:"ohne deinen Text",
+   text:"Schreibe sechs kurze englische Sätze über Einwanderer in den USA um 1900. Benutze past perfect, relative clauses und Konjunktionen wie although. Baue drei typische Fehler ein (zum Beispiel ein fehlendes Komma bei einem non-defining relative clause), aber verrate nicht, welche. Frag mich danach, welche Fehler ich gefunden habe, und sag mir, ob ich richtig liege.", withText:false}
+ ]
+}
+};
+
+
+/* ===== 5. ENGINE (für Design-Arbeit nicht anfassen) ===== */
+const KEY="missingpages_v1";
+const params=new URLSearchParams(location.search);
+let S=load();
+function fresh(){return {mode:null,introDone:false,lineDone:false,stamps:{},scores:{},detail:{},best:{},
+  report:{text:"",title:"",done:false,content:0,lang:[]},gold:false,mapNew:null};}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");const f=fresh();return Object.assign(f,d,{report:Object.assign(f.report,d.report||{})});}catch(e){return fresh();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $app=document.getElementById("app");
+
+function h(tag,props,...kids){const e=document.createElement(tag);
+  for(const[k,v] of Object.entries(props||{})){
+    if(k==="class")e.className=v; else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v);}
+  kids.flat().forEach(c=>{if(c==null||c===false)return;e.append(c instanceof Node?c:document.createTextNode(String(c)));});
+  return e;}
+function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,;:"„“”]/g,"").replace(/\s+/g," ").trim();}
+/* wie norm, aber Kommas bleiben (für non-defining relative clauses) */
+function normC(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?;:"„“”]/g,"").replace(/\s*,\s*/g,", ").replace(/\s+/g," ").replace(/,\s*$/,"").trim();}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const R=CONTENT.rooms;
+const HALLS=R.filter(r=>!r.writing);
+const isTest=()=>S.mode==="test";
+const unlocked=i=>params.get("all")==="1"||i===0||!!S.stamps[R[i-1].id];
+const allDone=()=>R.every(r=>S.stamps[r.id]);
+const wt=it=>it.max||1;
+const roomMax=r=>r.items.reduce((a,it)=>a+wt(it),0);
+const maxPoints=()=>R.reduce((n,r)=>n+roomMax(r),0);
+const total=()=>R.reduce((n,r)=>n+(S.scores[r.id]||0),0);
+const areaOf=(it,r)=>it.area||r.area||"G1";
+
+/* ---- Antwortprüfung offener Formate ---- */
+const CONTR=[["i'm","i am"],["i'd","i would"],["don't","do not"],["doesn't","does not"],["won't","will not"],["can't","cannot"],["hadn't","had not"],["wasn't","was not"]];
+function variants(t){t=norm(t);const out=new Set([t]);CONTR.forEach(([a,b])=>{[...out].forEach(x=>{out.add(x.split(a).join(b));out.add(x.split(b).join(a));});});return [...out];}
+/* Wer den vorgegebenen Satzanfang oder das Satzende mit abtippt, verliert keinen Punkt. */
+function trimFrame(v,it,nf){
+  if(it.start)for(const s of variants(it.start).map(x=>nf(x)))if(v===s||v.startsWith(s+" ")){v=v.slice(s.length).trim();break;}
+  if(it.end)for(const e of variants(it.end).map(x=>nf(x)))if(v.endsWith(" "+e)||v===e){v=v.slice(0,v.length-e.length).trim();break;}
+  return v;}
+function checkOpen(it,raw){
+  const nf=it.commas?normC:norm;const v=trimFrame(nf(raw),it,nf);
+  if(!v)return {empty:true};
+  const ok=it.must.every(re=>re.test(v))&&!(it.forbid||[]).some(re=>re.test(v));
+  const soft=ok?null:(it.soft||[]).find(x=>x.re.test(v));
+  return {ok,soft,v};
+}
+
+/* ---- Grundgerüst ---- */
+function ask(msg,onYes,yes){
+  const ov=h("div",{class:"overlay"},h("div",{class:"panel",style:"max-width:440px;text-align:center"},
+    h("p",{style:"font-size:20px"},msg),
+    h("div",{class:"row",style:"justify-content:center"},
+      h("button",{onclick:()=>ov.remove()},"Cancel"),
+      h("button",{id:"askYes",class:"primary",onclick:()=>{ov.remove();onYes();}},yes||"Yes"))));
+  document.body.append(ov);
+}
+function leave(roomCtx,go){if(!roomCtx||roomCtx.left)return go();ask("Leave this hall? Your answers in this hall will be lost.",go,"Leave");}
+function topbar(roomCtx){
+  const pass=h("div",{class:"hallpass","aria-label":"Museum pass"},h("b",{},"MUSEUM PASS"),
+    HALLS.map((r,i)=>h("div",{class:"stamp"+(S.stamps[r.id]?" on":""),title:r.name},String(i+1))),
+    h("div",{class:"stamp"+(S.stamps.r6?" on":""),title:"Newsroom"},"N"),
+    allDone()?h("div",{class:"stamp gold"+(S.gold?" on":""),title:"Bonus"},"★"):null);
+  return h("div",{class:"topbar"},
+    h("button",{onclick:()=>leave(roomCtx,showMap)},"Museum path"),pass,
+    roomCtx&&!isTest()?h("span",{class:"tardy-badge",title:"Mistakes"},h("span",{class:"lbl"},"LOST MAIL BAGS"),h("span",{class:"n",id:"tardy"},String(roomCtx.tardy))):null,
+    h("div",{style:"flex:1"}),
+    h("span",{style:"color:#FFF;font-size:14px;margin-right:8px"},isTest()?"Test run":"Practice"),
+    h("button",{onclick:()=>leave(roomCtx,showStudyHall)},"Study corner"),
+    h("button",{onclick:openNotebook},"Notebook"));
+}
+function screen(...kids){$app.replaceChildren(...kids);window.scrollTo(0,0);if(catchRaf)cancelAnimationFrame(catchRaf);}
+function asset(key,label){
+  const src=ASSETS[key];
+  if(src)return h("img",{class:"asset",src,alt:label||key,style:"width:72px;height:72px;object-fit:cover"});
+  return h("div",{class:"avatar-badge",style:"width:72px;height:72px;font-size:26px"},(label||key).charAt(0).toUpperCase());
+}
+function bubble(line,defAsset){return h("div",{class:"scene"},asset(line.asset||defAsset||"tim",line.who),
+  h("div",{class:"bubble"},h("span",{class:"who"},line.who),line.text));}
+
+/* ---- Szenen ---- */
+const THEMES={
+  intro:{tint:"rgba(30,45,74,.10)"}, r1:{tint:"rgba(30,45,74,.16)"}, r2:{tint:"rgba(139,69,19,.18)"},
+  r3:{tint:"rgba(234,168,22,.22)"}, r4:{tint:"rgba(46,111,64,.16)"}, r5:{tint:"rgba(128,0,32,.12)"},
+  r6:{tint:"rgba(30,45,74,.22)"}, bonus:{tint:"rgba(40,40,40,.35)"}, study:{tint:"rgba(30,45,74,.08)"}
+};
+const MARKS={intro:"MUSEUM",r1:"1901",r2:"DIARY",r3:"1860",r4:"STOP",r5:"1700s",r6:"NEWS",bonus:".-- ...",study:"PRACTICE"};
+function themeStyle(key){const t=THEMES[key]||{};const src=ASSETS[t.bg||"bg_museum"];
+  return (src?`--bgimg:url(${src});`:"")+(t.tint?`--tint:${t.tint};`:"");}
+function themeMark(key){return MARKS[key]?h("div",{class:"vn-mark","aria-hidden":"true"},MARKS[key]):null;}
+function actor(key,label){
+  const src=ASSETS[key];
+  if(src)return h("img",{class:"vn-actor",src,alt:label||key});
+  return h("div",{class:"vn-actor avatar-badge"},(label||key).charAt(0).toUpperCase());
+}
+function vnScene(lines,opts){
+  let i=0;
+  const stage=h("div",{class:"vn-stage",style:themeStyle(opts.theme)});
+  const back=h("button",{onclick:e=>{e.stopPropagation();go(i-1);}},"← Back");
+  const next=h("button",{id:"lineNext",class:"primary",onclick:e=>{e.stopPropagation();go(i+1);}},"Next →");
+  const finals=(opts.final||[]).filter(Boolean);
+  let lastKey=null,actorEl=null;
+  function go(n){
+    i=Math.max(0,Math.min(lines.length-1,n));const l=lines[i];const key=l.asset||opts.def||"tim";
+    if(key!==lastKey||!actorEl){actorEl=actor(key,l.who);lastKey=key;}
+    stage.replaceChildren(...[themeMark(opts.theme),
+      opts.title?h("div",{class:"vn-sign"},opts.kicker?h("small",{},opts.kicker):null,opts.title):null,
+      actorEl,
+      h("div",{class:"vn-bubble"},h("span",{class:"vn-name"},l.who),l.text,
+        lines.length>1?h("span",{class:"vn-count"},`${i+1} / ${lines.length}`):null)].filter(Boolean));
+    const end=i===lines.length-1;
+    back.hidden=i===0;next.hidden=end;
+    finals.forEach(b=>{b.classList.toggle("primary",end);b.hidden=!end&&!opts.always;});
+  }
+  stage.addEventListener("click",()=>{if(i<lines.length-1)go(i+1);});
+  go(0);
+  return h("div",{class:"vn"},stage,h("div",{class:"vn-controls"},back,next,...finals));
+}
+function roomBanner(themeKey,kicker,title){
+  return h("div",{class:"room-banner",style:themeStyle(themeKey)},themeMark(themeKey),h("div",{class:"vn-sign"},h("small",{},kicker),title));
+}
+
+/* ---- Start ---- */
+function showStart(){
+  const hasSave=S.mode&&S.introDone;
+  screen(h("div",{class:"wrap start-screen",style:"align-items:center;justify-content:center;text-align:center"},
+    h("div",{class:"start-card"},h("div",{class:"kicker"},"Lakeside History Museum · Milwaukee"),
+      h("h1",{class:"start-title"},CONTENT.title),
+      h("p",{class:"sub"},CONTENT.subtitle)),
+    h("p",{class:"muted",style:"max-width:560px;margin:18px auto 0;font-size:15px"},"Dein Spielstand bleibt nur auf diesem iPad. Öffne das Spiel immer im selben Browser."),
+    hasSave?h("div",{style:"margin:12px"},h("button",{id:"continueBtn",class:"primary",style:"font-size:20px",onclick:showMap},"Continue")):null,
+    h("div",{class:"row",style:"justify-content:center;margin-top:16px"},
+      h("button",{id:"practiceBtn",style:"width:250px;padding:16px",onclick:()=>startMode("practice")},h("h3",{},"Practice"),h("div",{class:"muted"},"Mit Hilfen und mehreren Versuchen")),
+      h("button",{id:"testBtn",style:"width:250px;padding:16px",onclick:()=>startMode("test")},h("h3",{},"Test run"),h("div",{class:"muted"},"Wie die Klassenarbeit: ein Versuch, keine Hilfen"))),
+    h("div",{style:"margin-top:30px"},
+      h("button",{style:"font-size:12px",onclick:()=>ask("Delete all progress on this iPad?",()=>{try{localStorage.removeItem(KEY);}catch(e){}S=fresh();showStart();},"Delete")},"Reset progress"))));
+}
+function startMode(m,sure){
+  if(!sure&&S.mode&&S.mode!==m&&Object.keys(S.stamps).length)return ask("Switching mode resets your progress. Continue?",()=>startMode(m,true));
+  if(S.mode!==m){const keep={introDone:S.introDone,lineDone:S.lineDone};S=fresh();Object.assign(S,keep);}
+  S.mode=m;save();S.introDone?(S.lineDone?showMap():showTimeline()):showIntro();
+}
+
+/* ---- Intro ---- */
+function showIntro(){
+  const steps=CONTENT.intro, gi=steps.findIndex(s=>s.glossary);
+  const partA=steps.slice(0,gi), partB=steps.slice(gi+1);
+  screen(h("div",{class:"wrap"},vnScene(partA,{def:"tim",theme:"intro",kicker:"Saturday, 10 a.m.",title:"The note",
+    final:[h("button",{id:"toGloss",onclick:showGlossaryStep},"Grandpa's word list →")]})));
+  function showGlossaryStep(){
+    screen(h("div",{class:"wrap"},h("h2",{},"Grandpa's word list"),
+      h("p",{class:"muted"},"Words you need in the museum. Tap a card to see the German meaning."),glossaryCards(),
+      h("div",{class:"row",style:"justify-content:flex-end;margin-top:16px"},h("button",{class:"primary",id:"glossNext",onclick:()=>{
+        screen(h("div",{class:"wrap"},vnScene(partB,{def:"ortiz",theme:"intro",kicker:"Entrance hall",title:"Lakeside History Museum",
+          final:[h("button",{id:"toLine",onclick:()=>{S.introDone=true;save();showTimeline();}},"Fix the timeline →")]})));}},"Next →"))));
+  }
+}
+function glossaryCards(){return h("div",{class:"gloss"},CONTENT.glossary.map(g=>{
+  const c=h("div",{class:"gcard",tabindex:"0",role:"button",onclick:()=>c.classList.toggle("open"),
+    onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.classList.toggle("open");}}},
+    h("span",{class:"term"},g.term),h("div",{style:"font-size:14px"},g.en),g.uk?h("div",{class:"muted",style:"font-size:12px"},g.uk):null,h("div",{class:"de"},g.de));return c;}));}
+function openNotebook(){
+  const notes=HALLS.filter(r=>S.stamps[r.id]).map(r=>r.note);
+  const ov=h("div",{class:"overlay",onclick:e=>{if(e.target===ov)ov.remove();}},
+    h("div",{class:"panel notebook"},h("div",{class:"row"},h("h2",{},"Tim's notebook"),h("div",{style:"flex:1"}),h("button",{onclick:()=>ov.remove()},"Close")),
+      h("h3",{style:"margin-top:6px"},"What we found out"),
+      notes.length?h("ul",{class:"nb-notes"},notes.map(n=>h("li",{},n))):h("p",{class:"muted"},"Nothing yet. Every hall adds a note here."),
+      h("h3",{style:"margin-top:14px"},"Grandpa's word list"),glossaryCards()));
+  document.body.append(ov);
+}
+
+/* ---- Zeitstrahl Stufe 1: Schlagzeilen den Jahren zuordnen ---- */
+function showTimeline(){
+  const T=CONTENT.timeline;let selChip=null,selSlot=null,tries=0;const placed=T.map(()=>false);
+  const axis=h("div",{class:"tl-axis"},h("div",{class:"tl-bar"}));
+  const slots=T.map((e,i)=>{const s=h("button",{class:"tl-slot","data-i":i,onclick:()=>{if(placed[i])return;slots.forEach(x=>x.classList.remove("sel"));s.classList.add("sel");selSlot=i;pair();}},
+    h("span",{class:"tl-yr"},e.t),h("span",{class:"tl-dot"}),h("span",{class:"tl-drop"},"tap a headline"));return s;});
+  axis.append(...slots);
+  const pool=h("div",{class:"tl-pool"});
+  const chips=shuffle(T.map((e,i)=>i)).map(i=>{const c=h("button",{class:"tl-chip","data-i":i,onclick:()=>{chips.forEach(x=>x.classList.remove("sel"));c.classList.add("sel");selChip=i;pair();}},T[i].s);return c;});
+  pool.append(...chips);
+  const done=h("div",{class:"tl-done",hidden:true},h("b",{},"Six out of six. The timeline is now your path through the museum."),h("span",{id:"tlTries"}),
+    h("button",{class:"primary",id:"tlGo",onclick:()=>{S.lineDone=true;save();showMap();}},"Walk the museum path →"));
+  function pair(){
+    if(selChip===null||selSlot===null)return;
+    const ci=selChip,si=selSlot,slot=slots[si],chip=chips.find(c=>+c.dataset.i===ci);
+    if(ci===si){placed[si]=true;slot.classList.remove("sel");slot.classList.add("done");slot.querySelector(".tl-drop").textContent=T[si].s;chip.remove();selChip=selSlot=null;
+      if(placed.every(Boolean)){done.hidden=false;document.getElementById("tlTries").textContent=tries===0?"No wrong turns.":tries===1?"One wrong turn.":tries+" wrong turns.";}}
+    else{tries++;slot.classList.add("bad");chip.classList.add("bad");setTimeout(()=>{slot.classList.remove("bad","sel");chip.classList.remove("bad","sel");selChip=selSlot=null;},350);}
+  }
+  screen(h("div",{class:"wrap"},roomBanner("intro","Entrance hall","The big timeline"),
+    h("p",{class:"lead",style:"margin-top:12px"},"Tap a headline, then tap the year it belongs to. Six to place."),
+    h("div",{class:"tl-scroll"},axis),pool,done,
+    S.lineDone?h("div",{class:"row",style:"justify-content:flex-end"},h("button",{onclick:showMap},"Skip to the museum path")):null));
+}
+
+/* ---- Museumsweg = Zeitstrahl Stufe 2 ---- */
+function showMap(){
+  if(!S.mode)return showStart();
+  if(!S.introDone)return showIntro();
+  const C=CONTENT,cur=R.findIndex(r=>!S.stamps[r.id]),newId=S.mapNew;
+  const yearOf=id=>(C.path.find(p=>(p.rooms||[]).includes(id))||{}).y;
+  const track=h("div",{class:"mp-track"},h("div",{class:"mp-line"}));
+  C.path.forEach(st=>{
+    const top=h("div",{class:"mp-top"}),bot=h("div",{class:"mp-bot"}),ids=st.rooms||[];
+    if(st.tl!=null){const e=C.timeline[st.tl];top.append(h("button",{class:"mp-head",onclick:()=>factInfo(e)},e.s));}
+    if(st.fact&&S.stamps[st.fact.after])top.append(h("div",{class:"mp-fact"+(newId===st.fact.after?" new":"")},st.fact.s));
+    ids.forEach(id=>{const i=R.findIndex(r=>r.id===id),r=R[i],done=!!S.stamps[r.id],open=unlocked(i)&&!(done&&isTest());
+      bot.append(h("div",{class:"mp-stop"},
+        h("button",{class:"mp-station"+(done?" done":"")+(i===cur&&open?" current":""),"data-room":r.id,disabled:!open,onclick:()=>openRoom(i)},
+          h("small",{},r.hall),r.name,h("span",{class:"st"},done?(r.writing?"✓ Sent":`✓ ${S.scores[r.id]||0}/${roomMax(r)}`):open?"Enter":"Locked")),
+        done?pageNote(r,newId===r.id):null));});
+    if(st.bonus&&allDone())bot.append(h("div",{class:"mp-stop"},h("button",{class:"mp-station bonus","data-room":"bonus",onclick:openBonus},
+      h("small",{},"Bonus"),"Morse Room",h("span",{class:"st"},S.gold?"★ Golden stamp":"Who left this open?"))));
+    const dot=ids.length&&ids.every(id=>S.stamps[id])?" done":ids.some(id=>R[cur]&&R[cur].id===id)?" cur":"";
+    track.append(h("div",{class:"mp-col"+(ids.length>1?" wide":"")+(st.y==="today"?" today":""),"data-year":st.y},
+      top,h("div",{class:"mp-axis"},h("span",{class:"mp-dot"+dot}),h("span",{class:"mp-yr"},st.y)),bot));
+  });
+  const scroller=h("div",{class:"mp-scroll",id:"mpScroll"},track);
+  S.mapNew=null;save();
+  const msg=cur<0?"All pages found but one. Is there a station you haven't seen yet?"
+    :R[cur].writing?"Six pages found. The newspaper is waiting at the end of the path: today."
+    :`Next station: ${R[cur].name} (${yearOf(R[cur].id)}). The path jumps in time, so follow the glowing station.`;
+  screen(topbar(),h("div",{class:"wrap"},
+    h("div",{class:"map-head"},h("h2",{},"The museum path"),h("p",{class:"muted"},msg),
+      cur>=0?h("button",{class:"mp-next",id:"mpNext",onclick:()=>focusStation(scroller,".mp-station.current",true)},"Show next station"):null),
+    h("p",{class:"mp-hint"},"Wische die Zeitleiste nach links und rechts. Tippe auf eine Schlagzeile oder auf Johans Seiten, um sie zu lesen."),
+    isTest()?h("p",{class:"muted",style:"font-size:14px;margin:4px 0 0"},"Test run: every hall counts once. You can't repeat a hall."):null,
+    scroller,
+    Object.keys(S.stamps).length?h("div",{class:"row",style:"margin-top:12px"},h("button",{onclick:showResults},"My results"),h("button",{onclick:showTimeline},"Timeline")):null,
+    allDone()?finalBox():null));
+  /* erst die neue Seite zeigen, dann zur nächsten Station springen */
+  const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(()=>{
+    if(newId&&!calm&&focusStation(scroller,`.mp-station[data-room="${newId}"]`,false))
+      setTimeout(()=>{if(scroller.isConnected)focusStation(scroller,".mp-station.current",true);},1500);
+    else focusStation(scroller,".mp-station.current",false)||focusStation(scroller,".mp-station.bonus",false)||(scroller.scrollLeft=track.scrollWidth);
+  });
+}
+function focusStation(scroller,sel,smooth){
+  const el=scroller.querySelector(sel);if(!el)return false;
+  const a=el.getBoundingClientRect(),b=scroller.getBoundingClientRect();
+  const left=Math.max(0,scroller.scrollLeft+a.left-b.left-(b.width-a.width)/2);
+  if(smooth&&scroller.scrollTo)scroller.scrollTo({left,behavior:"smooth"});else scroller.scrollLeft=left;
+  return true;
+}
+function pageNote(r,isNew){
+  if(r.writing)return h("button",{class:"mp-page news"+(isNew?" new":""),onclick:showResults},h("small",{},"Milwaukee Courier"),"Report sent");
+  return h("button",{class:"mp-page"+(isNew?" new":""),"data-page":r.id,onclick:()=>showPage(r)},h("small",{},"Johan's diary"),`p. ${r.page}`);
+}
+function showPage(r){const D=r.diary;const ov=h("div",{class:"overlay",onclick:x=>{if(x.target===ov)ov.remove();}},
+  h("div",{class:"panel",style:"max-width:680px"},h("div",{class:"diary-page"},h("small",{},D.date),h("p",{},D.text),h("span",{class:"diary-sig"},"J. F.")),
+    h("p",{class:"muted",style:"text-align:center"},r.note),h("div",{class:"row",style:"justify-content:center"},h("button",{onclick:()=>ov.remove()},"Close"))));
+  document.body.append(ov);}
+function factInfo(e){const ov=h("div",{class:"overlay",onclick:x=>{if(x.target===ov)ov.remove();}},
+  h("div",{class:"panel",style:"max-width:480px"},h("h3",{},e.t+" · "+e.s),h("p",{},e.d),h("button",{onclick:()=>ov.remove()},"Close")));document.body.append(ov);}
+function completionCode(){
+  const t=total(),m=maxPoints(),w=S.report.content||0;
+  const chk=String.fromCharCode(65+(t*7+m*3+w*5+(isTest()?5:2))%26)+String.fromCharCode(65+(t*11+m+w)%26);
+  return `MP${isTest()?"T":"P"}-${String(t).padStart(2,"0")}${String(m).padStart(2,"0")}-W${String(w).padStart(2,"0")}-${chk}`;
+}
+function finalBox(){
+  return h("div",{class:"task",style:"background:#FFF8DC;border-color:var(--c-yellow)"},h("h2",{},"Report sent!"),
+    h("p",{},`Grammar and mediation: ${total()} of ${maxPoints()} points. Report content (your own check): ${S.report.content||0} of 12.`),
+    h("p",{},"Your completion code: ",h("b",{id:"completionCode",style:"font-size:24px;letter-spacing:2px;color:var(--c-burgundy)"},completionCode())),
+    h("p",{class:"muted"},"Submit this code in your Teams assignment. Then paste your report there too."),
+    h("div",{class:"row"},copyBtn(),h("button",{onclick:showResults},"My results")));
+}
+
+/* ---- Saal ---- */
+function openRoom(i){
+  const r=R[i];
+  if(isTest()&&S.stamps[r.id])return showMap();
+  screen(topbar(),h("div",{class:"wrap"},vnScene(r.intro,{def:r.asset,theme:r.id,kicker:r.hall,title:r.name,
+    final:[r.ride&&!isTest()?h("button",{id:"rideBtn",onclick:()=>startCatch("linking",()=>openRoom(i))},"Warm-up: Mail Catch"):null,
+      h("button",{id:"enterBtn",onclick:()=>r.writing?runReport(r):runRoom(r)},r.writing?"Go to the desk →":"Start →")]})));
+}
+function runRoom(r){
+  const ctx={tardy:0,res:r.items.map(()=>({tries:0,done:false,pts:0})),helpShown:false};
+  const help=h("div",{});
+  const finishBtn=h("button",{id:"finishBtn",class:"primary",disabled:true,onclick:()=>{ctx.left=true;
+    if(!isTest()&&ctx.tardy>=5&&!["review","detention"].includes(r.id))detention(r,ctx);else finishRoom(r,ctx);}},r.id==="review"?"Done":"Take the page →");
+  const list=h("div",{});
+  const tools=h("div",{class:"row",style:"margin-top:10px"},
+    !isTest()?h("button",{onclick:()=>showRule(r,help)},"Rule card"):null,
+    !isTest()?h("span",{class:"muted",style:"font-size:14px"},"5 lost mail bags in one hall = archive duty."):null);
+  screen(topbar(ctx),h("div",{class:"wrap"},roomBanner(r.id in THEMES?r.id:"intro",r.hall,r.name),tools,help,
+    h("div",{class:"task"},h("h3",{},r.task),list),h("div",{class:"row",style:"justify-content:flex-end"},finishBtn)));
+  const api={
+    wrong(idx,el,fb,msg){const st=ctx.res[idx];if(st.done)return;st.tries++;
+      if(isTest()){lockItem(idx,el,fb,false,msg);return;}
+      ctx.tardy++;const td=document.getElementById("tardy");if(td)td.textContent=String(ctx.tardy);
+      el.className="item bad";fb.className="fb bad";
+      if(st.tries===1)fb.textContent="Not yet. Check the form and try again.";
+      else if(st.tries===2)fb.textContent="Tip: "+(r.items[idx].tip||"Open the rule card if you need it.");
+      else lockItem(idx,el,fb,false,msg);
+      if(ctx.tardy>=3&&!ctx.helpShown){ctx.helpShown=true;showRule(r,help,true);}
+    },
+    right(idx,el,fb,note){const st=ctx.res[idx];if(st.done)return;st.tries++;st.pts=st.tries===1?1:0;st.note=note;lockItem(idx,el,fb,true);},
+    soft(idx,el,fb,msg){el.className="item";fb.className="fb";fb.textContent=msg;ctx.res[idx].softUsed=true;},
+    softUsed(idx){return !!ctx.res[idx].softUsed;},
+    custom(idx,el,fb,n){const st=ctx.res[idx];st.tries=1;st.pts=n;st.done=true;el.className="item ok";
+      fb.className="fb ok";fb.textContent=`${n} of ${wt(r.items[idx])} points (your own check).`;check();}
+  };
+  function check(){if(ctx.res.every(x=>x.done))finishBtn.disabled=false;}
+  function lockItem(idx,el,fb,ok,msg){const st=ctx.res[idx];st.done=true;const it=r.items[idx];
+    el.className="item "+(ok?"ok":"bad");
+    el.querySelectorAll("button,input,textarea").forEach(b=>b.disabled=true);
+    fb.className="fb "+(ok?"ok":"bad");
+    fb.textContent=ok?(st.pts?"Correct!":"Correct."):"Solution: "+msg;
+    if(ok&&it.kind==="open")fb.textContent+="  Model: "+it.sol;
+    if(ok&&(it.kind==="first"||it.kind==="comma"))fb.textContent+="  "+it.sol;
+    if(it.why)fb.textContent+="  "+it.why;
+    if(ok&&st.note)fb.textContent+="  "+st.note;
+    check();}
+  r.items.forEach((it,idx)=>list.append(RENDER[it.kind](it,idx,api)));
+}
+function showRule(r,slot,auto){
+  slot.replaceChildren(h("div",{class:"rule",style:"margin-top:12px"},auto?h("p",{},h("b",{},"Ms. Ortiz: "),"Three mail bags lost? Here's the rule card from our museum guide."):null,
+    h("b",{},r.rule.title),h("ul",{},r.rule.points.map(p=>h("li",{},p))),
+    h("button",{style:"margin-top:8px",onclick:()=>slot.replaceChildren()},"Close")));
+}
+function finishRoom(r,ctx){
+  if(r.id==="detention")return r.after();
+  const pts=ctx.res.reduce((n,x)=>n+x.pts,0);
+  if(r.id==="review")return screen(topbar(),h("div",{class:"wrap"},h("h2",{},`Review done: ${pts} of ${roomMax(r)} right on the first try.`),
+    h("div",{class:"row",style:"justify-content:flex-end"},h("button",{onclick:showResults},"My results"),h("button",{class:"primary",onclick:showMap},"Museum path"))));
+  S.scores[r.id]=pts;S.stamps[r.id]=true;S.mapNew=r.id;
+  S.detail[r.id]=r.items.map((it,i)=>({r:r.id,i,area:areaOf(it,r),pts:ctx.res[i].pts,max:wt(it)}));
+  save();
+  const D=r.diary;
+  screen(topbar(),h("div",{class:"wrap"},
+    h("div",{class:"diary-page"},h("small",{},D.date),h("p",{},D.text),h("span",{class:"diary-sig"},"J. F.")),
+    h("p",{class:"muted",style:"text-align:center"},`${pts} of ${roomMax(r)} points · New note in Tim's notebook · New page on the museum path`),
+    vnScene(r.outro,{def:r.asset,theme:r.id,kicker:"Page found",title:r.name,final:[h("button",{id:"backBtn",onclick:showMap},"Museum path →")]})));
+}
+/* Archive duty: im Practice-Modus ab 5 Fehlern die falschen Aufgaben wiederholen, Punkte bleiben gleich */
+function detention(r,ctx){
+  const items=r.items.filter((it,i)=>ctx.res[i].pts<1&&it.kind!=="selfcheck");
+  if(!items.length)return finishRoom(r,ctx);
+  screen(topbar(),h("div",{class:"wrap"},h("h2",{},"Archive duty"),
+    bubble({who:"Ms. Ortiz",asset:"ortiz",text:`Five lost mail bags in the ${r.name}. Before you get the page, you help me in the archive: do the ${items.length===1?"task":items.length+" tasks"} you got wrong one more time. Your points don't change.`},"ortiz"),
+    h("div",{class:"row",style:"justify-content:flex-end"},h("button",{class:"primary",id:"dutyGo",onclick:()=>runRoom({id:"detention",hall:"Archive",name:"Archive duty",
+      task:"Try these again.",rule:r.rule,area:r.area,items,after:()=>finishRoom(r,ctx)})},"Start archive duty"))));
+}
+
+/* ---- Ergebnisse und Fehlerübung ---- */
+const AREAS={
+  G1:{name:"Past perfect",tip:"Wiederhole KV 9 und die Regelkarte aus Hall 1."},
+  G2:{name:"Adverbial clauses",tip:"Wiederhole KV 11 und die Regelkarte aus Hall 3. Spiel Mail Catch mit „Linking words“."},
+  G3:{name:"Relative clauses",tip:"Wiederhole KV 12 und die Regelkarten aus Hall 4 und 5. Achte auf die Kommas."},
+  M:{name:"Mediation",tip:"Lies die Musterlösungen in Hall 2 noch einmal. Fünf Kernaussagen, keine Details."},
+  F:{name:"Facts from the unit",tip:"Lies Station 3 (The Amish) im Buch noch einmal."}};
+function findItem(d){return R.find(x=>x.id===d.r).items[d.i];}
+function itemLabel(it){switch(it.kind){
+  case"first":return `Which happened first? ${it.a} / ${it.b}`;
+  case"gap":return `${it.before} ___ (${it.verb}) ${it.after}`;
+  case"comma":return it.s;
+  case"open":return it.tele?`${it.tele} → ${it.start} …`:(it.start||it.end?`${it.q} → ${it.start||""} … ${it.end||""}`:it.q);
+  default:return it.q;}}
+function solText(it){switch(it.kind){
+  case"first":return it.sol;
+  case"gap":return `${it.before} ${it.a[0]} ${it.after}`;
+  case"comma":return it.sol;
+  case"open":return it.sol;
+  case"mc":return it.opts[it.a]+(it.why?" · "+it.why:"");
+  case"selfcheck":return it.model;}}
+function showResults(){
+  const sum={};Object.keys(AREAS).forEach(k=>sum[k]={p:0,m:0});const wrong=[];
+  Object.values(S.detail).flat().forEach(d=>{sum[d.area].p+=d.pts;sum[d.area].m+=d.max;const it=findItem(d);if(d.pts<d.max&&it.kind!=="selfcheck")wrong.push(d);});
+  const rows=Object.entries(AREAS).filter(([k])=>sum[k].m).map(([k,a])=>{const pc=sum[k].p/sum[k].m;
+    const lamp=pc>=.8?"🟢 Sicher":pc>=.5?"🟡 Teilweise sicher":"🔴 Bitte wiederholen";
+    return h("div",{class:"item"},h("div",{class:"row"},h("b",{},a.name),h("div",{style:"flex:1"}),h("span",{},`${sum[k].p} / ${sum[k].m}`),h("span",{},lamp)),
+      h("div",{class:"bar"},h("i",{style:`width:${Math.round(pc*100)}%`})),pc<.8?h("p",{class:"muted",style:"margin-top:6px"},a.tip):null);});
+  const W=S.report;
+  screen(topbar(),h("div",{class:"wrap"},h("h2",{},"My results"),
+    h("p",{class:"muted"},"Nur für dich. Die Ergebnisse bleiben auf diesem iPad."),
+    h("div",{class:"task"},h("h3",{},"Grammar and mediation"),rows.length?rows:h("p",{},"Finish a hall first.")),
+    W.done?h("div",{class:"task"},h("h3",{},"Report"),h("p",{},`Content, your own check: ${W.content} of 12 points.`),
+      h("ul",{class:"check",style:"padding:0"},W.lang.map(c=>h("li",{class:c.ok?"hit":""},c.label,!c.ok&&c.tip?h("div",{class:"muted",style:"font-size:15px"},c.tip):null)))):null,
+    h("div",{class:"task"},h("h3",{},`Mistakes (${wrong.length})`),
+      wrong.length?h("ol",{},wrong.map(d=>{const it=findItem(d);return h("li",{style:"margin-bottom:8px"},itemLabel(it),h("div",{style:"color:var(--c-green)"},"✓ "+solText(it)));})):h("p",{},"No mistakes. Johan would be proud."),
+      wrong.length?h("button",{class:"primary",onclick:()=>runRoom(reviewRoom(wrong))},"Practice my mistakes"):null),
+    h("div",{class:"row",style:"justify-content:flex-end"},h("button",{onclick:showMap},"Museum path"))));
+}
+function reviewRoom(wrong){
+  return {id:"review",hall:"Extra",name:"Mistake review",task:"Your mistakes from the museum. Try them again!",
+    rule:{title:"All grammar rules",points:[R[0].rule.points[0],R[0].rule.points[1],...R[2].rule.points.slice(0,4),...R[3].rule.points.slice(0,5),R[4].rule.points[1]]},
+    items:wrong.map(findItem)};
+}
+
+/* ---- Aufgabenformate ---- */
+const RENDER={
+ first(it,idx,api){
+  const fb=h("div",{class:"fb"});const el=h("div",{class:"item"});
+  const cards=shuffle([{t:it.a,ok:true},{t:it.b,ok:false}]).map(c=>h("button",{class:"evcard",onclick:()=>c.ok?api.right(idx,el,fb):api.wrong(idx,el,fb,it.sol)},c.t));
+  el.append(h("div",{},`${idx+1}. Which happened first?`),h("div",{class:"choices"},cards),fb);return el;},
+ gap(it,idx,api){
+  const fb=h("div",{class:"fb"});const el=h("div",{class:"item"});
+  const inp=h("input",{type:"text",class:"gap-in",style:"width:150px",autocapitalize:"off",autocomplete:"off",spellcheck:"false","aria-label":"gap"});
+  const solFull=`${it.before} ${it.a[0]} ${it.after}`.trim();
+  const go=()=>{if(!inp.value.trim()){fb.className="fb bad";fb.textContent="Write your answer in the gap.";return;}it.a.some(a=>norm(a)===norm(inp.value))?api.right(idx,el,fb):api.wrong(idx,el,fb,solFull);};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+  el.append(h("div",{},`${idx+1}. `,it.before+" ",inp," ",h("span",{class:"cue"},`(${it.verb})`)," "+it.after),
+    h("button",{style:"margin-top:8px",onclick:go},"Check"),fb);return el;},
+ open(it,idx,api){
+  const fb=h("div",{class:"fb"});const el=h("div",{class:"item"});
+  const inp=h("input",{type:"text",autocapitalize:it.start?"off":"sentences",autocomplete:"off",spellcheck:"false",
+    style:"flex:1;min-width:220px","aria-label":"answer",placeholder:it.start||it.end?"":"Write the full sentence"});
+  const go=()=>{const res=checkOpen(it,inp.value);
+    if(res.empty){fb.className="fb bad";fb.textContent="Write your answer first.";return;}
+    if(res.ok){const n=(it.note||[]).find(x=>x.re.test(res.v));return api.right(idx,el,fb,n?n.msg:null);}
+    if(res.soft&&!api.softUsed(idx))return api.soft(idx,el,fb,res.soft.msg);
+    api.wrong(idx,el,fb,it.sol);};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+  const head=it.tele?h("div",{class:"telegram"},h("small",{},"WESTERN TELEGRAPH · "+it.q),it.tele):h("b",{},it.q);
+  el.append(h("div",{},`${idx+1}. `,head),
+    h("div",{class:"row",style:"margin-top:8px;gap:8px"},it.start?h("span",{},it.start):null,inp,it.end?h("span",{},it.end):null,h("button",{onclick:go},"Check")),fb);
+  return el;},
+ comma(it,idx,api){
+  const fb=h("div",{class:"fb"});const el=h("div",{class:"item"});
+  const b=(lab,key)=>h("button",{onclick:()=>key===it.a?api.right(idx,el,fb):api.wrong(idx,el,fb,it.sol)},lab);
+  el.append(h("div",{class:"museum-sign"},`${idx+1}. ${it.s}`),
+    h("div",{class:"choices"},b("Defining: no commas","d"),b("Non-defining: add commas","nd")),fb);return el;},
+ mc(it,idx,api){
+  const fb=h("div",{class:"fb"});const el=h("div",{class:"item"});
+  const order=it.opts.length===2?[0,1]:shuffle(it.opts.map((o,i)=>i));
+  el.append(h("div",{},`${idx+1}. ${it.q}`),
+    h("div",{class:"choices"},order.map(i=>h("button",{"data-opt":i,onclick:()=>i===it.a?api.right(idx,el,fb):api.wrong(idx,el,fb,it.opts[it.a])},it.opts[i]))),fb);return el;},
+ selfcheck(it,idx,api){
+  const fb=h("div",{class:"fb"});const el=h("div",{class:"item"});
+  const ta=h("textarea",{rows:6,style:"width:100%;margin-top:8px",placeholder:"Write in English. Full sentences."});
+  const crit=h("div",{});
+  const show=h("button",{onclick:()=>{
+    if(ta.value.trim().split(/\s+/).length<25){fb.className="fb bad";fb.textContent="Write at least five sentences first.";return;}
+    fb.textContent="";ta.disabled=true;show.disabled=true;
+    const boxes=it.criteria.map(()=>h("input",{type:"checkbox"}));
+    const count=h("button",{class:"primary",style:"margin-top:8px",onclick:()=>{count.disabled=true;boxes.forEach(b=>b.disabled=true);
+      api.custom(idx,el,fb,boxes.filter(b=>b.checked).length);}},"Count my points");
+    crit.replaceChildren(h("div",{class:"rule",style:"margin-top:12px"},h("b",{},"Model answer"),h("p",{},it.model),
+      h("p",{class:"muted",style:"margin:10px 0 4px"},"Compare. Tick every key point that is in YOUR text. Be honest, it's for you."),
+      ...it.criteria.map((c,i)=>h("div",{style:"margin:4px 0"},h("label",{},boxes[i]," "+c))),count));}},"I'm done: show the model");
+  el.append(h("div",{},`${idx+1}. `,h("b",{},it.q),h("span",{class:"muted"},` (${it.max} points)`)),
+    it.source?h("div",{class:"diary-de"},h("small",{},it.source.title),h("p",{},it.source.text)):null,
+    it.help&&!isTest()?h("p",{class:"wordbank"},h("b",{},"Word bank: "),it.help.join(" · ")):null,
+    ta,h("div",{style:"margin-top:8px"},show),crit,fb);
+  return el;}
+};
+
+/* ---- Mail Catch (Snowcatch, an die Geschichte angepasst) ---- */
+let catchRaf=0;
+function startCatch(setKey,onExit){
+  const SETS=CONTENT.catchSets;
+  if(!setKey){
+    return screen(topbar(),h("div",{class:"wrap"},roomBanner("r3","Game","Mail Catch"),
+      h("p",{style:"margin-top:12px"},"The Pony Express is on its way from Missouri to California. Catch the right word before the mail bag lands. You have three horses."),
+      h("div",{class:"sh-grid"},Object.entries(SETS).map(([k,s])=>h("button",{class:"sh-card",onclick:()=>startCatch(k,onExit)},h("span",{class:"tag"},"Mail Catch"),h("span",{class:"t"},s.title),h("span",{},`${s.items.length} rounds`)))),
+      h("div",{class:"row",style:"justify-content:flex-end;margin-top:16px"},h("button",{onclick:onExit||showStudyHall},"Back"))));
+  }
+  const set=SETS[setKey];
+  const items=set.items.map((x,i)=>({i,...x}));
+  const pool=[...new Set(set.items.map(x=>x.a))];
+  const G={queue:shuffle(items),done:0,total:items.length,missed:new Map(),score:0,streak:0,lives:3,speed:1,flakes:[],busy:false,last:0};
+  const field=h("div",{class:"mc-field"});
+  const toast=h("div",{class:"mc-toast"});
+  const lives=h("div",{class:"mc-lives"}),score=h("div",{class:"mc-score"},"0");
+  const route=h("div",{class:"mc-route"},h("i",{}));
+  const ptype=h("small",{},set.prompt),ptext=h("div",{class:"mc-ptext"});
+  const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const exitBtn=h("button",{onclick:()=>{cancelAnimationFrame(catchRaf);(onExit||showStudyHall)();}},"Stop");
+  screen(h("div",{class:"mc-wrap"},
+    h("div",{class:"mc-hud"},lives,h("div",{class:"mc-routebox"},h("span",{},"Missouri"),route,h("span",{},"California")),score,exitBtn),
+    h("div",{class:"mc-prompt"},ptype,ptext),
+    h("div",{class:"mc-fieldwrap"},field,toast,h("div",{class:"mc-ground"}))));
+  function hud(){lives.replaceChildren(...[0,1,2].map(i=>h("span",{class:"mc-horse"+(i<G.lives?"":" gone")},"🐴")));score.textContent=G.score;route.firstChild.style.width=Math.round(G.done/G.total*100)+"%";}
+  function say(t,ms){toast.textContent=t;toast.classList.add("on");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("on"),ms||1300);}
+  function round(){
+    G.flakes.forEach(f=>f.el.remove());G.flakes=[];
+    if(!G.queue.length)return finish(true);
+    const it=G.queue.shift();G.cur=it;G.busy=false;ptext.textContent=it.p;
+    const wrongs=it.w?it.w.slice(0,3):shuffle(pool.filter(x=>x.toLowerCase()!==it.a.toLowerCase())).slice(0,3);
+    const words=shuffle([{t:it.a,ok:true},...wrongs.map(t=>({t,ok:false}))]);
+    const W=field.clientWidth||600,H=field.clientHeight||400,cols=W<520?2:4,vy=H/9*G.speed,order=shuffle([...Array(cols).keys()]);
+    words.forEach((w,k)=>{
+      const el=h("button",{class:"mc-bag",type:"button"},h("span",{class:"mc-env","aria-hidden":"true"}),w.t);
+      field.append(el);
+      const bw=el.offsetWidth||120,col=order[k%cols];
+      let x=(col+.5)*W/cols+(Math.random()-.5)*W/cols*.3;x=Math.max(bw/2+6,Math.min(W-bw/2-6,x));
+      const f={el,ok:w.ok,x,y:-60-k*Math.min(110,H*.16)-(k>=cols?40:0),vy:vy*(.92+Math.random()*.2),ph:Math.random()*6,live:true};
+      el.addEventListener("pointerdown",e=>{e.preventDefault();hit(f);});
+      el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit(f);}});
+      G.flakes.push(f);});
+  }
+  function hit(f){
+    if(G.busy||!f.live)return;G.busy=true;
+    if(f.ok){G.streak++;const pts=10+Math.min(G.streak-1,5)*2;G.score+=pts;G.done++;G.speed=Math.min(G.speed*1.04,1.8);
+      f.el.classList.add("ok");say(G.streak>2?`+${pts}  Streak ${G.streak}`:`+${pts}`,700);
+      G.flakes.forEach(o=>{if(o!==f)o.el.classList.add("fade");o.live=false;});hud();setTimeout(round,650);}
+    else{f.el.classList.add("bad");miss(`Right answer: ${G.cur.a}`);}
+  }
+  function miss(t){
+    G.busy=true;G.streak=0;G.lives--;G.missed.set(G.cur.i,G.cur);
+    G.flakes.forEach(o=>{o.live=false;if(o.ok)o.el.classList.add("hint");else if(!o.el.classList.contains("bad"))o.el.classList.add("fade");});
+    G.queue.splice(Math.min(3,G.queue.length),0,G.cur);say(t,1600);hud();
+    setTimeout(()=>G.lives<=0?finish(false):round(),1700);
+  }
+  function loop(t){
+    catchRaf=requestAnimationFrame(loop);
+    if(!field.isConnected){cancelAnimationFrame(catchRaf);return;}
+    const dt=Math.min((t-(G.last||t))/1000,.05);G.last=t;
+    const floor=field.clientHeight-50;
+    for(const f of G.flakes){
+      if(f.live)f.y+=f.vy*dt;
+      const sway=calm?0:Math.sin(t/900+f.ph)*10;
+      f.el.style.transform=`translate(${f.x+sway}px,${f.y}px) translateX(-50%)`;
+      if(f.live&&f.ok&&f.y>floor&&!G.busy)miss(`The mail landed! The answer was: ${G.cur.a}`);
+    }
+  }
+  function finish(won){
+    cancelAnimationFrame(catchRaf);
+    screen(h("div",{class:"wrap",style:"align-items:center;text-align:center"},
+      h("h2",{},won?"The mail reached California!":"Out of horses."),
+      h("div",{class:"mc-big"},String(G.score)),
+      h("p",{},`${G.done} of ${G.total} caught.`+(G.missed.size?" Look at these again:":" No mistakes.")),
+      h("ul",{class:"mc-review"},[...G.missed.values()].map(it=>h("li",{},h("span",{},it.p),h("b",{},it.a)))),
+      h("div",{class:"row",style:"justify-content:center"},h("button",{class:"primary",onclick:()=>startCatch(setKey,onExit)},"Ride again"),h("button",{onclick:()=>startCatch(null,onExit)},"Other set"),h("button",{onclick:onExit||showStudyHall},"Back"))));
+  }
+  hud();requestAnimationFrame(()=>{round();catchRaf=requestAnimationFrame(loop);});
+}
+
+/* ---- Newsroom: Bericht schreiben ---- */
+const NOT_DET="(?!(?:the|a|an|my|your|his|her|our|their|to|no|some|any|been|had|it|this|that|enough|lots|many|much|more|less|time|fun|problems?|money|a lot)\\b)";
+const PP_RE=new RegExp("\\bhad(?:n't| not)?(?: (?:never|already|just|also|not))? (?!(?:to|the|a|an|my|his|her|their|no|some|any|lots|many|much|enough|fun|time|money|problems?|it|this|that)\\b)[a-z]{1,}(?:ed|en|wn|ne|t|d|ght|ung|um|un|id|ept|ost|ent|ade|ame|one|ood|ew|ad)\\b","gi");
+const REL_RE=/\p{L}+,? (who|which|whose|where) (?!do\b|does\b|did\b|is it\b)[\p{L}']+/giu;
+function findAll(re,text){re.lastIndex=0;const out=[];let m;while((m=re.exec(text)))out.push(m[0].trim());return out;}
+function analyzeReport(text,title){
+  const W=CONTENT.report;const low=" "+text.toLowerCase().replace(/[’]/g,"'")+" ";
+  const words=(text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[]).length;
+  const paras=text.split(/\n/).filter(p=>p.trim().split(/\s+/).length>=8).length;
+  const pp=findAll(PP_RE,text), rel=findAll(REL_RE,text).filter(x=>!/^(and|but|or|so|that|this|know|ask|wonder|asked|knows|knew)\b/i.test(x));
+  const link=W.linking.filter(c=>new RegExp("\\b"+c+"\\b","i").test(low));
+  const nonDefOk=/,\s*(who|which|whose|where)\b[^,.]*,/i.test(text)||/,\s*(who|which|whose|where)\b[^.]*\./i.test(text);
+  const opinion=/\b(i think|i believe|in my opinion|i feel|i like|i love|i hope)\b/i.test(text.replace(/[„“"][^„“"]*[„“"]/g,""));
+  const phrases=W.notes.flatMap(r=>r[1].split(" · ")).filter(p=>p.split(/\s+/).length>=8).map(p=>p.toLowerCase().replace(/[„“]/g,""));
+  const copied=phrases.filter(p=>low.includes(p));
+  const quote=/[„“"][^„“"]{6,}[„“"]/.test(text)||/\b(said|says|explained|told)\b/i.test(text);
+  return {words,paras,pp,rel,link,nonDefOk,opinion,copied,quote,headline:title.trim().length>2};
+}
+function reportChecks(a){const W=CONTENT.report;return [
+  {label:"Headline",ok:a.headline,tip:"Gib deinem Bericht eine Überschrift, die sagt, was passiert ist."},
+  {label:`${W.minWords} to ${W.maxWords} words (now: ${a.words})`,ok:a.words>=W.minWords&&a.words<=W.maxWords,tip:a.words<W.minWords?"Dein Bericht ist zu kurz.":"Etwas zu lang. Kürze auf höchstens 160 Wörter."},
+  {label:`Paragraphs (now: ${a.paras}, aim: 3)`,ok:a.paras>=3,tip:"Gliedere in Absätze: das Wichtigste, Johans Geschichte, was noch offen ist."},
+  {label:`Past perfect: ${a.pp.length}${a.pp.length?" ("+a.pp.slice(0,3).join("; ")+")":""}, aim: 2`,ok:a.pp.length>=2,tip:"Was vorher passiert war: had + past participle, z. B. Johan had lost his job."},
+  {label:`Relative clauses: ${a.rel.length}${a.rel.length?" ("+a.rel.slice(0,3).join("; ")+")":""}, aim: 2`,ok:a.rel.length>=2,tip:"Verbinde Fakten mit who, which, whose oder where. Bei Zusatzinfos Kommas setzen."},
+  {label:`Linking words: ${a.link.length}${a.link.length?" ("+a.link.join(", ")+")":""}, aim: 2`,ok:a.link.length>=2,tip:"Benutze z. B. although, because, as soon as, after, while."},
+  {label:"A quote from Tim or Ms. Ortiz",ok:a.quote,tip:"Ein Bericht darf Menschen zitieren: Tim said: „…“"},
+  {label:a.opinion?"Your opinion is in the text (I think …)":"Only facts, no opinion",ok:!a.opinion,tip:"In einem Bericht steht keine eigene Meinung. Streiche Sätze mit I think, I like …"},
+  {label:a.copied.length?`Copied from the notes: ${a.copied.map(c=>"„"+c+"“").join(", ")}`:"Own sentences, no copied notes",ok:a.copied.length===0,tip:"Du hast Notizen wörtlich übernommen. Formuliere eigene Sätze."}];}
+function markModel(t){return t.split("\n\n").map((p,i)=>{const el=h(i===0?"h3":"p",{});
+  p.split(/(\[\[[pic]:[^\]]+\]\])/).forEach(part=>{const m=part.match(/^\[\[([pic]):([^\]]+)\]\]$/);el.append(m?h("mark",{class:m[1]},m[2]):part);});return el;});}
+function plainModel(t){return t.replace(/\[\[[pic]:([^\]]+)\]\]/g,"$1");}
+function notesTable(){const W=CONTENT.report;return h("div",{class:"tablewrap"},h("table",{class:"notes"},
+  h("tbody",{},W.notes.map(r=>h("tr",{},h("th",{},r[0]),h("td",{},r[1]))))));}
+function runReport(r){
+  const W=CONTENT.report;const help=h("div",{});
+  const title=h("input",{type:"text",id:"repTitle",placeholder:"Headline",value:S.report.title||"",style:"width:100%;margin-bottom:8px"});
+  const ta=h("textarea",{id:"repText",placeholder:"Write your report here …",spellcheck:"false"});ta.value=S.report.text||"";
+  const wc=h("b",{});const checks=h("ul",{class:"check",style:"padding:0"});
+  const done=h("button",{class:"primary",id:"repDone"},"Send to the newspaper");
+  const update=()=>{S.report.text=ta.value;S.report.title=title.value;save();
+    const a=analyzeReport(ta.value,title.value);
+    wc.textContent=`${a.words} words (${W.minWords} to ${W.maxWords})`;
+    checks.replaceChildren(...reportChecks(a).map(c=>h("li",{class:c.ok?"hit":""},c.label)));
+    done.disabled=a.words<Math.round(W.minWords*.7);};
+  ta.addEventListener("input",update);title.addEventListener("input",update);
+  done.onclick=()=>evaluateReport(r);
+  screen(topbar(),h("div",{class:"wrap"},roomBanner("r6","Exit · today","Newsroom"),
+    h("div",{class:"task"},h("h3",{},"Milwaukee Courier · Report"),h("p",{},W.situation),h("b",{},"Reporter's notes"),notesTable(),
+      h("p",{style:"margin-top:10px"},`Write the report (${W.minWords} to ${W.maxWords} words).`),h("ul",{},W.tasks.map(t=>h("li",{},t))),
+      !isTest()?h("button",{onclick:()=>showRule(r,help)},"How to write a report"):null,help),
+    h("div",{class:"write-grid"},
+      h("div",{},title,ta,h("p",{},wc)),
+      !isTest()?h("div",{class:"task",style:"margin-top:0"},h("h3",{},"Live check"),checks,
+        h("p",{class:"muted",style:"font-size:14px;margin-top:8px"},"A tick means: the game found something that looks right. It can't check if your grammar is correct. Read every sentence again yourself."))
+        :h("div",{class:"task",style:"margin-top:0"},h("h3",{},"Test run"),h("p",{},"No help, like in the real test. You get your check at the end."))),
+    h("div",{class:"row",style:"justify-content:flex-end"},done)));
+  update();
+}
+function evaluateReport(r){
+  const W=CONTENT.report;const a=analyzeReport(S.report.text,S.report.title);const lang=reportChecks(a);
+  const boxes=W.rubric.map(()=>h("input",{type:"checkbox"}));
+  const out=h("div",{});
+  const count=h("button",{class:"primary",id:"repCount"},"Count my points");
+  count.onclick=()=>{count.disabled=true;boxes.forEach(b=>b.disabled=true);
+    const n=W.rubric.reduce((s,c,i)=>s+(boxes[i].checked?c.p:0),0);
+    S.report.content=n;S.report.lang=lang.map(c=>({label:c.label,ok:c.ok,tip:c.tip}));S.report.done=true;
+    S.stamps[r.id]=true;S.scores[r.id]=0;save();
+    out.replaceChildren(
+      h("div",{class:"task"},h("h3",{},`Content: ${n} of 12 points (your own check)`),
+        h("p",{class:"muted"},"In der Klassenarbeit gibt es dazu Punkte für die Sprache. Die bewertet deine Lehrkraft.")),
+      h("div",{class:"task newspaper"},h("small",{},"Model report · Milwaukee Courier"),...markModel(W.model),
+        h("p",{class:"muted"},h("mark",{class:"p"},"past perfect")," ",h("mark",{class:"i"},"relative clause")," ",h("mark",{class:"c"},"linking word")),
+        h("p",{class:"muted"},"Your report can be quite different. Compare: What comes first? Which facts did the model leave out?")),
+      vnScene(r.outro,{def:"ortiz",theme:"r6",kicker:"4:58 p.m.",title:"Report sent",
+        final:[copyBtn(),h("button",{onclick:showAIFeedback},"AI feedback"),h("button",{onclick:showResults},"My results"),h("button",{id:"backBtn",onclick:showMap},"Museum path")]}));
+    out.scrollIntoView&&out.scrollIntoView({behavior:"smooth"});};
+  screen(topbar(),h("div",{class:"wrap"},h("h2",{},"Check your report"),
+    h("div",{class:"task newspaper"},h("small",{},"Milwaukee Courier"),h("h3",{},S.report.title||"(no headline)"),...S.report.text.split(/\n+/).filter(Boolean).map(p=>h("p",{},p))),
+    h("div",{class:"task"},h("h3",{},"Language check"),
+      h("ul",{class:"check",style:"padding:0"},lang.map(c=>h("li",{class:c.ok?"hit":""},c.label,!c.ok?h("div",{class:"muted",style:"font-size:15px"},c.tip):null))),
+      h("p",{class:"muted",style:"font-size:14px"},"The game looks for these things in your text. It can't check if every sentence is correct. Your teacher does that.")),
+    h("div",{class:"task"},h("h3",{},"Content: check yourself (12 points)"),
+      h("p",{class:"muted"},"Read your report. Tick only what is really in your text."),
+      ...W.rubric.map((c,i)=>h("div",{style:"margin:6px 0"},h("label",{},boxes[i],` ${c.t} `,h("span",{class:"muted"},`(${c.p} P)`)))),
+      h("div",{style:"margin-top:10px"},count),
+      h("p",{class:"muted",style:"margin-top:8px"},"After counting, you see a model report.")),
+    out,
+    h("div",{class:"row"},h("button",{onclick:()=>runReport(r)},"Back to my report"))));
+}
+function copyBtn(){const b=h("button",{class:"copybtn"},"Copy my report");
+  b.onclick=()=>{const txt=`${S.report.title}\n\n${S.report.text}`;
+    const ok=()=>{b.textContent="Copied! Paste it into Teams.";};
+    const fallback=()=>{const t=h("textarea",{style:"width:100%;min-height:160px;margin-top:8px"});t.value=txt;b.after(t);t.focus();t.select();b.textContent="Selected below. Copy it.";};
+    try{navigator.clipboard.writeText(txt).then(ok,fallback);}catch(e){fallback();}};
+  return b;}
+
+/* ---- KI-Feedback (aus Seven Periods übernommen) ---- */
+function personalDataHit(t){
+  if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(t))return "eine E-Mail-Adresse";
+  if((t.match(/\+?\d[\d\s\/-]{6,}\d/g)||[]).some(m=>m.replace(/\D/g,"").length>=9))return "eine Telefonnummer";
+  return null;
+}
+function showAIFeedback(){
+  const A=CONTENT.aifeedback;let pick=A.prompts[0];
+  const boxes=A.checks.map(()=>h("input",{type:"checkbox"}));
+  const out=h("textarea",{class:"ai-out",readonly:true,id:"aiOut"});
+  const status=h("span",{class:"fb",id:"aiStatus"});
+  const cp=h("button",{id:"aiCopy",class:"primary"},"Copy");
+  const cards=A.prompts.map(pr=>{const c=h("button",{class:"ai-card"+(pr===pick?" sel":""),onclick:()=>{pick=pr;cards.forEach(x=>x.classList.toggle("sel",x===c));update();}},
+    h("span",{class:"tag"},pr.tag),h("span",{class:"t"},pr.title),h("span",{class:"p"},pr.text));return c;});
+  const txt=pr=>pr.withText?`${pr.text}\n\nMein Text:\n${S.report.title?S.report.title+"\n\n":""}${S.report.text.trim()}`:pr.text;
+  function blocked(){
+    if(!pick.withText)return null;
+    if(!S.report.text.trim())return "Du hast noch keinen Bericht geschrieben.";
+    if(!boxes.every(b=>b.checked))return "Hake erst alle vier Punkte ab.";
+    const hit=personalDataHit(S.report.title+" "+S.report.text);
+    return hit?`In deinem Text steht ${hit}. Lösche sie, bevor du kopierst.`:null;}
+  function update(){const b=blocked();out.value=b?"":txt(pick);cp.disabled=!!b;status.className="fb"+(b?" bad":"");status.textContent=b||"";}
+  boxes.forEach(b=>b.addEventListener("change",update));
+  cp.onclick=()=>{const done=()=>{status.className="fb ok";status.textContent="Copied! Paste it into the AI tool.";};
+    const fb=()=>{out.focus();out.select();status.className="fb";status.textContent="Text is selected. Copy it now.";};
+    try{navigator.clipboard.writeText(out.value).then(done,fb);}catch(e){fb();}};
+  screen(topbar(),h("div",{class:"wrap"},roomBanner("r6","After writing","AI feedback"),
+    h("p",{style:"margin-top:12px"},"Du hast deinen Bericht selbst geschrieben. Jetzt kannst du dir Feedback von einer KI holen. Die KI soll dir helfen, besser zu werden, nicht für dich schreiben."),
+    h("div",{class:"ai-safe"},h("h3",{},"Bevor du etwas kopierst"),A.checks.map((c,i)=>h("label",{},boxes[i],h("span",{},c))),
+      h("p",{class:"ai-note"},"Benutze nur ein KI-Tool, das deine Eltern erlaubt haben. Viele KI-Dienste haben ein Mindestalter. Gib nie etwas Persönliches ein. Ohne KI geht es auch: Gib deinen Bericht deiner Lehrkraft.")),
+    h("h3",{style:"margin-top:16px"},"1. Wähle einen Prompt"),h("div",{class:"ai-grid"},cards),
+    h("h3",{style:"margin-top:16px"},"2. Kopieren und in die KI einfügen"),out,h("div",{class:"ai-actions"},cp,status),
+    h("p",{class:"ai-note",style:"margin-top:12px"},"3. Lies das Feedback. Überarbeite deinen Bericht dann selbst im Newsroom. Dein Text ist gespeichert."),
+    h("div",{class:"row",style:"justify-content:flex-end;margin-top:auto;padding-top:16px"},h("button",{class:"primary",onclick:showMap},"Museum path"))));
+  update();
+}
+
+/* ---- Bonus: Morse Room ---- */
+const MORSE={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--.."};
+function openBonus(){
+  const B=CONTENT.bonus;
+  screen(topbar(),h("div",{class:"wrap"},vnScene(B.intro,{def:B.asset,theme:"bonus",kicker:"Bonus",title:B.name,
+    final:[h("button",{id:"enterBtn",onclick:runBonus},"Open the drawer →")]})));
+}
+function runBonus(){
+  const B=CONTENT.bonus;const solved=B.words.map(()=>false);
+  const chart=h("div",{class:"morse-chart"},Object.entries(MORSE).map(([l,c])=>h("span",{},h("b",{},l.toUpperCase()),c)));
+  const fbAll=h("div",{class:"fb"});
+  const rows=B.words.map((w,i)=>{const fb=h("div",{class:"fb"});
+    const inp=h("input",{type:"text",style:"width:150px",autocapitalize:"off",autocomplete:"off",spellcheck:"false","aria-label":"decoded word"});
+    const el=h("div",{class:"item"});
+    const go=()=>{if(!inp.value.trim())return;if(norm(inp.value)===w.a){solved[i]=true;el.className="item ok";inp.disabled=true;fb.className="fb ok";fb.textContent="✓ "+w.s.replace("___",w.a);
+        if(solved.every(Boolean))win();}
+      else{fb.className="fb bad";fb.textContent="Not this word. Decode letter by letter.";}};
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+    el.append(h("div",{class:"telegram",style:"font-size:22px;letter-spacing:3px"},w.morse),h("div",{style:"margin-top:6px"},w.s),
+      h("div",{class:"row",style:"margin-top:6px"},inp,h("button",{onclick:go},"Check")),fb);return el;});
+  function win(){S.gold=true;save();
+    screen(topbar(),h("div",{class:"wrap"},vnScene(B.outro,{def:B.asset,theme:"bonus",kicker:"Golden stamp",title:"The drawer opens",
+      final:[h("button",{id:"backBtn",onclick:showMap},"Museum path →")]})));}
+  screen(topbar(),h("div",{class:"wrap"},roomBanner("bonus","Bonus",B.name),
+    h("p",{style:"margin-top:12px"},B.task),h("div",{class:"task"},h("h3",{},"Morse code"),chart),h("div",{class:"task"},rows),fbAll));
+}
+
+/* ---- Study corner ---- */
+function showStudyHall(){
+  const SH=CONTENT.studyhall;
+  const cards=SH.items.filter(it=>it.game||(it.url&&/^https:\/\//.test(it.url))).map(it=>it.game
+    ?h("button",{class:"sh-card",onclick:()=>startCatch(null,showStudyHall)},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},"in this game"))
+    :h("a",{class:"sh-card",href:it.url,target:"_blank",rel:"noopener"},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},new URL(it.url).hostname.replace(/^www\./,"")+" ↗")));
+  screen(topbar(),h("div",{class:"wrap"},roomBanner("study","Free practice","Study corner"),
+    bubble({who:SH.host,asset:SH.asset,text:SH.intro}),
+    h("div",{class:"sh-grid"},cards),
+    h("div",{class:"row",style:"justify-content:flex-end;margin-top:auto;padding-top:16px"},h("button",{class:"primary",onclick:showMap},"Museum path"))));
+}
+
+/* ---- Lehrkraftansicht (?teacher=1) ---- */
+function showTeacher(){
+  const B=CONTENT.bonus,W=CONTENT.report;
+  $app.style.cssText="max-height:none;height:auto;overflow:visible";document.body.style.cssText="display:block;height:auto";
+  const sec=(t,...k)=>h("div",{class:"task"},h("h2",{},t),...k);
+  screen(h("div",{class:"wrap"},
+    h("h1",{},"The Missing Pages: Lehrkraftansicht"),
+    h("p",{},`${maxPoints()} Punkte in fünf Sälen (Grammatik, Mediation, Fakten). Bericht: 12 Inhaltspunkte als Selbsteinschätzung. Code MPT-4054-W09-XX: Test run, 40 von 54 Punkten, Berichtsinhalt 9 von 12. MPP = Practice. Punkte nur für richtige Antworten im ersten Versuch. Test run: jeder Saal nur einmal. Practice: ab 5 Fehlern in einem Saal „Archive duty“ (falsche Aufgaben wiederholen, Punkte bleiben). Mail Catch nur im Practice-Modus, ohne Wertung.`),
+    ...R.filter(r=>!r.writing).map(r=>sec(`${r.hall}: ${r.name} (${{G1:"Past perfect",G2:"Adverbial clauses",G3:"Relative clauses",M:"Mediation"}[r.area]})`,h("p",{},h("b",{},"Aufgabe: "),r.task),
+      h("ol",{},r.items.map(it=>h("li",{},it.source?h("div",{class:"diary-de"},h("small",{},it.source.title),h("p",{},it.source.text)):null,h("div",{class:"muted"},itemLabel(it)),h("div",{},"→ "+solText(it)),
+        it.criteria?h("ul",{},it.criteria.map(c=>h("li",{},c))):null))),
+      h("p",{class:"muted"},h("b",{},r.diary.date+": "),r.diary.text))),
+    sec("Newsroom: Report",h("p",{},W.situation),notesTable(),h("h3",{style:"margin-top:12px"},"Musterbericht"),...markModel(W.model),
+      h("p",{},`Wörter im Muster: ${(plainModel(W.model).match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[]).length}`),
+      h("h3",{},"Inhaltsraster (Selbsteinschätzung)"),h("ul",{},W.rubric.map(c=>h("li",{},`${c.t} (${c.p} P)`)))),
+    sec("Bonus: Morse Room",h("ol",{},B.words.map(w=>h("li",{},`${w.morse} = ${w.a.toUpperCase()} · ${w.s.replace("___",w.a)}`))),h("p",{class:"muted"},"Ursula bleibt offen: Das Foto hat keinen Ort und kein Datum.")),
+    sec("Mail Catch (Snowcatch-Variante)",...Object.values(CONTENT.catchSets).map(s=>h("div",{},h("b",{},s.title+": "),s.items.map(x=>`${x.p} → ${x.a}`).join(" · ")))),
+    sec("Study corner",h("ul",{},CONTENT.studyhall.items.filter(x=>!x.game).map(x=>h("li",{},h("b",{},x.title),": ",x.url)))),
+    sec("Glossar",h("ul",{},CONTENT.glossary.map(g=>h("li",{},h("b",{},g.term),`: ${g.de}`))))));
+}
+
+/* ---- Test hook ---- */
+window.__game={get state(){return S;},CONTENT,checkOpen,analyzeReport,plainModel,total,maxPoints,completionCode,KEY};
+
+/* ---- Boot ---- */
+params.get("teacher")==="1"?showTeacher():showStart();
+
+</script>
+
+</body></html>
