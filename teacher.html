@@ -658,6 +658,11 @@ mark.c{box-shadow:inset 0 -3px 0 var(--c-in)}
 a.sh-card{text-decoration:none;color:inherit;border:2px solid var(--c-navy);border-radius:var(--r-m);box-shadow:0 3px 0 var(--c-navy)}
 a.sh-card:focus-visible{outline:3px solid var(--c-yellow)}
 
+/* Linking words drill */
+.ld-s{font-size:19px;line-height:1.5}
+.ld-gap{display:inline-block;min-width:90px;margin:0 6px;padding:0 8px;border-bottom:3px solid var(--c-navy);text-align:center;font-weight:700;color:var(--c-muted)}
+.ld-gap.ok{color:var(--c-green);border-color:var(--c-green)}
+.choices .ld-chip.bad,.choices .ld-chip.bad:disabled{opacity:1;background:#F6D5DA;border-color:var(--c-red);color:var(--c-red)}
 /* Christmas extra */
 .btn-link{display:inline-block;padding:.55em 1.1em;border-radius:10px;background:var(--c-burgundy);color:#FFF;font-weight:700;text-decoration:none}
 .choices button.ok{outline:3px solid var(--c-green)}
@@ -1247,6 +1252,21 @@ xmas: {
  after:"Mini-Recherche für zu Hause (freiwillig): Finde heraus, woher Weihnachtsbäume kommen. Welche Einwanderer brachten den Brauch in die USA?"
 },
 
+/* Linking words (Study corner): kurz und einfach, 8 Lücken aus Johans Geschichte, je 3 Wörter zur Wahl. tip = Hilfe bei Fehler. */
+linkingDrill: {
+ title:"Johan's linking words", intro:"Tippe auf das passende Wort. Bei einem Fehler bekommst du einen Tipp und versuchst es noch einmal.",
+ items:[
+  {s:"___ the journey was long and hard, Johan never gave up.", a:"Although", w:["Because","So that"], tip:"Gesucht: „obwohl“. Hier steht ein Gegensatz."},
+  {s:"Johan saved three dollars a week ___ Ursula could buy a ticket.", a:"so that", w:["although","until"], tip:"Gesucht: „damit“. Hier steht ein Ziel."},
+  {s:"He waited in the big hall ___ the doctors called his name.", a:"until", w:["although","so that"], tip:"Gesucht: „bis“."},
+  {s:"___ he arrived in Milwaukee, he wrote a letter home.", a:"As soon as", w:["Even though","So that"], tip:"Gesucht: „sobald“."},
+  {s:"The Pony Express riders changed horses ___ the horses got tired.", a:"because", w:["although","until"], tip:"Gesucht: „weil“. Hier steht ein Grund."},
+  {s:"The Amish don't drive cars ___ they live close to big cities.", a:"even though", w:["because","so that"], tip:"Gesucht: „auch wenn“. Hier steht ein Gegensatz."},
+  {s:"Tim read the diary ___ Lee was looking for the missing pages.", a:"while", w:["until","so that"], tip:"Gesucht: „während“. Zwei Dinge passieren gleichzeitig."},
+  {s:"___ the telegraph was invented, letters took weeks.", a:"Before", w:["Although","So that"], tip:"Gesucht: „bevor“."}
+ ]
+},
+
 /* Study Hall: freie Übungen ohne Wertung. Öffnen in neuem Tab (Artifacts erlauben keine fremden iframes). */
 studyhall: {
  host:"Ms. Ortiz", asset:"ortiz",
@@ -1259,7 +1279,7 @@ studyhall: {
   {title:"Simple past or past perfect?", info:"Practise both tenses.", tag:"Past perfect", url:"https://learningapps.org/24326065"},
   {title:"Past perfect: different exercises", info:"Several short exercises", tag:"Past perfect", url:"https://learningapps.org/17107976"},
   {title:"What had happened before?", info:"A short learning snack", tag:"Past perfect", url:"https://www.learningsnacks.de/share/6042"},
-  {title:"Linking words in an email", info:"although, however, but, so, because", tag:"Linking words", url:"https://learningapps.org/view535699"},
+  {title:"Johan's linking words", info:"Eight sentences from Johan's journey. Fill the gap.", tag:"Linking words", game:"linking"},
   {title:"Linking words", info:"A short learning snack", tag:"Linking words", url:"https://www.learningsnacks.de/share/431656"},
   {title:"Relative pronouns", info:"Match the right relative pronoun.", tag:"Relative clauses", url:"https://learningapps.org/2853194"},
   {title:"Defining or non-defining?", info:"Commas or no commas?", tag:"Relative clauses", url:"https://learningapps.org/38492763"},
@@ -1793,6 +1813,24 @@ const RENDER={
   return el;}
 };
 
+/* ---- Linking words (Study corner) ---- */
+function showLinkingDrill(){
+  const L=CONTENT.linkingDrill;const items=shuffle(L.items.slice());let first=0,done=0;
+  const res=h("div",{class:"task",id:"ldEnd"});res.hidden=true;
+  const rows=items.map((it,k)=>{
+    const [pre,post]=it.s.split("___");const gap=h("span",{class:"ld-gap"},"?");
+    const fb=h("div",{class:"fb"});let tries=0;
+    const btns=shuffle([it.a,...it.w]).map(w=>h("button",{class:"ld-chip",onclick:()=>{
+      if(w===it.a){if(!tries)first++;done++;gap.textContent=w;gap.classList.add("ok");btns.forEach(b=>b.disabled=true);fb.className="fb ok";fb.textContent=tries?"Now it's right.":"Right!";
+        if(done===items.length){res.hidden=false;res.replaceChildren(h("h3",{},`${first} of ${items.length} at the first try`),h("p",{},first===items.length?"Perfect! Johan would be proud.":"Gut! Lies die Tipps noch einmal und spiel eine zweite Runde."),
+          h("button",{class:"primary",id:"ldAgain",onclick:showLinkingDrill},"Again"));}}
+      else{tries++;btns.forEach(b=>{if(b.textContent===w){b.disabled=true;b.classList.add("bad");}});fb.className="fb bad";fb.textContent=it.tip;}}},w));
+    return h("div",{class:"item"},h("div",{class:"ld-s"},`${k+1}. `,pre,gap,post),h("div",{class:"choices"},btns),fb);});
+  screen(topbar(),h("div",{class:"wrap"},roomBanner("study","Practice","Linking words"),
+    h("p",{class:"muted",style:"margin-top:10px"},L.intro),...rows,res,
+    h("div",{class:"row",style:"justify-content:flex-end;margin-top:auto;padding-top:16px"},h("button",{onclick:showStudyHall},"Study corner"),h("button",{class:"primary",onclick:showMap},"Museum path"))));
+}
+
 /* ---- Christmas extra: Hörverstehen ---- */
 function showXmas(){
   const X=CONTENT.xmas;let right=0,done=0;const total=X.parts.reduce((n,p)=>n+p.items.length,0);
@@ -2210,7 +2248,7 @@ function runBonus(){
 function showStudyHall(){
   const SH=CONTENT.studyhall;
   const cards=SH.items.filter(it=>it.game||(it.url&&/^https:\/\//.test(it.url))).map(it=>it.game
-    ?h("button",{class:"sh-card",onclick:()=>it.game==="inspect"?startInspection(showStudyHall):it.game==="xmas"?showXmas():startCatch(null,showStudyHall)},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},"in this game"))
+    ?h("button",{class:"sh-card",onclick:()=>it.game==="inspect"?startInspection(showStudyHall):it.game==="xmas"?showXmas():it.game==="linking"?showLinkingDrill():startCatch(null,showStudyHall)},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},"in this game"))
     :h("a",{class:"sh-card",href:it.url,target:"_blank",rel:"noopener"},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},new URL(it.url).hostname.replace(/^www\./,"")+" ↗")));
   screen(topbar(),h("div",{class:"wrap"},roomBanner("study","Free practice","Study corner"),
     bubble({who:SH.host,asset:SH.asset,text:SH.intro}),
