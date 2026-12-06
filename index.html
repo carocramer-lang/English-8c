@@ -657,6 +657,9 @@ mark.c{box-shadow:inset 0 -3px 0 var(--c-in)}
 a.sh-card{text-decoration:none;color:inherit;border:2px solid var(--c-navy);border-radius:var(--r-m);box-shadow:0 3px 0 var(--c-navy)}
 a.sh-card:focus-visible{outline:3px solid var(--c-yellow)}
 
+/* Christmas extra */
+.btn-link{display:inline-block;padding:.55em 1.1em;border-radius:10px;background:var(--c-burgundy);color:#FFF;font-weight:700;text-decoration:none}
+.choices button.ok{outline:3px solid var(--c-green)}
 /* Morse room */
 .morse-chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}
 .morse-chart span{display:flex;gap:8px;align-items:baseline;font:400 16px/1.2 var(--font-type);background:var(--c-telegraph);border-radius:4px;padding:4px 8px}
@@ -1209,6 +1212,37 @@ vocabgame: {
  ]
 },
 
+/* Christmas extra: Hörverstehen zu „Christmas Tree Farm“ (Taylor Swift, 2019).
+   Der Song läuft NICHT im Spiel: Der Link öffnet die YouTube-Suche nach dem offiziellen Video in einem neuen Tab.
+   Kein Songtext im Spiel (Urheberrecht). check:true = bitte am Songtext prüfen. */
+xmas: {
+ title:"Christmas extra: Christmas Tree Farm", artist:"Taylor Swift (2019)",
+ link:"https://www.youtube.com/results?search_query=Taylor+Swift+Christmas+Tree+Farm+official+video",
+ linkHint:"Öffne das offizielle Video vom Kanal „Taylor Swift“. Kopfhörer auf!",
+ before:[
+  "Taylor Swift grew up on a Christmas tree farm called Pine Ridge Farm in Pennsylvania. Pennsylvania is also the home of many Amish families, like the ones in Hall 5.",
+  "In 2019 she wrote, recorded and released this song in under a week. For the video, she used her family's old home movies."
+ ],
+ words:[["static","Rauschen; hier: Lärm und Durcheinander im Kopf"],["holiday shopping","Weihnachtseinkäufe"],["traffic","Verkehr"],["to be wrapped up in sth","in etw. eingehüllt sein"],["home movie","privates Video der Familie"]],
+ parts:[
+  {title:"1. First listening: the big picture", tip:"Hör einmal ganz zu. Achte nur auf die Stimmung, nicht auf jedes Wort.", items:[
+   {q:"What is the song mainly about?", opts:["happy memories of a special place from her childhood","a trip to a big city at Christmas","a Christmas party at school"], a:0},
+   {q:"How does the singer feel in her everyday life in winter?", opts:["stressed","bored","angry"], a:0},
+   {q:"What helps her when she feels like this?", opts:["She thinks of the farm and feels better.","She goes shopping.","She calls her friends."], a:0}]},
+  {title:"2. Second listening: details", tip:"Lies erst alle Fragen, dann hör noch einmal zu. Die Antworten kommen in der Reihenfolge des Songs.", check:true, items:[
+   {q:"What makes her winter nights stressful?", opts:["stress and holiday shopping traffic","snow and cold weather","too much homework"], a:0},
+   {q:"What does she do to get away from the stress?", opts:["She closes her eyes.","She sings a song.","She drives home."], a:0},
+   {q:"Where is the Christmas tree farm in the chorus?", opts:["in her heart","in New York","in her garden"], a:0},
+   {q:"What do the people do at the farm?", opts:["They dance under the sky.","They sell trees.","They build a snowman."], a:0},
+   {q:"What does she wish for?", opts:["to be wrapped up in somebody's arms","a new guitar","a white Christmas in the city"], a:0}]},
+  {title:"3. Watch the video", tip:"Jetzt mit Bild. Achte auf die Familienvideos.", items:[
+   {q:"What can you see in the video?", opts:["old home movies of Taylor as a child","a concert in a big stadium","a cartoon about Santa"], a:0},
+   {q:"Which present does little Taylor unwrap?", opts:["her first guitar","a bike","a puppy"], a:0},
+   {q:"Why does the song fit our museum story?", opts:["It is about family memories and where you come from.","It is about the Pony Express.","It is about Ellis Island."], a:0}]}
+ ],
+ after:"Mini-Recherche für zu Hause (freiwillig): Finde heraus, woher Weihnachtsbäume kommen. Welche Einwanderer brachten den Brauch in die USA?"
+},
+
 /* Study Hall: freie Übungen ohne Wertung. Öffnen in neuem Tab (Artifacts erlauben keine fremden iframes). */
 studyhall: {
  host:"Ms. Ortiz", asset:"ortiz",
@@ -1216,6 +1250,7 @@ studyhall: {
  items:[
   {title:"Mail Catch", info:"Catch the right word before the mail lands. Four sets.", tag:"Game", game:true},
   {title:"Johan's journey", info:"Drag the words into the story: past perfect, linking words, relative pronouns.", tag:"to-teach · all grammar", url:"https://to-teach.ai/share/1Jgdib14shYHwYRqpfn1Ch"},
+  {title:"Christmas extra", info:"Listen to a Christmas song and answer the questions.", tag:"Listening · 🎄", game:"xmas"},
   {title:"Inspection Line", info:"Ellis Island, 1901: check the travellers' cards. Unit 2 words.", tag:"Vocabulary", game:"inspect"},
   {title:"Simple past or past perfect?", info:"Decide which action came first.", tag:"Past perfect", url:"https://learningapps.org/view5185353"},
   {title:"Past perfect: different exercises", info:"Several short exercises", tag:"Past perfect", url:"https://learningapps.org/17107976"},
@@ -1738,6 +1773,28 @@ const RENDER={
   return el;}
 };
 
+/* ---- Christmas extra: Hörverstehen ---- */
+function showXmas(){
+  const X=CONTENT.xmas;let right=0,done=0;const total=X.parts.reduce((n,p)=>n+p.items.length,0);
+  const score=h("b",{id:"xmScore"}),endScore=h("b",{});const upd=()=>{score.textContent=endScore.textContent=`${right} of ${total}`;};upd();
+  const part=P=>h("div",{class:"task"},h("h3",{},P.title),h("p",{class:"muted"},P.tip),
+    ...P.items.map((it,k)=>{const fb=h("div",{class:"fb"});const el=h("div",{class:"item"});
+      const order=shuffle(it.opts.map((o,i)=>i));
+      const btns=order.map(i=>h("button",{"data-opt":i,onclick:()=>{btns.forEach(b=>b.disabled=true);done++;
+        if(i===it.a){right++;fb.className="fb ok";fb.textContent="Right!";}else{fb.className="fb bad";fb.textContent=`Not quite. Right answer: ${it.opts[it.a]}`;}
+        btns.forEach(b=>{if(+b.dataset.opt===it.a)b.classList.add("ok");});upd();
+        if(done===total)end.hidden=false;}},it.opts[i]));
+      el.append(h("div",{},`${k+1}. ${it.q}`),h("div",{class:"choices"},btns),fb);return el;}));
+  const end=h("div",{class:"task",id:"xmEnd"},h("h3",{},"Merry Christmas!"),h("p",{},"You got ",endScore,"."),h("p",{class:"muted"},X.after));end.hidden=true;
+  screen(topbar(),h("div",{class:"wrap"},roomBanner("study","Christmas extra",X.title.replace(/^Christmas extra: /,"")),
+    h("div",{class:"task"},h("h3",{},"Before you listen"),...X.before.map(t=>h("p",{},t)),
+      h("table",{class:"notes",style:"margin-top:6px"},h("tbody",{},X.words.map(w=>h("tr",{},h("th",{},w[0]),h("td",{},w[1]))))),
+      h("p",{style:"margin-top:12px"},h("a",{class:"btn-link",href:X.link,target:"_blank",rel:"noopener",id:"xmLink"},`▶ ${X.artist}: Christmas Tree Farm`)," ",h("span",{class:"muted"},X.linkHint))),
+    ...X.parts.map(part),
+    h("p",{style:"text-align:right"},"Score: ",score),end,
+    h("div",{class:"row",style:"justify-content:flex-end;margin-top:auto;padding-top:16px"},h("button",{onclick:showStudyHall},"Study corner"),h("button",{class:"primary",onclick:showMap},"Museum path"))));
+}
+
 /* ---- Inspection Line (Vokabelrunde) ---- */
 function ilNorm(t){return String(t).toLowerCase().replace(/[’`]/g,"'").replace(/[.!?,;:]+$/g,"").replace(/\s+/g," ").trim().replace(/^(to|a|an|the) /,"");}
 function ilDist(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[b.length];}
@@ -2133,7 +2190,7 @@ function runBonus(){
 function showStudyHall(){
   const SH=CONTENT.studyhall;
   const cards=SH.items.filter(it=>it.game||(it.url&&/^https:\/\//.test(it.url))).map(it=>it.game
-    ?h("button",{class:"sh-card",onclick:()=>it.game==="inspect"?startInspection(showStudyHall):startCatch(null,showStudyHall)},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},"in this game"))
+    ?h("button",{class:"sh-card",onclick:()=>it.game==="inspect"?startInspection(showStudyHall):it.game==="xmas"?showXmas():startCatch(null,showStudyHall)},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},"in this game"))
     :h("a",{class:"sh-card",href:it.url,target:"_blank",rel:"noopener"},h("span",{class:"tag"},it.tag),h("span",{class:"t"},it.title),h("span",{},it.info),h("span",{class:"src"},new URL(it.url).hostname.replace(/^www\./,"")+" ↗")));
   screen(topbar(),h("div",{class:"wrap"},roomBanner("study","Free practice","Study corner"),
     bubble({who:SH.host,asset:SH.asset,text:SH.intro}),
@@ -2160,6 +2217,8 @@ function showTeacher(){
       h("h3",{},"Inhaltsraster (Selbsteinschätzung)"),h("ul",{},W.rubric.map(c=>h("li",{},`${c.t} (${c.p} P)`)))),
     sec("Bonus: Morse Room",h("ol",{},B.words.map(w=>h("li",{},`${w.morse} = ${w.a.toUpperCase()} · ${w.s.replace("___",w.a)}`))),h("p",{class:"muted"},"Ursula bleibt offen: Das Foto hat keinen Ort und kein Datum.")),
     sec("Mail Catch (Snowcatch-Variante)",...Object.values(CONTENT.catchSets).map(s=>h("div",{},h("b",{},s.title+": "),s.items.map(x=>`${x.p} → ${x.a}`).join(" · ")))),
+    sec("Christmas extra: Hörverstehen „Christmas Tree Farm“",h("p",{class:"muted"},"Lösung jeweils die erste Option (im Spiel gemischt). Teil 2 bitte am Songtext prüfen."),
+      ...CONTENT.xmas.parts.map(P=>h("div",{},h("b",{},P.title+(P.check?" (prüfen)":"")),h("ol",{},P.items.map(it=>h("li",{},`${it.q} → ${it.opts[it.a]}`)))))),
     sec("Inspection Line: Vokabeln Unit 2",h("p",{class:"muted"},`${CONTENT.vocabgame.words.length} Wörter aus dem Vokabelverzeichnis (ohne Story und Across cultures). SuS wählen alle oder einen Abschnitt, pro Schicht 12 zufällige Wörter. Aufgabentypen: Karte prüfen, Deutsch → Englisch, Definition oder Lückensatz → Wort.`),
       h("ul",{style:"columns:2"},CONTENT.vocabgame.words.map(w=>h("li",{},h("b",{},w.en),` = ${w.de}`)))),
     sec("Study corner",h("ul",{},CONTENT.studyhall.items.filter(x=>!x.game).map(x=>h("li",{},h("b",{},x.title),": ",x.url)))),
