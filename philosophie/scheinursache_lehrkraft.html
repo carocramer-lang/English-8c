@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scheinursache Lehrkraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#A0342A;--ink:#2B2B2B;--mut:#6f685f;--line:#d9d0c2;--paper:#FAF7F2;--card:#fffdf9;
+  --sans:Poppins,system-ui,sans-serif;--serif:"TeX Gyre Pagella","Palatino Linotype",Palatino,Georgia,serif}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9e4dc;color:var(--ink)}
+body{font:10.5pt/1.42 var(--serif);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:12mm 14mm 10mm;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3.6mm}
+@media print{html,body{background:#fff}.page{margin:0;break-after:page}}
+h1,h2,h3,.sans{font-family:var(--sans)}
+p{margin:0}
+
+/* Aktendeckel-Kopf */
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:2.5px solid var(--acc);padding-bottom:3mm;position:relative}
+.tab{position:absolute;top:-12mm;left:0;background:var(--acc);color:#fff;font:600 8pt var(--sans);padding:1.4mm 5mm 1.2mm;border-radius:0 0 2.5mm 2.5mm}
+.head h1{font-size:28pt;line-height:1;margin:4mm 0 1mm;letter-spacing:-.5px}
+.head .sub{font-style:italic;font-size:12pt;color:#4a4540}
+.fields{font:500 8.5pt var(--sans);color:var(--mut);display:grid;gap:2.6mm;text-align:left}
+.fields span{display:inline-block;width:46mm;border-bottom:1px solid var(--ink);margin-left:2mm}
+.stamp{position:absolute;right:0;top:-9mm;font:600 9pt var(--sans);color:var(--acc);border:2px solid var(--acc);border-radius:1.5mm;padding:.6mm 3mm;transform:rotate(-3deg)}
+
+.task{font-family:var(--sans);font-weight:600;font-size:10.5pt;display:flex;gap:2.5mm;align-items:baseline;margin:0 0 1.6mm}
+.task b{background:var(--ink);color:#fff;border-radius:50%;width:6mm;height:6mm;display:inline-grid;place-items:center;font-size:8.5pt;flex:none;transform:translateY(-.3mm)}
+.task em{font-style:normal;font-weight:500;color:var(--mut);font-size:8pt;margin-left:auto;white-space:nowrap}
+.task span{font-weight:500}
+.op{font-weight:700}
+
+/* vier Erklärungen */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.ex{background:var(--paper);border-radius:2mm;padding:1.6mm 2mm 1.8mm;text-align:center}
+.ex svg{width:28mm;height:13mm;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ex svg text{fill:var(--ink);stroke:none;font:600 9px var(--sans)}
+.ex svg .r{stroke:var(--acc)}.ex svg .rf{fill:var(--acc);stroke:none}
+.ex h3{font-size:9pt;margin:.6mm 0 .4mm}
+.ex p{font-size:8.6pt;line-height:1.3;color:#4a4540}
+
+/* Tabelle */
+table{width:100%;border-collapse:collapse}
+th{font:600 7.8pt var(--sans);color:var(--mut);text-align:left;padding:0 1.5mm 1.2mm;border-bottom:1.5px solid var(--ink)}
+td{border-bottom:1px solid var(--line);padding:1.3mm 1.5mm;vertical-align:middle}
+td.nr{font:600 9pt var(--sans);color:var(--acc);width:6mm}
+td.bf{width:76mm;font-size:9.8pt;line-height:1.3}
+td.box{width:10mm;text-align:center}
+td.box i{display:inline-block;width:4.2mm;height:4.2mm;border:1.3px solid var(--ink);border-radius:.8mm}
+th.c{text-align:center;width:10mm;padding:0 0 1.2mm}
+.note{font:500 7.6pt var(--sans);color:var(--mut)}
+
+/* Prüfvorschläge als Zettel */
+.slips{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.slip{border:1.3px dashed var(--line);border-radius:2mm;padding:2.6mm 3mm;display:flex;flex-direction:column;gap:2mm;background:#fff}
+.slip p{font-size:9.6pt;line-height:1.32;flex:1}
+.slip .who{font:500 7.6pt var(--sans);color:var(--mut)}
+.pts{display:flex;gap:2mm;align-items:center;font:500 7.8pt var(--sans);color:var(--mut)}
+.pts i{font-style:normal;width:6.4mm;height:6.4mm;border:1.3px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;font-weight:600;color:var(--ink);font-size:8.5pt}
+.legend{font:500 8pt var(--sans);color:var(--mut)}
+.legend b{color:var(--ink)}
+
+.lines{background:linear-gradient(to bottom,transparent calc(100% - 1px),#cfc6b8 0) 0 0/100% 7.2mm repeat}
+
+/* Seite 2 */
+.hume{display:grid;grid-template-columns:1fr 54mm;gap:5mm;align-items:start}
+.info{background:var(--paper);border-radius:2mm;padding:3mm 4mm;font-size:9.7pt;line-height:1.4}
+.info h2{font-size:10.5pt;margin:0 0 1.4mm}
+.info p+p{margin-top:1.6mm}
+.term{font-family:var(--sans);font-weight:600;font-size:9pt;color:var(--acc)}
+.fig{text-align:center}
+.fig svg{width:54mm;height:auto}
+.fig p{font:500 7.6pt/1.35 var(--sans);color:var(--mut);margin-top:1mm}
+.quote{border-left:3px solid var(--acc);padding:1mm 0 1mm 4mm}
+.quote p{font-style:italic;font-size:10.8pt;line-height:1.34}
+.quote small{display:block;font:500 7.6pt var(--sans);color:var(--mut);margin-top:1mm}
+.help{font:500 8pt/1.4 var(--sans);color:#4a4540;background:var(--paper);border-radius:2mm;padding:2mm 3mm;margin-bottom:1.6mm}
+.help b{color:var(--acc);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.glied{display:grid;grid-template-columns:24mm 1fr;border-top:1.5px solid var(--ink)}
+.glied div.l+div{}
+.glied div{border-bottom:1px solid var(--line);padding:1.4mm 1.5mm;font:600 8pt var(--sans);color:var(--mut)}
+.glied div.l{height:50.4mm;background:linear-gradient(to bottom,transparent calc(100% - 1px),#ddd4c7 0) 0 0/100% 7.2mm repeat}
+.ha{display:grid;grid-template-columns:auto 1fr;gap:4mm;align-items:center;border:1.5px solid var(--ink);border-radius:2mm;padding:2.4mm 4mm;position:relative;margin-top:auto}
+.ha h3{font-size:10pt;margin:0 0 .8mm}
+.ha p{font-size:9.6pt;line-height:1.36}
+.ha .k{font:600 8pt var(--sans);color:#fff;background:var(--acc);border-radius:1.5mm;padding:1.5mm 2.5mm;transform:rotate(-3deg)}
+.merk{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.merk div{border-top:2.5px solid var(--acc);padding-top:1.4mm;font-size:8.8pt;line-height:1.3}
+.merk b{display:block;font:600 8.6pt var(--sans);margin-bottom:.5mm}
+.foot{position:absolute;bottom:5mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font:500 7pt var(--sans);color:#a39b90}
+</style><style>
+.ev{display:grid;grid-template-columns:16mm 1fr;gap:0 4mm;border-top:1.5px solid var(--ink)}
+.ev>div{border-bottom:1px solid var(--line);padding:1.6mm 0;font-size:9.4pt;line-height:1.36}
+.ev>div.k{font:600 9pt var(--sans);color:var(--acc)}
+.ev ul{margin:0;padding-left:4mm}.ev li{margin:.4mm 0}
+.mini{width:100%;font-size:9pt;line-height:1.3}.mini td{padding:.7mm 1.5mm;border-bottom:1px solid #eee5d8}.mini td:first-child{font:600 8.5pt var(--sans);color:var(--acc);width:5mm}.mini td:nth-child(3){font:600 8.5pt var(--sans);white-space:nowrap;width:24mm}
+.plan{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm}
+.plan div{background:var(--paper);border-radius:2mm;padding:1.8mm 2.4mm;font-size:8.5pt;line-height:1.32}
+.plan b{display:block;font:600 8.6pt var(--sans)}.plan i{font:500 7.6pt var(--sans);color:var(--mut);font-style:normal;display:block;margin-bottom:.6mm}
+.keys{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;font:500 8pt var(--sans);color:#4a4540}
+.keys b{font-weight:600;color:var(--ink)}
+h2.s{font-size:11pt;margin:0 0 1.6mm}
+</style></head><body>
+<section class="page">
+  <div class="head">
+    <span class="tab">Akte Kausalität · nur für die Lehrkraft</span>
+    <div><h1 style="font-size:22pt">Scheinursache: Ablauf und Erwartungshorizont</h1></div>
+  </div>
+
+  <div>
+    <h2 class="s">Doppelstunde (90 min, Vorschlag)</h2>
+    <div class="plan">
+      <div><i>0–5 min</i><b>Start</b>Datei öffnen, F11, Teams bilden und eintragen.</div>
+      <div><i>5–35 min</i><b>Spiel</b>8 Karten à ca. 3 min, dann das Finale.</div>
+      <div><i>35–45 min</i><b>Leitfrage</b>Endstand stehen lassen, Gespräch über die KI.</div>
+      <div><i>45–85 min</i><b>Arbeitsblatt</b>S. 1 in Partnerarbeit, S. 2 einzeln, Besprechung.</div>
+      <div><i>85–90 min</i><b>Recherche</b>Auftrag S. 3 unten erklären. S. 3 oben: Folgestunde.</div>
+    </div>
+  </div>
+
+  <div class="keys"><span><b>Leertaste / Pfeil rechts</b> weiter</span><span><b>Pfeil links</b> zurück</span><span><b>Zahnrad</b> Punkte korrigieren, Timer</span><span><b>Punkte</b> werden beim Wechsel in Phase 5 gebucht</span><span><b>Neues Spiel</b> löscht den Stand nach Rückfrage</span></div>
+
+  <div>
+    <h2 class="s">Erwartungshorizont</h2>
+    <div class="ev">
+      <div class="k">A 1</div><div>
+        <table class="mini"><tbody>
+          <tr><td>a</td><td>Nachhilfe und Noten</td><td>B→A</td><td>Schlechte Noten sind der Grund, Nachhilfe zu nehmen.</td></tr>
+          <tr><td>b</td><td>TikTok und Charts</td><td>offen</td><td>A→B (Reichweite) und B→A (Hits werden genutzt) gleich plausibel; C: Werbebudget des Labels.</td></tr>
+          <tr><td>c</td><td>Handy und Schlaf</td><td>offen</td><td>A→B (Handy verdrängt Schlaf), B→A (wer nicht schläft, scrollt), C: Stress.</td></tr>
+          <tr><td>d</td><td>Streifen und Anzeigen</td><td>B→A, auch C</td><td>Viel Kriminalität führt zu mehr Streifen; C: Größe der Stadt. Zusatz: Mehr Streifen entdecken auch mehr.</td></tr>
+          <tr><td>e</td><td>Instrument und Mathe</td><td>C</td><td>Elternhaus, Förderung, Zeit. A→B vertretbar, wenn begründet.</td></tr>
+          <tr><td>f</td><td>Rapper und Verein</td><td>Zufall</td><td>Kein denkbarer Mechanismus.</td></tr>
+        </tbody></table>
+        <p class="note" style="margin-top:1mm">Kern: Bei den offenen Fällen entscheidet die Beobachtung nicht. Das ist der Übergang zu A 2.</p></div>
+      <div class="k">A 2</div><div><ul>
+        <li>Team 1: <b>0</b>. Keine Prüfung, nur Behauptung.</li>
+        <li>Team 2: <b>1</b>. Weitere Beobachtung im Zeitverlauf. Andere Einflüsse (Lernzeit, Lehrkraftwechsel) bleiben unkontrolliert.</li>
+        <li>Team 3: <b>2</b>. Eingriff: Die Richtung wird gesetzt, das Losverfahren verteilt dritte Größen gleich auf beide Gruppen.</li>
+        <li>Eigener Vorschlag, z. B. zu d: In zufällig ausgewählten Stadtteilen die Streifen erhöhen, in vergleichbaren nicht.</li></ul></div>
+      <div class="k">A 3</div><div>Ständige Verbindung: Krähen und Sonnenaufgang folgen regelmäßig aufeinander, das ist beobachtbar. Notwendige Verknüpfung: dass das Krähen den Sonnenaufgang hervorbringen muss. Sie ist nicht beobachtbar und wird vom Verstand aus Gewohnheit hinzugefügt. Der Eingriff (Hahn hindern) zeigt, dass hier keine Ursache vorliegt, obwohl die Verbindung ständig ist.</div>
+      <div class="k">A 4</div><div><b>Leistet:</b> A wird gezielt gesetzt, also ist die Richtung klar. Durch Vergleichsgruppe und Losverfahren werden dritte Größen und Zufall ausgeschlossen. <b>Leistet nicht:</b> Auch das Experiment liefert nur neue Fälle von Abfolge. Das Band selbst wird nicht sichtbar, und dass es beim nächsten Mal genauso ist, folgt nicht logisch aus den bisherigen Fällen. Gute Antworten trennen also zwischen einer besser begründeten Kausalannahme und einer Gewissheit.</div>
+      <div class="k">A 5</div><div><ul>
+        <li><b>Dafür:</b> Die KI kennt nur, was in den Daten zusammen auftritt (ständige Verbindung), und schließt aus vielen Fällen auf den nächsten. Das entspricht Humes Gewohnheit.</li>
+        <li><b>Dagegen:</b> Humes Theorie beschreibt, wie wir zu Kausalurteilen kommen. Sie empfiehlt nicht, Muster blind zu übernehmen. Hume formuliert selbst Regeln, nach denen über Ursache und Wirkung zu urteilen ist (Treatise I.3.15). Menschen bringen Hintergrundwissen mit (Behandlung auf der Intensivstation) und können eingreifen.</li>
+        <li><b>Was gefehlt hat:</b> die Behandlungsart als dritte Größe in den Daten, Kontextwissen, die Möglichkeit zum Experiment.</li>
+        <li><b>Urteil:</b> offen. Erwartet wird eine Abwägung, z. B.: Die These trifft das Lernprinzip, verkürzt aber Hume zum reinen Mustererkenner.</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Scheinursache · Lehrkraft</span><span></span></div>
+</section>
+</body></html>

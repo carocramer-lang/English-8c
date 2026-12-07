@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheinursache Arbeitsblatt</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#A0342A;--ink:#2B2B2B;--mut:#6f685f;--line:#d9d0c2;--paper:#FAF7F2;--card:#fffdf9;
+  --sans:Poppins,system-ui,sans-serif;--serif:"TeX Gyre Pagella","Palatino Linotype",Palatino,Georgia,serif}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9e4dc;color:var(--ink)}
+body{font:10.5pt/1.42 var(--serif);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:12mm 14mm 10mm;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3.6mm}
+@media print{html,body{background:#fff}.page{margin:0;break-after:page}}
+h1,h2,h3,.sans{font-family:var(--sans)}
+p{margin:0}
+
+/* Aktendeckel-Kopf */
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:2.5px solid var(--acc);padding-bottom:3mm;position:relative}
+.tab{position:absolute;top:-12mm;left:0;background:var(--acc);color:#fff;font:600 8pt var(--sans);padding:1.4mm 5mm 1.2mm;border-radius:0 0 2.5mm 2.5mm}
+.head h1{font-size:28pt;line-height:1;margin:4mm 0 1mm;letter-spacing:-.5px}
+.head .sub{font-style:italic;font-size:12pt;color:#4a4540}
+.fields{font:500 8.5pt var(--sans);color:var(--mut);display:grid;gap:2.6mm;text-align:left}
+.fields span{display:inline-block;width:46mm;border-bottom:1px solid var(--ink);margin-left:2mm}
+.stamp{position:absolute;right:0;top:-9mm;font:600 9pt var(--sans);color:var(--acc);border:2px solid var(--acc);border-radius:1.5mm;padding:.6mm 3mm;transform:rotate(-3deg)}
+
+.task{font-family:var(--sans);font-weight:600;font-size:10.5pt;display:flex;gap:2.5mm;align-items:baseline;margin:0 0 1.6mm}
+.task b{background:var(--ink);color:#fff;border-radius:50%;width:6mm;height:6mm;display:inline-grid;place-items:center;font-size:8.5pt;flex:none;transform:translateY(-.3mm)}
+.task em{font-style:normal;font-weight:500;color:var(--mut);font-size:8pt;margin-left:auto;white-space:nowrap}
+.task span{font-weight:500}
+.op{font-weight:700}
+
+/* vier Erklärungen */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.ex{background:var(--paper);border-radius:2mm;padding:1.6mm 2mm 1.8mm;text-align:center}
+.ex svg{width:28mm;height:13mm;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ex svg text{fill:var(--ink);stroke:none;font:600 9px var(--sans)}
+.ex svg .r{stroke:var(--acc)}.ex svg .rf{fill:var(--acc);stroke:none}
+.ex h3{font-size:9pt;margin:.6mm 0 .4mm}
+.ex p{font-size:8.6pt;line-height:1.3;color:#4a4540}
+
+/* Tabelle */
+table{width:100%;border-collapse:collapse}
+th{font:600 7.8pt var(--sans);color:var(--mut);text-align:left;padding:0 1.5mm 1.2mm;border-bottom:1.5px solid var(--ink)}
+td{border-bottom:1px solid var(--line);padding:1.3mm 1.5mm;vertical-align:middle}
+td.nr{font:600 9pt var(--sans);color:var(--acc);width:6mm}
+td.bf{width:76mm;font-size:9.8pt;line-height:1.3}
+td.box{width:10mm;text-align:center}
+td.box i{display:inline-block;width:4.2mm;height:4.2mm;border:1.3px solid var(--ink);border-radius:.8mm}
+th.c{text-align:center;width:10mm;padding:0 0 1.2mm}
+.note{font:500 7.6pt var(--sans);color:var(--mut)}
+
+/* Prüfvorschläge als Zettel */
+.slips{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.slip{border:1.3px dashed var(--line);border-radius:2mm;padding:2.6mm 3mm;display:flex;flex-direction:column;gap:2mm;background:#fff}
+.slip p{font-size:9.6pt;line-height:1.32;flex:1}
+.slip .who{font:500 7.6pt var(--sans);color:var(--mut)}
+.pts{display:flex;gap:2mm;align-items:center;font:500 7.8pt var(--sans);color:var(--mut)}
+.pts i{font-style:normal;width:6.4mm;height:6.4mm;border:1.3px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;font-weight:600;color:var(--ink);font-size:8.5pt}
+.legend{font:500 8pt var(--sans);color:var(--mut)}
+.legend b{color:var(--ink)}
+
+.lines{background:linear-gradient(to bottom,transparent calc(100% - 1px),#cfc6b8 0) 0 0/100% 7.2mm repeat}
+
+/* Seite 2 */
+.hume{display:grid;grid-template-columns:1fr 54mm;gap:5mm;align-items:start}
+.info{background:var(--paper);border-radius:2mm;padding:3mm 4mm;font-size:9.7pt;line-height:1.4}
+.info h2{font-size:10.5pt;margin:0 0 1.4mm}
+.info p+p{margin-top:1.6mm}
+.term{font-family:var(--sans);font-weight:600;font-size:9pt;color:var(--acc)}
+.fig{text-align:center}
+.fig svg{width:54mm;height:auto}
+.fig p{font:500 7.6pt/1.35 var(--sans);color:var(--mut);margin-top:1mm}
+.quote{border-left:3px solid var(--acc);padding:1mm 0 1mm 4mm}
+.quote p{font-style:italic;font-size:10.8pt;line-height:1.34}
+.quote small{display:block;font:500 7.6pt var(--sans);color:var(--mut);margin-top:1mm}
+.help{font:500 8pt/1.4 var(--sans);color:#4a4540;background:var(--paper);border-radius:2mm;padding:2mm 3mm;margin-bottom:1.6mm}
+.help b{color:var(--acc);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.glied{display:grid;grid-template-columns:24mm 1fr;border-top:1.5px solid var(--ink)}
+.glied div.l+div{}
+.glied div{border-bottom:1px solid var(--line);padding:1.4mm 1.5mm;font:600 8pt var(--sans);color:var(--mut)}
+.glied div.l{height:50.4mm;background:linear-gradient(to bottom,transparent calc(100% - 1px),#ddd4c7 0) 0 0/100% 7.2mm repeat}
+.ha{display:grid;grid-template-columns:auto 1fr;gap:4mm;align-items:center;border:1.5px solid var(--ink);border-radius:2mm;padding:2.4mm 4mm;position:relative;margin-top:auto}
+.ha h3{font-size:10pt;margin:0 0 .8mm}
+.ha p{font-size:9.6pt;line-height:1.36}
+.ha .k{font:600 8pt var(--sans);color:#fff;background:var(--acc);border-radius:1.5mm;padding:1.5mm 2.5mm;transform:rotate(-3deg)}
+.merk{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.merk div{border-top:2.5px solid var(--acc);padding-top:1.4mm;font-size:8.8pt;line-height:1.3}
+.merk b{display:block;font:600 8.6pt var(--sans);margin-bottom:.5mm}
+.foot{position:absolute;bottom:5mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font:500 7pt var(--sans);color:#a39b90}
+</style>
+</head>
+<body>
+
+<!-- ================= SEITE 1 ================= -->
+<section class="page">
+  <div class="head">
+    <span class="tab">Akte Kausalität · Philosophie Q2</span>
+    <div>
+      <h1>Scheinursache</h1>
+      <p class="sub">Ermittlungsbogen: Was die Beobachtung verrät und was nicht</p>
+    </div>
+    <div class="fields"><label>Name <span></span></label><label>Datum <span></span></label></div>
+    <span class="stamp">Befund-Sicherung</span>
+  </div>
+
+  <div>
+    <p class="task"><b>i</b>Vier Verdächtige: Wenn A und B regelmäßig zusammen auftreten, gibt es vier mögliche Erklärungen.</p>
+    <div class="four">
+      <div class="ex"><svg viewBox="0 0 120 60"><circle cx="20" cy="30" r="11"/><text x="16.6" y="33.5">A</text><circle cx="100" cy="30" r="11"/><text x="96.6" y="33.5">B</text><path class="r" d="M35 30h48M76 23l8 7-8 7"/></svg><h3>A verursacht B</h3><p>Die Richtung stimmt so, wie es aussieht.</p></div>
+      <div class="ex"><svg viewBox="0 0 120 60"><circle cx="20" cy="30" r="11"/><text x="16.6" y="33.5">A</text><circle cx="100" cy="30" r="11"/><text x="96.6" y="33.5">B</text><path class="r" d="M85 30H37M44 23l-8 7 8 7"/></svg><h3>B verursacht A</h3><p>Die Richtung ist umgekehrt.</p></div>
+      <div class="ex"><svg viewBox="0 0 120 60"><circle cx="20" cy="48" r="10"/><text x="16.6" y="51.5">A</text><circle cx="100" cy="48" r="10"/><text x="96.6" y="51.5">B</text><circle class="r" cx="60" cy="12" r="10"/><text x="56.6" y="15.5" style="fill:#A0342A">C</text><path class="r" d="M51 18L29 40M69 18l22 22"/></svg><h3>Eine dritte Ursache</h3><p>C erzeugt A und B, die beiden hängen nicht direkt zusammen.</p></div>
+      <div class="ex"><svg viewBox="0 0 120 60"><g transform="rotate(-10 60 30)"><rect x="44" y="12" width="34" height="34" rx="7"/><circle class="rf" cx="52" cy="20" r="3"/><circle class="rf" cx="70" cy="20" r="3"/><circle class="rf" cx="61" cy="29" r="3"/><circle class="rf" cx="52" cy="38" r="3"/><circle class="rf" cx="70" cy="38" r="3"/></g></svg><h3>Zufall</h3><p>Zwei Datenreihen laufen ohne Grund gleich.</p></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="task"><b>1</b><span><span class="op">Ordnen Sie</span> den Befunden die Erklärung zu, die Sie für am wahrscheinlichsten halten. <span class="op">Begründen Sie</span> kurz oder nennen Sie die dritte Größe. Wo Sie sich nicht festlegen können: Stern setzen.</span><em>AFB II</em></p>
+    <table>
+      <thead><tr><th></th><th>Befund (fiktiv, aber typisch)</th><th class="c">A→B</th><th class="c">B→A</th><th class="c">C</th><th class="c">Zufall</th><th>Begründung / dritte Größe</th></tr></thead>
+      <tbody>
+        <tr><td class="nr">a</td><td class="bf">Wer mehr Nachhilfestunden nimmt, hat schlechtere Noten.</td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td></td></tr>
+        <tr><td class="nr">b</td><td class="bf">Songs, die in vielen TikTok-Videos laufen, stehen häufiger in den Charts.</td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td></td></tr>
+        <tr><td class="nr">c</td><td class="bf">Jugendliche, die abends lange am Handy sind, schlafen weniger.</td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td></td></tr>
+        <tr><td class="nr">d</td><td class="bf">In Städten mit mehr Polizeistreifen werden mehr Straftaten angezeigt.</td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td></td></tr>
+        <tr><td class="nr">e</td><td class="bf">Kinder, die ein Instrument lernen, haben bessere Mathenoten.</td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td></td></tr>
+        <tr><td class="nr">f</td><td class="bf">In Wochen, in denen ein bestimmter Rapper ein Album veröffentlicht, gewinnt Ihr Lieblingsverein häufiger.</td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td class="box"><i></i></td><td></td></tr>
+      </tbody>
+    </table>
+      </div>
+
+  <div>
+    <p class="task"><b>2</b><span>Beobachten oder eingreifen? Drei Teams wollen Befund a prüfen. <span class="op">Vergeben Sie</span> Prüfpunkte wie im Spiel und <span class="op">begründen Sie</span> in Stichworten.</span><em>AFB II</em></p>
+    <div class="slips">
+      <div class="slip"><span class="who">Team 1</span><p>„Ist doch klar: Nachhilfe bringt eben nichts.“</p><div class="pts">Punkte <i>0</i><i>1</i><i>2</i></div></div>
+      <div class="slip"><span class="who">Team 2</span><p>„Wir vergleichen die Noten derselben Leute vor und nach dem Beginn der Nachhilfe.“</p><div class="pts">Punkte <i>0</i><i>1</i><i>2</i></div></div>
+      <div class="slip"><span class="who">Team 3</span><p>„Wir losen Leute mit gleichen Ausgangsnoten in zwei Gruppen. Nur eine Gruppe bekommt Nachhilfe.“</p><div class="pts">Punkte <i>0</i><i>1</i><i>2</i></div></div>
+    </div>
+    <p class="legend" style="margin:1.6mm 0 1.4mm"><b>0</b> = keine Prüfung · <b>1</b> = beobachten · <b>2</b> = eingreifen</p>
+    <div class="lines" style="height:14.4mm"></div>
+    <p class="task" style="margin-top:2.6mm"><b>+</b><span><span class="op">Entwickeln Sie</span> für Befund b oder d einen eigenen Vorschlag, der 2 Punkte verdient.</span></p>
+    <div class="lines" style="height:14.4mm"></div>
+  </div>
+
+  <div class="foot"><span>Scheinursache · Arbeitsblatt</span><span>Seite 1</span></div>
+</section>
+
+<!-- ================= SEITE 2 ================= -->
+<section class="page">
+  <div class="hume">
+    <div class="info">
+      <h2>Hume und die Billardkugel</h2>
+      <p>David Hume (1711–1776) fragt in seiner <i>Untersuchung über den menschlichen Verstand</i> (1748), woher wir eigentlich wissen, dass ein Ereignis ein anderes verursacht. Sein Beispiel: Eine Billardkugel stößt gegen eine zweite, und die zweite rollt los.</p>
+      <p>Was sehen wir dabei? Die erste Kugel bewegt sich, sie berührt die zweite, dann bewegt sich die zweite. Wir sehen eine zeitliche Folge, eine Berührung und, nach vielen gleichen Fällen, eine <span class="term">ständige Verbindung</span>. Was wir nie sehen, ist die <span class="term">notwendige Verknüpfung</span>: die Kraft, die das zweite Ereignis erzwingt.</p>
+      <p>Woher kommt dann unsere Überzeugung, dass das eine das andere bewirkt? Nach Hume aus uns selbst. Haben wir oft genug erlebt, dass B auf A folgt, erwartet unser Geist aus <span class="term">Gewohnheit</span> das B, sobald er A sieht. Diese Erwartung halten wir für eine Eigenschaft der Dinge.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 220 170" aria-hidden="true">
+        <rect x="6" y="20" width="208" height="120" rx="10" fill="#FAF7F2" stroke="#d9d0c2" stroke-width="2"/>
+        <g stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M22 72h22M16 84h26M24 96h18" stroke="#b9b0a3"/>
+        </g>
+        <circle cx="68" cy="84" r="22" fill="#fff" stroke="#2B2B2B" stroke-width="2.2"/>
+        <circle cx="61" cy="77" r="5" fill="#fff" stroke="#d9d0c2" stroke-width="1.5"/>
+        <circle cx="134" cy="84" r="22" fill="#A0342A"/>
+        <circle cx="127" cy="77" r="4.5" fill="#c9675d"/>
+        <path d="M164 84h34M190 76l9 8-9 8" fill="none" stroke="#A0342A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M92 84h18" stroke="#2B2B2B" stroke-width="2" stroke-dasharray="3 4"/>
+        <text x="94" y="66" font-family="Poppins,sans-serif" font-weight="700" font-size="20" fill="#A0342A">?</text>
+        <text x="110" y="162" text-anchor="middle" font-family="Poppins,sans-serif" font-size="11" fill="#6f685f">Stoß · Berührung · Bewegung</text>
+      </svg>
+      <p>Sichtbar ist die Abfolge. Das Band dazwischen ist nicht zu sehen.</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    <p>„Ein Ereignis folgt auf ein anderes; aber wir können niemals ein Band zwischen ihnen beobachten. Sie scheinen verbunden, aber niemals verknüpft.“</p>
+    <small>David Hume, Untersuchung über den menschlichen Verstand, Abschnitt VII (eigene Übersetzung; im Original: „conjoined, but never connected“)</small>
+  </div>
+
+  <div>
+    <p class="task"><b>3</b><span><span class="op">Erläutern Sie</span> den Unterschied zwischen ständiger Verbindung und notwendiger Verknüpfung am Befund „Hahn und Sonnenaufgang“ aus dem Spiel.</span><em>AFB I–II</em></p>
+    <div class="lines" style="height:64.8mm"></div>
+  </div>
+
+  <div>
+    <p class="task"><b>4</b><span>Auch ein Experiment zeigt nur, dass B auf A folgt. <span class="op">Erklären Sie</span>, warum ein Eingriff trotzdem mehr leistet als bloßes Beobachten, und was er nach Hume nicht leisten kann.</span><em>AFB II</em></p>
+    <div class="lines" style="height:64.8mm"></div>
+  </div>
+
+  <div class="foot"><span>Scheinursache · Arbeitsblatt</span><span>Seite 2</span></div>
+</section>
+
+<!-- ================= SEITE 3 ================= -->
+<section class="page">
+  <div class="head head3">
+    <span class="tab">Akte Kausalität · Philosophie Q2</span>
+    <div><h1 style="font-size:20pt">Klausurtraining: Die Maschine lernt</h1></div>
+  </div>
+  <div>
+    <p class="task"><b>5</b><span>„Die KI im Finale hat aus Daten gelernt wie ein perfekter Humeaner.“ <span class="op">Beurteilen Sie</span> diese These. Erstellen Sie eine Gliederung für eine Klausurantwort.</span><em>AFB III</em></p>
+    <p class="help"><b>Denkhilfe:</b> Was hat die KI tatsächlich gelernt, und wie entspricht das Humes Gewohnheit? Welche Information fehlte ihr? Hätte ein Mensch mit Humes Theorie anders gehandelt, und wenn ja, warum?</p>
+    <div class="glied">
+      <div>These verstehen</div><div class="l"></div>
+      <div>Was dafür spricht</div><div class="l"></div>
+      <div>Was dagegen spricht</div><div class="l"></div>
+      <div>Eigenes Urteil</div><div class="l"></div>
+    </div>
+  </div>
+
+
+  <div class="ha">
+    <span class="k">Recherche</span>
+    <div><h3>Neue Karte für das Spiel</h3>
+    <p>Suchen Sie bis zur nächsten Stunde eine Scheinkorrelation aus Ihrer Welt: Musik, Social Media, Sport oder Gaming. Notieren Sie den Befund in einem Satz und die Quelle. Die besten Funde kommen als neue Karten ins Spiel. Ein Startpunkt: tylervigen.com/spurious-correlations</p></div>
+  </div>
+
+  <div class="foot"><span>Scheinursache · Arbeitsblatt</span><span>Seite 3</span></div>
+</section>
+
+</body>
+</html>
